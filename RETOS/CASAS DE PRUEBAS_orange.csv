@@ -1,0 +1,301 @@
+﻿m#id;ciudad;barrio;tipo;metros_cuadrados;habitaciones;banos;planta;ascensor;garaje;terraza;estado;anio_construccion;anio_venta_previa;precio_previo;c#precio;m#precio_m2;m#variacion_precio_pct
+1;Málaga;Norte;Adosado;35;2;1;0;No;No;Sí;Buen estado;2015;2017;109000;235200;6720.0;115.78
+2;Granada;Las Lomas;Piso;120;3;2;9;Sí;No;Sí;A reformar;1995;2020;168600;272700;2272.5;61.74
+3;Valencia;Industrial;Piso;146;5;3;2;No;No;Sí;Buen estado;1967;2016;363300;833500;5708.9;129.42
+4;Madrid;Norte;Ático;234;9;5;8;Sí;No;Sí;Obra nueva;2026;2018;773500;1908500;8155.98;146.74
+5;Sevilla;Universidad;Dúplex;152;6;3;12;Sí;No;No;Obra nueva;2026;2011;155700;617400;4061.84;296.53
+6;Valencia;Sur;Adosado;260;9;5;0;No;No;No;Obra nueva;2026;2017;712600;1597500;6144.23;124.18
+7;Bilbao;San José;Ático;136;5;2;7;Sí;No;Sí;Obra nueva;2026;2020;378800;740200;5442.65;95.41
+8;Las Palmas de Gran Canaria;Industrial;Dúplex;66;2;1;0;No;Sí;No;Obra nueva;2026;2025;572900;621200;9412.12;8.43
+9;Córdoba;Jardines;Piso;124;5;3;8;Sí;No;No;Reformado;1980;2025;837000;929000;7491.94;10.99
+10;Granada;Norte;Adosado;158;5;3;0;No;No;No;Obra nueva;2026;2020;700600;1183400;7489.87;68.91
+11;Oviedo;Universidad;Adosado;117;4;2;0;No;No;Sí;Reformado;1975;2017;186800;416200;3557.26;122.81
+12;Granada;Universidad;Ático;141;6;4;8;Sí;Sí;Sí;A reformar;1955;2018;213600;448600;3181.56;110.02
+13;Murcia;San José;Piso;217;8;4;8;Sí;No;No;Buen estado;1970;2016;376800;819100;3774.65;117.38
+14;Bilbao;Las Lomas;Dúplex;178;6;4;2;Sí;No;Sí;Obra nueva;2026;2012;176800;761300;4276.97;330.6
+15;Barcelona;Universidad;Ático;148;6;3;12;Sí;No;Sí;Reformado;1954;2024;493800;600700;4058.78;21.65
+16;Santander;Ensanche;Ático;145;4;2;0;No;No;Sí;A reformar;1965;2014;125200;475200;3277.24;279.55
+17;Gijón;Ensanche;Ático;94;4;2;7;Sí;Sí;Sí;A reformar;1971;2012;57100;274400;2919.15;380.56
+18;Alicante;Centro;Ático;214;7;4;1;Sí;Sí;Sí;A reformar;1973;2020;744200;1238300;5786.45;66.39
+19;Bilbao;Norte;Ático;208;7;4;3;Sí;No;Sí;Buen estado;1954;2013;484300;1571300;7554.33;224.45
+20;Gijón;Universidad;Adosado;216;7;4;0;No;Sí;Sí;Obra nueva;2026;2011;256900;931100;4310.65;262.44
+21;Palma;Industrial;Ático;159;5;3;3;Sí;No;Sí;Obra nueva;2026;2021;831900;1350500;8493.71;62.34
+22;Madrid;San José;Adosado;100;3;1;0;No;No;No;Buen estado;1981;2014;133600;432000;4320.0;223.35
+23;Santander;Universidad;Chalet;190;7;3;0;No;Sí;No;Reformado;2008;2021;552400;947800;4988.42;71.58
+24;Madrid;Norte;Dúplex;85;2;1;8;Sí;Sí;Sí;Reformado;2008;2017;272100;637100;7495.29;134.14
+25;Sevilla;Las Lomas;Adosado;109;5;3;0;No;No;No;Obra nueva;2026;2016;138100;419600;3849.54;203.84
+26;Barcelona;San José;Dúplex;179;7;3;4;Sí;Sí;No;Buen estado;1993;2016;301400;783300;4375.98;159.89
+27;Barcelona;Ensanche;Dúplex;163;6;3;7;Sí;No;No;Buen estado;1969;2015;202100;600900;3686.5;197.33
+28;Pamplona;Ensanche;Adosado;159;6;3;0;No;Sí;Sí;Obra nueva;2026;2011;192800;650800;4093.08;237.55
+29;Sevilla;Jardines;Ático;106;4;2;2;No;Sí;Sí;Obra nueva;2026;2013;318500;1043800;9847.17;227.72
+30;Valladolid;Centro;Piso;106;4;2;10;Sí;Sí;Sí;Buen estado;2007;2016;293000;670600;6326.42;128.87
+31;Vigo;San José;Adosado;197;7;4;0;No;Sí;Sí;A reformar;2017;2017;262100;666300;3382.23;154.22
+32;Madrid;Casco Antiguo;Ático;126;4;2;12;Sí;No;Sí;Reformado;1983;2017;323700;785600;6234.92;142.69
+33;Valencia;Casco Antiguo;Ático;161;6;3;0;No;Sí;Sí;A reformar;1969;2024;653500;798000;4956.52;22.11
+34;Toledo;Norte;Adosado;127;5;3;0;No;Sí;Sí;Reformado;1956;2012;293400;953500;7507.87;224.98
+35;Barcelona;San José;Ático;166;6;3;7;Sí;Sí;Sí;A reformar;1997;2016;205200;603000;3632.53;193.86
+36;Gijón;Ensanche;Adosado;174;6;3;0;No;Sí;No;Buen estado;1963;2021;376600;653400;3755.17;73.5
+37;Valencia;San José;Adosado;180;7;3;0;No;No;Sí;A reformar;1986;2012;142600;606100;3367.22;325.04
+38;Sevilla;Las Lomas;Adosado;212;8;4;0;No;No;Sí;A reformar;1985;2017;233000;482600;2276.42;107.12
+39;Gijón;Universidad;Adosado;222;7;4;0;No;No;No;A reformar;2024;2012;141100;622500;2804.05;341.18
+40;Vigo;Jardines;Ático;192;6;3;6;Sí;Sí;Sí;Obra nueva;2026;2013;646700;1785700;9300.52;176.12
+41;Valladolid;Las Lomas;Adosado;110;4;2;0;No;No;No;Reformado;1986;2022;261100;405000;3681.82;55.11
+42;Madrid;Jardines;Ático;140;5;3;8;Sí;No;Sí;Obra nueva;2026;2021;761300;1267000;9050.0;66.43
+43;Pamplona;Las Lomas;Chalet;151;5;2;0;No;No;Sí;Reformado;1999;2016;228000;596900;3952.98;161.8
+44;Bilbao;San José;Chalet;149;6;3;0;No;Sí;Sí;Buen estado;1994;2019;461800;829200;5565.1;79.56
+45;Murcia;Jardines;Piso;218;7;4;9;Sí;Sí;Sí;Reformado;1964;2018;635900;1484100;6807.8;133.39
+46;Vitoria-Gasteiz;Ensanche;Piso;93;3;2;3;Sí;Sí;Sí;A reformar;1995;2015;87300;237000;2548.39;171.48
+47;Barcelona;Ensanche;Chalet;92;3;2;0;No;No;Sí;Reformado;1996;2012;128900;381600;4147.83;196.04
+48;Las Palmas de Gran Canaria;Sur;Piso;181;5;3;3;Sí;No;No;A reformar;1999;2016;314800;681300;3764.09;116.42
+49;Salamanca;San José;Adosado;148;6;3;0;No;No;No;Obra nueva;2026;2011;178900;785500;5307.43;339.07
+50;Vitoria-Gasteiz;Jardines;Adosado;120;3;1;0;No;No;No;Buen estado;1965;2011;148000;807700;6730.83;445.74
+51;Oviedo;Ensanche;Adosado;75;3;1;0;No;No;No;Obra nueva;2026;2020;148000;279500;3726.67;88.85
+52;Gijón;Jardines;Piso;236;8;4;11;Sí;Sí;Sí;Reformado;1988;2017;689400;1570200;6653.39;127.76
+53;Vigo;Jardines;Adosado;223;8;4;0;No;No;No;Reformado;2020;2016;713300;1714200;7687.0;140.32
+54;Las Palmas de Gran Canaria;San José;Chalet;177;5;3;0;No;No;No;A reformar;2001;2012;193400;722700;4083.05;273.68
+55;Palma;Universidad;Chalet;156;5;3;0;No;No;No;Buen estado;2011;2017;294700;672100;4308.33;128.06
+56;Sevilla;Industrial;Adosado;165;5;3;0;No;Sí;Sí;Buen estado;2014;2012;394000;1206400;7311.52;206.19
+57;Gijón;San José;Piso;147;5;3;6;Sí;No;No;Reformado;1970;2015;221200;666900;4536.73;201.49
+58;Salamanca;Las Lomas;Ático;220;7;3;3;Sí;No;Sí;Reformado;2001;2018;455400;926100;4209.55;103.36
+59;A Coruña;Las Lomas;Ático;270;10;6;8;Sí;No;Sí;Obra nueva;2026;2014;447400;1257000;4655.56;180.96
+60;Vitoria-Gasteiz;Ensanche;Adosado;141;5;2;0;No;No;No;Obra nueva;2026;2016;201300;567700;4026.24;182.02
+61;Valencia;Industrial;Piso;128;5;3;4;Sí;No;No;Reformado;2009;2023;698300;923000;7210.94;32.18
+62;Sevilla;Sur;Ático;161;5;3;11;Sí;Sí;Sí;Reformado;2005;2020;492100;884200;5491.93;79.68
+63;Alicante;Casco Antiguo;Dúplex;67;2;1;5;Sí;No;Sí;Obra nueva;2026;2024;367400;437400;6528.36;19.05
+64;San Sebastián;Industrial;Adosado;169;6;3;0;No;Sí;No;Buen estado;1959;2020;684000;1116100;6604.14;63.17
+65;Santander;Ensanche;Piso;221;7;3;11;Sí;No;Sí;Obra nueva;2026;2017;350300;888000;4018.1;153.5
+66;Murcia;Sur;Piso;235;7;4;7;Sí;No;No;A reformar;2020;2021;521600;801300;3409.79;53.62
+67;Málaga;Jardines;Piso;125;4;2;7;Sí;No;No;A reformar;2019;2019;265200;562300;4498.4;112.03
+68;Salamanca;Las Lomas;Piso;165;5;2;3;Sí;No;No;A reformar;1997;2022;299500;434300;2632.12;45.01
+69;Pamplona;Industrial;Dúplex;233;7;3;7;Sí;No;Sí;Buen estado;1996;2011;327400;1611000;6914.16;392.06
+70;Vigo;Sur;Piso;106;5;3;5;Sí;No;Sí;Obra nueva;2026;2021;329500;530000;5000.0;60.85
+71;Sevilla;Ensanche;Dúplex;108;3;1;12;Sí;No;Sí;Obra nueva;2026;2012;165100;501400;4642.59;203.69
+72;Cádiz;Industrial;Adosado;74;2;1;0;No;Sí;No;Obra nueva;2026;2024;485500;586700;7928.38;20.84
+73;Córdoba;Centro;Adosado;153;4;2;0;No;No;No;Reformado;2017;2012;225500;1057400;6911.11;368.91
+74;A Coruña;Las Lomas;Ático;231;8;5;9;Sí;No;Sí;Reformado;2008;2023;735100;972100;4208.23;32.24
+75;Valencia;San José;Adosado;226;7;3;0;No;Sí;No;Buen estado;1956;2016;471400;1018600;4507.08;116.08
+76;Zaragoza;Sur;Dúplex;168;7;4;11;Sí;Sí;Sí;Buen estado;2005;2022;607000;917400;5460.71;51.14
+77;Palma;Casco Antiguo;Piso;164;5;2;6;Sí;Sí;Sí;Buen estado;1996;2024;608900;761000;4640.24;24.98
+78;Cádiz;Industrial;Adosado;95;3;1;0;No;No;No;Buen estado;1961;2011;114500;622500;6552.63;443.67
+79;Palma;Jardines;Chalet;256;8;4;0;No;No;No;Obra nueva;2026;2011;745800;2699000;10542.97;261.89
+80;Bilbao;Industrial;Adosado;180;5;2;0;No;No;No;Reformado;1985;2014;313000;1204100;6689.44;284.7
+81;Córdoba;Las Lomas;Dúplex;84;4;2;4;Sí;No;Sí;A reformar;1965;2023;174900;220500;2625.0;26.07
+82;Pamplona;Centro;Dúplex;120;4;3;12;Sí;No;No;Obra nueva;2026;2017;424900;965600;8046.67;127.25
+83;Bilbao;Industrial;Piso;170;5;2;4;Sí;Sí;No;Buen estado;1955;2022;718800;994200;5848.24;38.31
+84;Córdoba;Casco Antiguo;Chalet;184;6;3;0;No;No;No;Obra nueva;2026;2025;1412600;1544300;8392.93;9.32
+85;Alicante;Norte;Dúplex;145;5;3;3;Sí;No;Sí;A reformar;1998;2024;602700;749000;5165.52;24.27
+86;A Coruña;Norte;Chalet;56;2;1;0;No;No;Sí;Reformado;1978;2021;307000;509400;9096.43;65.93
+87;Madrid;Jardines;Piso;147;5;3;5;Sí;Sí;Sí;Reformado;2014;2018;500200;1046400;7118.37;109.2
+88;Palma;Las Lomas;Chalet;176;6;3;0;No;No;No;A reformar;1983;2013;132900;493900;2806.25;271.63
+89;Las Palmas de Gran Canaria;San José;Dúplex;207;6;4;2;Sí;Sí;No;A reformar;1976;2017;289400;763900;3690.34;163.96
+90;Oviedo;Universidad;Dúplex;139;5;3;12;Sí;Sí;No;Reformado;1989;2015;159900;545900;3927.34;241.4
+91;Zaragoza;Centro;Dúplex;62;3;1;8;Sí;Sí;Sí;Buen estado;2018;2023;365300;479800;7738.71;31.34
+92;Granada;Centro;Piso;71;3;1;5;Sí;No;No;Obra nueva;2026;2023;397200;518400;7301.41;30.51
+93;Valencia;Sur;Ático;125;5;2;5;Sí;No;Sí;A reformar;1989;2012;150500;501800;4014.4;233.42
+94;Granada;San José;Dúplex;55;3;1;11;Sí;No;Sí;A reformar;1963;2016;71300;173400;3152.73;143.2
+95;Las Palmas de Gran Canaria;Industrial;Chalet;163;6;3;0;No;Sí;No;Reformado;1982;2019;711000;1511000;9269.94;112.52
+96;Las Palmas de Gran Canaria;Centro;Adosado;83;3;1;0;No;No;No;Buen estado;2018;2013;139900;518200;6243.37;270.41
+97;Salamanca;Casco Antiguo;Ático;109;4;3;7;Sí;Sí;Sí;A reformar;1968;2018;286500;559900;5136.7;95.43
+98;Salamanca;Sur;Piso;79;3;2;12;Sí;Sí;No;Obra nueva;2026;2014;154100;493500;6246.84;220.25
+99;Gijón;Las Lomas;Dúplex;266;9;5;4;Sí;No;No;Reformado;1965;2013;220600;891100;3350.0;303.94
+100;Gijón;Norte;Chalet;90;4;2;0;No;No;Sí;A reformar;1990;2020;339200;593100;6590.0;74.85
+101;Bilbao;San José;Adosado;169;6;3;0;No;No;Sí;Reformado;1984;2021;484500;724900;4289.35;49.62
+102;Vigo;Industrial;Dúplex;218;8;4;10;Sí;No;No;Buen estado;2008;2025;1402800;1537900;7054.59;9.63
+103;Oviedo;Norte;Dúplex;152;5;2;7;Sí;No;Sí;Obra nueva;2026;2020;661100;1200200;7896.05;81.55
+104;A Coruña;Centro;Ático;206;7;4;9;Sí;Sí;Sí;Reformado;2017;2016;827800;1918400;9312.62;131.75
+105;Zaragoza;Jardines;Ático;216;7;4;11;Sí;No;Sí;A reformar;1974;2025;1151400;1257200;5820.37;9.19
+106;Bilbao;San José;Dúplex;102;4;2;8;Sí;No;No;Obra nueva;2026;2016;219100;513800;5037.25;134.5
+107;Palma;Universidad;Ático;166;7;3;3;Sí;No;Sí;A reformar;1954;2024;402600;502300;3025.9;24.76
+108;Valencia;Universidad;Chalet;138;4;2;0;No;No;No;Buen estado;1960;2017;190500;523700;3794.93;174.91
+109;Málaga;Jardines;Dúplex;165;5;3;3;Sí;No;No;Buen estado;1997;2013;287300;1125600;6821.82;291.79
+110;Las Palmas de Gran Canaria;Las Lomas;Chalet;222;8;4;0;No;No;Sí;Reformado;1959;2014;264400;1003700;4521.17;279.61
+111;Santander;Universidad;Dúplex;119;5;3;5;Sí;No;Sí;Obra nueva;2026;2021;324900;530900;4461.34;63.4
+112;Madrid;Centro;Ático;118;4;3;8;Sí;Sí;Sí;Obra nueva;2026;2023;861800;1120400;9494.92;30.01
+113;A Coruña;San José;Chalet;143;6;3;0;No;No;Sí;Buen estado;1953;2023;549400;754400;5275.52;37.31
+114;Valladolid;Universidad;Piso;81;4;2;8;Sí;No;Sí;Reformado;1960;2016;101000;275900;3406.17;173.17
+115;Zaragoza;Universidad;Chalet;111;3;2;0;No;No;No;Reformado;1999;2017;236900;502100;4523.42;111.95
+116;Gijón;Universidad;Chalet;117;4;2;0;No;Sí;No;Buen estado;1980;2024;404000;477100;4077.78;18.09
+117;Bilbao;Norte;Adosado;116;4;3;0;No;Sí;No;Obra nueva;2026;2016;325500;959900;8275.0;194.9
+118;Vitoria-Gasteiz;Jardines;Dúplex;208;8;4;1;No;Sí;No;Buen estado;1958;2019;835800;1555300;7477.4;86.09
+119;Valladolid;Casco Antiguo;Ático;159;6;4;10;Sí;No;Sí;Obra nueva;2026;2024;878200;1067400;6713.21;21.54
+120;Zaragoza;Casco Antiguo;Chalet;151;6;4;0;No;No;No;A reformar;1968;2016;340100;841300;5571.52;147.37
+121;Salamanca;Norte;Piso;112;5;2;11;Sí;No;No;Reformado;1993;2015;227600;766600;6844.64;236.82
+122;Toledo;Industrial;Estudio;53;1;1;11;Sí;Sí;No;Obra nueva;2026;2022;240500;376300;7100.0;56.47
+123;Sevilla;San José;Adosado;149;6;4;0;No;No;No;Buen estado;1998;2016;238400;625000;4194.63;162.16
+124;Murcia;San José;Ático;146;4;2;10;Sí;No;Sí;Reformado;1991;2011;198400;719000;4924.66;262.4
+125;Toledo;Universidad;Adosado;157;6;3;0;No;No;No;Reformado;1971;2017;242100;569800;3629.3;135.36
+126;Córdoba;Casco Antiguo;Adosado;148;4;2;0;No;No;Sí;A reformar;1979;2021;377700;634900;4289.86;68.1
+127;Palma;Universidad;Estudio;57;1;1;7;Sí;No;Sí;Obra nueva;2026;2016;93600;210400;3691.23;124.79
+128;Granada;Jardines;Chalet;115;4;2;0;No;Sí;Sí;Reformado;1996;2011;262500;996100;8661.74;279.47
+129;Madrid;San José;Piso;82;2;1;4;Sí;Sí;Sí;Obra nueva;2026;2011;133600;446700;5447.56;234.36
+130;Sevilla;Sur;Chalet;128;5;3;0;No;No;Sí;A reformar;1971;2025;546700;599600;4684.38;9.68
+131;Córdoba;Ensanche;Adosado;265;9;4;0;No;Sí;No;Buen estado;1974;2013;306900;927800;3501.13;202.31
+132;Las Palmas de Gran Canaria;Sur;Dúplex;166;6;3;8;Sí;No;Sí;Buen estado;1954;2020;408600;788200;4748.19;92.9
+133;Las Palmas de Gran Canaria;San José;Ático;92;3;1;6;Sí;Sí;Sí;Reformado;1981;2015;174900;452500;4918.48;158.72
+134;Gijón;Jardines;Adosado;158;6;3;0;No;Sí;No;Obra nueva;2026;2014;378000;1412500;8939.87;273.68
+135;Málaga;Centro;Ático;90;2;1;0;No;Sí;Sí;A reformar;1990;2017;214300;541200;6013.33;152.54
+136;Valencia;Ensanche;Ático;149;5;2;8;Sí;No;Sí;Obra nueva;2026;2020;395800;766500;5144.3;93.66
+137;Valencia;Universidad;Ático;122;4;2;6;Sí;No;Sí;Reformado;2012;2020;348700;561200;4600.0;60.94
+138;Murcia;Ensanche;Chalet;168;6;3;0;No;Sí;No;A reformar;2013;2012;148900;603300;3591.07;305.17
+139;Zaragoza;Norte;Dúplex;260;9;5;6;Sí;Sí;No;Reformado;2006;2023;1552600;1977800;7606.92;27.39
+140;Bilbao;Universidad;Dúplex;175;6;3;10;Sí;No;No;Obra nueva;2026;2021;417000;719500;4111.43;72.54
+141;San Sebastián;Norte;Dúplex;146;4;2;7;Sí;Sí;No;Obra nueva;2026;2011;358800;1185800;8121.92;230.49
+142;Madrid;Jardines;Dúplex;255;8;4;6;Sí;Sí;No;A reformar;2004;2023;1192400;1606100;6298.43;34.69
+143;Las Palmas de Gran Canaria;Universidad;Chalet;183;5;2;0;No;Sí;Sí;Reformado;2021;2011;184600;882700;4823.5;378.17
+144;Bilbao;Jardines;Piso;254;8;4;7;Sí;Sí;No;Buen estado;1995;2013;423300;1527700;6014.57;260.9
+145;Bilbao;Casco Antiguo;Chalet;168;6;3;0;No;Sí;No;A reformar;1978;2019;417100;876300;5216.07;110.09
+146;Palma;Ensanche;Dúplex;78;4;2;9;Sí;Sí;Sí;Obra nueva;2026;2020;227600;377300;4837.18;65.77
+147;Oviedo;Jardines;Adosado;109;4;2;0;No;No;No;Buen estado;2018;2017;254900;658600;6042.2;158.38
+148;Santander;Las Lomas;Chalet;244;9;5;0;No;No;No;Buen estado;1963;2023;733700;998200;4090.98;36.05
+149;Vigo;San José;Ático;136;5;2;3;Sí;Sí;Sí;Buen estado;2020;2020;388900;689600;5070.59;77.32
+150;Valladolid;Industrial;Adosado;85;4;2;0;No;Sí;Sí;A reformar;1997;2024;382800;471500;5547.06;23.17
+151;Cádiz;Ensanche;Chalet;185;7;3;0;No;No;Sí;A reformar;1987;2014;218300;635500;3435.14;191.11
+152;Alicante;Las Lomas;Adosado;163;5;2;0;No;Sí;No;Obra nueva;2026;2022;479500;704000;4319.02;46.82
+153;Vigo;San José;Adosado;245;9;5;0;No;No;Sí;Reformado;1965;2019;572200;1029100;4200.41;79.85
+154;Pamplona;Norte;Dúplex;180;6;3;1;No;Sí;Sí;Reformado;1999;2012;457200;1409700;7831.67;208.33
+155;Pamplona;Jardines;Dúplex;223;7;4;7;Sí;Sí;Sí;Buen estado;1961;2011;428500;1567100;7027.35;265.72
+156;Zaragoza;Industrial;Piso;108;4;2;4;Sí;No;No;Obra nueva;2026;2017;361600;855300;7919.44;136.53
+157;Vitoria-Gasteiz;Universidad;Piso;122;4;2;5;Sí;Sí;Sí;Reformado;2005;2012;99200;472000;3868.85;375.81
+158;Santander;Industrial;Dúplex;181;6;3;5;Sí;Sí;No;Reformado;1972;2020;774100;1417600;7832.04;83.13
+159;Granada;Industrial;Dúplex;140;5;3;5;Sí;No;Sí;Reformado;1995;2020;640200;1104500;7889.29;72.52
+160;Pamplona;Ensanche;Adosado;162;7;4;0;No;No;Sí;Buen estado;1980;2025;439300;482800;2980.25;9.9
+161;San Sebastián;Las Lomas;Adosado;135;4;2;0;No;No;Sí;A reformar;1973;2020;184600;317700;2353.33;72.1
+162;Valencia;Sur;Dúplex;200;6;3;3;Sí;No;Sí;Obra nueva;2026;2020;701500;1181300;5906.5;68.4
+163;Córdoba;Industrial;Piso;65;2;1;11;Sí;Sí;Sí;Obra nueva;2026;2016;209700;563500;8669.23;168.72
+164;Málaga;San José;Piso;230;7;3;7;Sí;No;Sí;A reformar;2004;2017;370600;744600;3237.39;100.92
+165;Murcia;Norte;Chalet;136;4;2;0;No;No;No;Reformado;2010;2016;330800;1021900;7513.97;208.92
+166;Zaragoza;Jardines;Piso;245;8;4;10;Sí;No;No;A reformar;2015;2016;532400;1259100;5139.18;136.5
+167;A Coruña;San José;Dúplex;205;8;5;0;No;No;Sí;Buen estado;1980;2020;521200;832200;4059.51;59.67
+168;Pamplona;Las Lomas;Piso;116;4;2;4;Sí;No;Sí;Buen estado;1954;2022;247900;378000;3258.62;52.48
+169;Barcelona;Norte;Piso;155;6;3;8;Sí;No;No;Buen estado;1999;2021;475700;834100;5381.29;75.34
+170;Madrid;San José;Adosado;155;6;3;0;No;No;No;A reformar;1985;2011;98900;517700;3340.0;423.46
+171;Valencia;Industrial;Dúplex;75;2;1;2;No;Sí;No;Reformado;1953;2023;451200;590300;7870.67;30.83
+172;Alicante;Sur;Adosado;166;7;4;0;No;No;Sí;A reformar;1976;2024;535000;631200;3802.41;17.98
+173;Zaragoza;San José;Adosado;85;4;2;0;No;No;No;Buen estado;1976;2014;113200;341700;4020.0;201.86
+174;Alicante;Universidad;Adosado;235;8;4;0;No;No;No;Reformado;1975;2020;481900;813600;3462.13;68.83
+175;Pamplona;Universidad;Piso;187;6;3;5;Sí;No;No;Reformado;1953;2024;550900;675400;3611.76;22.6
+176;Granada;San José;Chalet;142;5;3;0;No;Sí;No;A reformar;1988;2021;356100;586800;4132.39;64.79
+177;Vitoria-Gasteiz;Industrial;Dúplex;234;7;4;11;Sí;No;No;Buen estado;2004;2024;1425800;1741500;7442.31;22.14
+178;San Sebastián;Industrial;Piso;201;7;3;11;Sí;Sí;No;Reformado;1974;2016;465300;1369300;6812.44;194.28
+179;Córdoba;Jardines;Ático;69;2;1;4;Sí;Sí;Sí;Reformado;1967;2021;341800;562200;8147.83;64.48
+180;Cádiz;Norte;Ático;76;3;2;11;Sí;No;Sí;Reformado;1975;2013;127300;543800;7155.26;327.18
+181;Toledo;San José;Chalet;192;6;4;0;No;No;No;A reformar;1953;2019;399900;852200;4438.54;113.1
+182;San Sebastián;Universidad;Ático;104;3;1;2;Sí;Sí;Sí;Buen estado;1972;2017;199700;403400;3878.85;102.0
+183;Gijón;Universidad;Chalet;123;4;2;0;No;No;No;Obra nueva;2026;2017;331700;701000;5699.19;111.34
+184;Toledo;Jardines;Piso;194;6;3;12;Sí;Sí;Sí;Reformado;2012;2022;944900;1345800;6937.11;42.43
+185;Alicante;Ensanche;Chalet;198;8;4;0;No;No;No;Reformado;1977;2012;227200;829400;4188.89;265.05
+186;Valencia;Universidad;Dúplex;227;8;4;1;Sí;Sí;Sí;Obra nueva;2026;2022;719400;1037500;4570.48;44.22
+187;Vigo;Universidad;Ático;119;5;3;5;Sí;Sí;Sí;Buen estado;2002;2014;130000;478900;4024.37;268.38
+188;Vigo;Casco Antiguo;Chalet;223;7;4;0;No;No;No;Reformado;1969;2023;1191000;1554200;6969.51;30.5
+189;Pamplona;Las Lomas;Adosado;276;9;5;0;No;Sí;Sí;Buen estado;2009;2023;717200;994600;3603.62;38.68
+190;Alicante;Jardines;Chalet;198;7;4;0;No;Sí;Sí;Obra nueva;2026;2012;663300;1951900;9858.08;194.27
+191;Bilbao;Las Lomas;Dúplex;203;7;4;5;Sí;Sí;No;A reformar;1950;2022;349700;508300;2503.94;45.35
+192;Valencia;Jardines;Dúplex;62;3;1;4;Sí;No;No;Obra nueva;2026;2019;305700;542400;8748.39;77.43
+193;Salamanca;Industrial;Ático;148;5;2;8;Sí;Sí;Sí;A reformar;1987;2011;264600;896200;6055.41;238.7
+194;Vigo;Centro;Piso;146;6;3;7;Sí;No;Sí;Obra nueva;2026;2014;362500;1149000;7869.86;216.97
+195;Palma;Industrial;Adosado;203;6;3;0;No;No;Sí;Buen estado;1959;2023;1068000;1354500;6672.41;26.83
+196;A Coruña;Centro;Ático;202;6;3;12;Sí;No;Sí;Obra nueva;2026;2018;893900;1780900;8816.34;99.23
+197;Vigo;Ensanche;Chalet;223;7;4;0;No;No;No;Reformado;1996;2016;441900;1016700;4559.19;130.07
+198;Palma;Norte;Adosado;257;9;5;0;No;Sí;Sí;Buen estado;1967;2012;365900;1605500;6247.08;338.78
+199;Madrid;Ensanche;Piso;135;4;2;12;Sí;Sí;Sí;A reformar;1996;2017;172400;387900;2873.33;125.0
+200;Oviedo;Ensanche;Ático;239;8;4;8;Sí;Sí;Sí;Reformado;2003;2018;422400;989800;4141.42;134.33
+201;Bilbao;Ensanche;Piso;191;6;3;3;Sí;Sí;No;A reformar;1997;2020;302700;550700;2883.25;81.93
+202;Murcia;Casco Antiguo;Ático;165;6;3;2;Sí;No;Sí;Buen estado;1950;2014;274700;951400;5766.06;246.34
+203;Barcelona;Centro;Ático;188;7;4;8;Sí;No;Sí;Obra nueva;2026;2018;964400;1813100;9644.15;88.0
+204;Bilbao;Universidad;Piso;151;4;2;9;Sí;No;Sí;Obra nueva;2026;2019;340900;593300;3929.14;74.04
+205;Murcia;Universidad;Adosado;97;4;2;0;No;Sí;Sí;Buen estado;1965;2022;218500;323200;3331.96;47.92
+206;Santander;Industrial;Dúplex;236;7;4;6;Sí;Sí;Sí;A reformar;1956;2025;1196800;1300400;5510.17;8.66
+207;Palma;Universidad;Adosado;65;3;2;0;No;No;Sí;A reformar;1982;2016;69600;176600;2716.92;153.74
+208;Córdoba;Las Lomas;Adosado;179;6;3;0;No;No;No;Buen estado;1996;2017;288500;599400;3348.6;107.76
+209;Bilbao;Las Lomas;Dúplex;144;6;3;11;Sí;No;No;Obra nueva;2026;2024;479700;565900;3929.86;17.97
+210;Pamplona;San José;Dúplex;69;2;1;10;Sí;Sí;Sí;Reformado;1986;2019;204000;374400;5426.09;83.53
+211;Salamanca;Las Lomas;Chalet;52;2;1;0;No;No;Sí;Obra nueva;2026;2014;75100;233800;4496.15;211.32
+212;Vigo;Las Lomas;Adosado;161;5;3;0;No;Sí;No;Buen estado;1981;2011;146400;529700;3290.06;261.82
+213;Vigo;Centro;Chalet;233;8;4;0;No;No;Sí;Buen estado;2015;2019;1111500;2012600;8637.77;81.07
+214;Granada;San José;Dúplex;190;6;3;12;Sí;Sí;No;Reformado;1973;2015;354500;957700;5040.53;170.16
+215;Valladolid;San José;Piso;186;6;3;10;Sí;Sí;Sí;Reformado;1976;2022;629900;925800;4977.42;46.98
+216;Granada;Industrial;Chalet;184;7;4;0;No;Sí;Sí;Reformado;1994;2019;833100;1827400;9931.52;119.35
+217;Valladolid;Jardines;Chalet;157;5;3;0;No;No;Sí;A reformar;2009;2022;676400;932800;5941.4;37.91
+218;Málaga;Las Lomas;Piso;111;4;2;0;No;No;Sí;Obra nueva;2026;2011;85300;449200;4046.85;426.61
+219;San Sebastián;Centro;Ático;169;7;3;5;Sí;No;Sí;A reformar;1984;2014;393500;1119500;6624.26;184.5
+220;Santander;Casco Antiguo;Adosado;138;4;2;0;No;No;Sí;A reformar;1983;2012;145100;515600;3736.23;255.34
+221;Málaga;Casco Antiguo;Ático;217;7;4;3;Sí;No;Sí;Buen estado;1965;2016;548100;1269800;5851.61;131.67
+222;Valladolid;Casco Antiguo;Chalet;123;4;2;0;No;No;No;Reformado;1998;2011;269600;872300;7091.87;223.55
+223;Toledo;San José;Adosado;249;9;5;0;No;No;No;Reformado;1997;2020;561800;1066300;4282.33;89.8
+224;Granada;Centro;Adosado;134;5;3;0;No;Sí;Sí;Reformado;1973;2018;523000;1025600;7653.73;96.1
+225;Pamplona;Norte;Piso;204;7;4;3;Sí;Sí;Sí;A reformar;1991;2024;846700;1011600;4958.82;19.48
+226;Palma;Centro;Piso;82;2;1;9;Sí;No;No;Buen estado;1997;2019;253900;472600;5763.41;86.14
+227;Oviedo;Casco Antiguo;Ático;144;5;3;3;Sí;No;Sí;A reformar;1989;2012;174000;734300;5099.31;322.01
+228;Palma;Industrial;Piso;238;8;4;10;Sí;No;No;Buen estado;1975;2013;459900;1370000;5756.3;197.89
+229;Las Palmas de Gran Canaria;Ensanche;Dúplex;229;7;4;7;Sí;No;Sí;Reformado;1961;2022;596700;922800;4029.69;54.65
+230;Granada;Las Lomas;Dúplex;89;4;2;9;Sí;No;Sí;Buen estado;1958;2015;105100;297000;3337.08;182.59
+231;Murcia;Norte;Piso;272;9;5;5;Sí;Sí;No;Obra nueva;2026;2013;685300;1921200;7063.24;180.34
+232;Palma;Universidad;Dúplex;103;3;2;9;Sí;Sí;No;Buen estado;1984;2019;181100;354900;3445.63;95.97
+233;Las Palmas de Gran Canaria;Norte;Ático;191;7;3;7;Sí;Sí;Sí;Reformado;2018;2011;298600;1507900;7894.76;404.99
+234;Sevilla;Casco Antiguo;Piso;147;6;3;10;Sí;Sí;Sí;Buen estado;1990;2014;234300;816200;5552.38;248.36
+235;Madrid;Jardines;Ático;153;6;3;2;No;No;Sí;Buen estado;2022;2014;381000;1109000;7248.37;191.08
+236;Granada;Las Lomas;Ático;152;6;3;11;Sí;No;Sí;Reformado;1954;2011;145300;556000;3657.89;282.66
+237;Málaga;Universidad;Ático;197;6;4;11;Sí;No;Sí;Reformado;1996;2020;493100;853800;4334.01;73.15
+238;Oviedo;Jardines;Adosado;137;5;2;0;No;No;Sí;Reformado;1956;2015;315800;908800;6633.58;187.78
+239;Vigo;Centro;Adosado;194;6;4;0;No;No;No;Buen estado;1994;2015;404600;1392800;7179.38;244.24
+240;Murcia;Jardines;Dúplex;139;4;3;0;No;No;Sí;Obra nueva;2026;2024;973600;1189800;8559.71;22.21
+241;Granada;Universidad;Piso;164;5;3;10;Sí;No;No;Reformado;1984;2016;225300;552100;3366.46;145.05
+242;Vigo;Sur;Adosado;121;4;2;0;No;Sí;No;Buen estado;2001;2023;480800;613000;5066.12;27.5
+243;Santander;San José;Dúplex;128;4;2;3;Sí;Sí;No;Buen estado;2023;2019;269000;583100;4555.47;116.77
+244;Madrid;Norte;Piso;157;5;3;0;No;No;No;Reformado;1985;2013;264600;991800;6317.2;274.83
+245;Salamanca;Sur;Adosado;189;7;3;0;No;No;Sí;A reformar;1984;2021;432200;715200;3784.13;65.48
+246;Palma;Ensanche;Chalet;135;5;2;0;No;No;Sí;Reformado;2001;2024;568300;665500;4929.63;17.1
+247;Alicante;San José;Chalet;143;5;3;0;No;No;No;Obra nueva;2026;2011;254500;989500;6919.58;288.8
+248;Barcelona;Casco Antiguo;Dúplex;168;5;2;4;Sí;No;Sí;Buen estado;1960;2017;443600;902100;5369.64;103.36
+249;Valladolid;San José;Dúplex;246;8;4;4;Sí;No;No;Buen estado;1952;2025;963200;1070000;4349.59;11.09
+250;Toledo;Jardines;Ático;209;7;4;6;Sí;Sí;Sí;Reformado;1971;2022;1218300;1892200;9053.59;55.31
+251;Oviedo;Sur;Piso;132;5;2;12;Sí;Sí;No;A reformar;2022;2016;211500;531200;4024.24;151.16
+252;A Coruña;Industrial;Dúplex;224;8;4;5;Sí;Sí;No;Buen estado;1973;2020;954000;1721200;7683.93;80.42
+253;Sevilla;Sur;Chalet;131;5;3;0;No;No;No;Reformado;1985;2011;169800;846900;6464.89;398.76
+254;Palma;San José;Dúplex;169;6;3;0;No;Sí;No;Obra nueva;2026;2023;799500;1015300;6007.69;26.99
+255;Murcia;Norte;Dúplex;157;6;3;1;No;Sí;Sí;Obra nueva;2026;2020;730600;1408700;8972.61;92.81
+256;Córdoba;Casco Antiguo;Chalet;117;5;2;0;No;No;Sí;Buen estado;2015;2024;570100;672800;5750.43;18.01
+257;Gijón;Jardines;Chalet;123;4;2;0;No;Sí;No;Buen estado;1981;2012;308700;1062500;8638.21;244.19
+258;Toledo;Norte;Ático;207;7;4;10;Sí;No;Sí;Buen estado;1989;2011;427500;1546700;7471.98;261.8
+259;Las Palmas de Gran Canaria;Sur;Ático;225;8;5;10;Sí;No;Sí;Reformado;2003;2022;1024500;1399700;6220.89;36.62
+260;Vigo;Sur;Piso;270;8;5;10;Sí;No;No;A reformar;2001;2019;483000;1010900;3744.07;109.3
+261;Madrid;San José;Ático;264;9;5;4;Sí;Sí;Sí;Buen estado;2009;2019;714100;1269800;4809.85;77.82
+262;Córdoba;Casco Antiguo;Adosado;95;3;1;0;No;Sí;Sí;A reformar;2023;2024;314400;383900;4041.05;22.11
+263;Cádiz;Jardines;Dúplex;206;8;4;10;Sí;No;Sí;A reformar;2008;2023;884200;1116400;5419.42;26.26
+264;Málaga;Norte;Piso;217;7;4;5;Sí;Sí;Sí;A reformar;1977;2012;244100;1107300;5102.76;353.63
+265;Zaragoza;Norte;Piso;144;6;3;11;Sí;Sí;No;A reformar;2015;2017;294400;721500;5010.42;145.07
+266;Córdoba;Universidad;Dúplex;165;5;2;12;Sí;No;Sí;Obra nueva;2026;2024;608400;762500;4621.21;25.33
+267;Bilbao;Casco Antiguo;Adosado;212;7;3;0;No;Sí;Sí;Obra nueva;2026;2021;872900;1458700;6880.66;67.11
+268;Córdoba;Sur;Adosado;118;4;3;0;No;Sí;No;A reformar;2013;2014;121300;469900;3982.2;287.39
+269;Barcelona;San José;Adosado;288;10;5;0;No;No;No;Obra nueva;2026;2020;985500;1627300;5650.35;65.12
+270;Salamanca;Centro;Adosado;211;7;3;0;No;No;No;A reformar;1962;2012;328100;1128900;5350.24;244.07
+271;Granada;Ensanche;Chalet;93;2;1;0;No;No;Sí;A reformar;2019;2014;96400;281100;3022.58;191.6
+272;Gijón;Jardines;Chalet;127;5;3;0;No;No;Sí;Obra nueva;2026;2013;317300;1268200;9985.83;299.68
+273;Málaga;Las Lomas;Dúplex;147;5;3;9;Sí;No;No;Buen estado;1951;2019;251600;519600;3534.69;106.52
+274;Murcia;Casco Antiguo;Ático;156;5;3;7;Sí;Sí;Sí;Reformado;1953;2021;680500;1158400;7425.64;70.23
+275;Salamanca;Jardines;Chalet;180;7;4;0;No;Sí;No;Buen estado;1968;2016;503000;1453400;8074.44;188.95
+276;Vigo;Jardines;Adosado;188;6;4;0;No;No;No;Buen estado;1977;2015;459000;1160800;6174.47;152.9
+277;Valladolid;Sur;Ático;90;3;1;12;Sí;Sí;Sí;Buen estado;1998;2022;300900;448600;4984.44;49.09
+278;Pamplona;Industrial;Piso;243;8;4;0;No;No;No;A reformar;1981;2014;436800;1252200;5153.09;186.68
+279;Oviedo;San José;Chalet;92;3;1;0;No;No;Sí;A reformar;2008;2011;83400;392600;4267.39;370.74
+280;Vitoria-Gasteiz;Ensanche;Ático;181;7;4;2;Sí;No;Sí;Buen estado;1974;2016;264200;632000;3491.71;139.21
+281;Vitoria-Gasteiz;Universidad;Chalet;35;2;1;0;No;No;No;Buen estado;1950;2017;49700;132400;3782.86;166.4
+282;Valencia;Norte;Adosado;165;6;3;0;No;No;No;Buen estado;1974;2025;873300;954400;5784.24;9.29
+283;Palma;Industrial;Dúplex;132;4;2;9;Sí;No;No;Reformado;2017;2020;589700;986400;7472.73;67.27
+284;Córdoba;Las Lomas;Piso;155;5;3;4;Sí;Sí;Sí;Reformado;2012;2021;277100;484300;3124.52;74.77
+285;Alicante;Ensanche;Dúplex;122;4;2;2;No;No;No;Buen estado;1962;2013;141100;446000;3655.74;216.09
+286;Bilbao;San José;Ático;151;5;2;4;Sí;No;Sí;A reformar;1984;2015;149300;516400;3419.87;245.88
+287;Granada;Centro;Dúplex;63;1;1;0;No;Sí;Sí;Reformado;2012;2019;300300;544100;8636.51;81.19
+288;Sevilla;Ensanche;Chalet;195;7;4;0;No;Sí;Sí;Obra nueva;2026;2012;248500;1103000;5656.41;343.86
+289;Toledo;Centro;Piso;146;6;4;0;No;Sí;No;Obra nueva;2026;2012;328300;1122300;7686.99;241.85
+290;Vitoria-Gasteiz;Universidad;Dúplex;150;6;3;9;Sí;Sí;No;A reformar;2007;2023;338400;471800;3145.33;39.42
+291;Vigo;Jardines;Chalet;182;6;3;0;No;Sí;No;A reformar;2010;2020;679100;1236900;6796.15;82.14
+292;Málaga;Norte;Adosado;82;3;1;0;No;No;Sí;A reformar;1968;2019;179500;366100;4464.63;103.96
+293;Córdoba;Centro;Estudio;52;1;1;5;Sí;No;No;Obra nueva;2026;2024;311000;372300;7159.62;19.71
+294;Granada;Sur;Adosado;170;7;4;0;No;No;Sí;Reformado;1968;2011;177800;862400;5072.94;385.04
+295;Salamanca;Sur;Ático;296;10;5;6;Sí;No;Sí;Obra nueva;2026;2021;1218900;1901400;6423.65;55.99
+296;Zaragoza;Las Lomas;Ático;236;9;5;11;Sí;No;Sí;Buen estado;2012;2014;241700;834200;3534.75;245.14
+297;Valladolid;Jardines;Dúplex;176;5;3;5;Sí;No;No;Reformado;1962;2014;458700;1290900;7334.66;181.43
+298;Barcelona;Sur;Ático;171;5;2;8;Sí;No;Sí;A reformar;2021;2014;239300;731800;4279.53;205.81
+299;Vitoria-Gasteiz;Jardines;Piso;133;5;2;11;Sí;Sí;Sí;Reformado;1988;2013;303900;895700;6734.59;194.74
+300;Alicante;San José;Piso;181;6;3;4;Sí;Sí;Sí;Reformado;1954;2025;808700;886100;4895.58;9.57
