@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de Machine Learning para empezar</title>
+<style>
+  :root {
+    --fondo: #f6f7fb;
+    --texto: #1f2430;
+    --suave: #5b6275;
+    --tarjeta: #ffffff;
+    --borde: #e3e6ef;
+    --codigo: #1e2230;
+    --codigo-texto: #e8ebf5;
+
+    --azul: #2f6fed;    --azul-claro: #e8f0ff;
+    --verde: #1f9d55;   --verde-claro: #e5f6ec;
+    --morado: #7c3aed;  --morado-claro: #f1eafe;
+    --rosa: #db2777;    --rosa-claro: #fde8f1;
+    --rojo: #dc2626;    --rojo-claro: #fdeaea;
+    --naranja: #ea7a0c; --naranja-claro: #fff1e3;
+    --turquesa: #0e9aa7; --turquesa-claro: #e2f6f8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+    background: var(--fondo);
+    color: var(--texto);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  .contenedor { max-width: 960px; margin: 0 auto; padding: 32px 16px 64px; }
+
+  header { text-align: center; margin-bottom: 36px; }
+  header h1 { font-size: 2.2rem; margin: 0 0 8px; }
+  header p { color: var(--suave); margin: 0; font-size: 1.1rem; }
+
+  nav {
+    display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+    margin: 0 0 40px;
+  }
+  nav a {
+    text-decoration: none; color: #fff; font-weight: 600; font-size: .9rem;
+    padding: 6px 14px; border-radius: 999px;
+  }
+
+  h2.seccion { font-size: 1.5rem; margin: 48px 0 16px; }
+
+  .caja {
+    background: var(--tarjeta); border: 1px solid var(--borde);
+    border-radius: 14px; padding: 20px 24px; margin-bottom: 20px;
+  }
+
+  /* Familias */
+  .familias { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+  .familia { border-radius: 12px; padding: 16px; }
+  .familia h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .familia p { margin: 0; font-size: .95rem; }
+
+  /* Receta común */
+  .pasos { counter-reset: paso; list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .pasos li {
+    counter-increment: paso; display: flex; gap: 12px; align-items: baseline;
+    padding: 8px 12px; border-radius: 10px; background: var(--fondo);
+  }
+  .pasos li::before {
+    content: counter(paso); flex: 0 0 28px; height: 28px; border-radius: 50%;
+    background: var(--texto); color: #fff; font-weight: 700;
+    display: inline-flex; align-items: center; justify-content: center; font-size: .85rem;
+  }
+  .pasos li.cambia { background: #fff6d6; }
+  .pasos li.cambia::before { background: #e0a800; }
+  .estrella { color: #b88600; font-weight: 700; }
+
+  /* Tarjetas de modelo */
+  .modelo {
+    background: var(--tarjeta); border-radius: 16px; margin: 0 0 32px;
+    border: 1px solid var(--borde); overflow: hidden;
+  }
+  .modelo .cabecera { padding: 18px 24px; color: #fff; }
+  .modelo .cabecera .num { opacity: .85; font-size: .85rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  .modelo .cabecera h3 { margin: 2px 0 0; font-size: 1.5rem; }
+  .modelo .cabecera .archivo {
+    display: inline-block; margin-top: 8px; background: rgba(255,255,255,.2);
+    padding: 2px 10px; border-radius: 6px; font-family: Consolas, monospace; font-size: .85rem;
+  }
+  .modelo .cuerpo { padding: 20px 24px; }
+  .modelo h4 { margin: 18px 0 6px; font-size: 1rem; }
+  .modelo h4:first-child { margin-top: 0; }
+  .modelo p { margin: 0 0 8px; }
+
+  .tontitos {
+    border-left: 5px solid; border-radius: 8px; padding: 10px 14px; margin: 8px 0 12px;
+  }
+  .tontitos b { display: block; font-size: .8rem; text-transform: uppercase; letter-spacing: .05em; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .chip {
+    font-size: .85rem; padding: 3px 10px; border-radius: 999px;
+    background: var(--fondo); border: 1px solid var(--borde);
+  }
+
+  pre {
+    background: var(--codigo); color: var(--codigo-texto);
+    padding: 14px 16px; border-radius: 10px; overflow-x: auto;
+    font-family: Consolas, "Cascadia Code", monospace; font-size: .9rem; line-height: 1.5;
+    margin: 6px 0 12px;
+  }
+  pre .c { color: #8b93ad; }
+  pre .k { color: #ffcb6b; }
+  code { font-family: Consolas, monospace; background: var(--fondo); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+
+  .resultado { font-weight: 600; }
+
+  /* Tabla */
+  .tabla-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: .92rem; background: var(--tarjeta); }
+  th, td { padding: 10px 12px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+  th { background: var(--texto); color: #fff; font-weight: 600; }
+  td:first-child { font-weight: 600; white-space: nowrap; }
+  .si { color: var(--verde); font-weight: 700; }
+  .no { color: var(--rojo); font-weight: 700; }
+
+  /* Árbol de decisión "¿Cuál elijo?" */
+  .elegir { display: grid; gap: 10px; }
+  .pregunta {
+    display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center;
+    padding: 12px 16px; border-radius: 10px; background: var(--fondo);
+  }
+  .pregunta .q { font-weight: 600; flex: 1 1 260px; }
+  .flecha { font-weight: 700; padding: 3px 12px; border-radius: 999px; color: #fff; font-size: .9rem; }
+
+  footer { text-align: center; color: var(--suave); margin-top: 48px; font-size: .9rem; }
+
+  @media (max-width: 500px) {
+    header h1 { font-size: 1.7rem; }
+    .modelo .cuerpo, .caja { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+<header>
+  <h1>🤖 Machine Learning para empezar</h1>
+  <p>7 tipos de modelos, explicados sin complicaciones. Cada uno con su archivo <code>.py</code> para probar en Visual Studio Code.</p>
+</header>
+
+<nav>
+  <a href="#m1" style="background:var(--azul)">1 · Regresión</a>
+  <a href="#m2" style="background:var(--verde)">2 · Clasificación</a>
+  <a href="#m3" style="background:var(--morado)">3 · Clustering</a>
+  <a href="#m4" style="background:var(--rosa)">4 · PCA</a>
+  <a href="#m5" style="background:var(--rojo)">5 · Anomalías</a>
+  <a href="#m6" style="background:var(--naranja)">6 · Refuerzo</a>
+  <a href="#m7" style="background:var(--turquesa)">7 · Red neuronal</a>
+  <a href="#tabla" style="background:#444">Comparativa</a>
+  <a href="#elegir" style="background:#444">¿Cuál elijo?</a>
+</nav>
+
+<!-- ============================================================ -->
+<h2 class="seccion">🧭 Primero: las 3 grandes familias</h2>
+<div class="familias">
+  <div class="familia" style="background:var(--azul-claro)">
+    <h3 style="color:var(--azul)">👨‍🏫 Supervisado</h3>
+    <p>Le das ejemplos <b>con la respuesta correcta</b>. Aprende a dar esa respuesta él solo.<br><i>Como estudiar con las soluciones del examen.</i></p>
+  </div>
+  <div class="familia" style="background:var(--morado-claro)">
+    <h3 style="color:var(--morado)">🔍 No supervisado</h3>
+    <p>Le das datos <b>sin respuestas</b>. Busca patrones, grupos o cosas raras.<br><i>Como ordenar un cajón sin que nadie te diga cómo.</i></p>
+  </div>
+  <div class="familia" style="background:var(--naranja-claro)">
+    <h3 style="color:var(--naranja)">🐶 Por refuerzo</h3>
+    <p>No hay datos. Un agente <b>prueba cosas</b> y recibe premios o castigos.<br><i>Como enseñar a un perro con galletas.</i></p>
+  </div>
+  <div class="familia" style="background:var(--turquesa-claro)">
+    <h3 style="color:var(--turquesa)">🧠 Redes neuronales</h3>
+    <p>Una <b>herramienta</b> que se puede usar en las tres familias. Brilla con imágenes, sonido y texto.</p>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<h2 class="seccion">🍳 La receta: los 8 pasos de todos los ejemplos</h2>
+<div class="caja">
+  <p>Todos los archivos siguen <b>el mismo orden</b>. Así ves fácilmente qué es igual y qué cambia.
+  En el código, lo que es propio de cada modelo lleva la marca <span class="estrella">★ ESPECÍFICO</span>.</p>
+  <ol class="pasos">
+    <li><div><b>Importar librerías</b>: siempre numpy y matplotlib, y además el algoritmo concreto <span class="estrella">★</span></div></li>
+    <li><div><b>Conseguir los datos</b>: <code>X</code> = lo que sabemos (entradas) · <code>y</code> = lo que queremos predecir</div></li>
+    <li class="cambia"><div><b>Preparar</b>: separar en entrenamiento/prueba y, a veces, escalar. <span class="estrella">Cambia según el modelo</span></div></li>
+    <li class="cambia"><div><b>Crear el modelo</b>: elegir el algoritmo y sus ajustes. <span class="estrella">Aquí está la gran diferencia</span></div></li>
+    <li><div><b>Entrenar</b>: <code>modelo.fit(X, y)</code>, o <code>modelo.fit(X)</code> si no hay respuestas</div></li>
+    <li><div><b>Predecir</b>: <code>modelo.predict(datos_nuevos)</code></div></li>
+    <li class="cambia"><div><b>Evaluar</b>: ¿lo hace bien? Cada familia se mide de forma distinta. <span class="estrella">Cambia según el modelo</span></div></li>
+    <li><div><b>Visualizar</b>: un gráfico para verlo con tus ojos</div></li>
+  </ol>
+</div>
+
+<!-- ============================================================ 1 -->
+<section class="modelo" id="m1">
+  <div class="cabecera" style="background:var(--azul)">
+    <div class="num">Ejemplo 1 · Supervisado → Regresión</div>
+    <h3>📈 Regresión lineal</h3>
+    <span class="archivo">01_regresion_lineal.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Predice un <b>número</b>. En el ejemplo: el <b>precio de una casa</b> según sus metros.</p>
+    <div class="tontitos" style="border-color:var(--azul);background:var(--azul-claro)">
+      <b style="color:var(--azul)">Para tontitos</b>
+      Dibuja la <b>mejor línea recta</b> que pasa por una nube de puntos. Luego, para una casa nueva, mira en qué punto de la línea cae.
+    </div>
+    <h4>★ Lo que tiene de especial</h4>
+<pre><span class="k">from</span> sklearn.linear_model <span class="k">import</span> LinearRegression
+modelo = LinearRegression()          <span class="c"># casi no tiene ajustes</span>
+modelo.fit(X_train, y_train)
+modelo.coef_, modelo.intercept_      <span class="c"># ¡puedes ver la recta aprendida!</span></pre>
+    <h4>¿Cómo sé si lo hace bien?</h4>
+    <div class="chips"><span class="chip"><b>MAE</b>: euros que se equivoca de media (bajo = mejor)</span><span class="chip"><b>R²</b>: de 0 a 1 (cerca de 1 = mejor)</span></div>
+    <p class="resultado">Resultado del ejemplo: R² = 0,97 · descubre que el precio ≈ 2.009 × metros + 30.270</p>
+    <h4>Úsalo cuando…</h4>
+    <p>Quieras predecir una cantidad y la relación sea más o menos recta: consumo según temperatura, precio según tamaño…</p>
+  </div>
+</section>
+
+<!-- ============================================================ 2 -->
+<section class="modelo" id="m2">
+  <div class="cabecera" style="background:var(--verde)">
+    <div class="num">Ejemplo 2 · Supervisado → Clasificación</div>
+    <h3>🌳 Árbol de decisión</h3>
+    <span class="archivo">02_clasificacion_arbol.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Predice una <b>categoría</b>. En el ejemplo: <b>¿enciendo la calefacción?</b> según la temperatura y la hora.</p>
+    <div class="tontitos" style="border-color:var(--verde);background:var(--verde-claro)">
+      <b style="color:var(--verde)">Para tontitos</b>
+      Es un juego de preguntas de SÍ/NO: <i>“¿Hace menos de 18°?” → SÍ → “¿Es de día?” → SÍ → ENCENDER</i>. El algoritmo descubre él solo cuáles son las mejores preguntas.
+    </div>
+    <h4>★ Lo que tiene de especial</h4>
+<pre><span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier, export_text
+modelo = DecisionTreeClassifier(max_depth=3)   <span class="c"># máximo 3 preguntas seguidas</span>
+modelo.fit(X_train, y_train)
+print(export_text(modelo))                     <span class="c"># ¡se puede leer como texto!</span></pre>
+    <h4>¿Cómo sé si lo hace bien?</h4>
+    <div class="chips"><span class="chip"><b>Accuracy</b>: % de aciertos</span><span class="chip"><b>Matriz de confusión</b>: en qué se equivoca</span></div>
+    <p class="resultado">Resultado del ejemplo: acierta el 97 %</p>
+    <h4>Regresión vs. clasificación</h4>
+    <p>Regresión responde <b>271.410 €</b>. Clasificación responde <b>ENCENDER</b>. Así de fácil.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 3 -->
+<section class="modelo" id="m3">
+  <div class="cabecera" style="background:var(--morado)">
+    <div class="num">Ejemplo 3 · No supervisado → Agrupar</div>
+    <h3>🎯 K-Means (clustering)</h3>
+    <span class="archivo">03_clustering_kmeans.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Hace <b>grupos</b> con los datos que se parecen. En el ejemplo: descubre <b>3 tipos de casas</b> según su consumo de día y de noche.</p>
+    <div class="tontitos" style="border-color:var(--morado);background:var(--morado-claro)">
+      <b style="color:var(--morado)">Para tontitos</b>
+      Pones K banderas al azar. Cada casa se va con la bandera más cercana. Cada bandera se mueve al centro de su grupo. Repites hasta que las banderas no se muevan.
+    </div>
+    <h4>★ Lo que tiene de especial</h4>
+<pre><span class="k">from</span> sklearn.cluster <span class="k">import</span> KMeans
+modelo = KMeans(n_clusters=3)    <span class="c"># TÚ dices cuántos grupos</span>
+modelo.fit(X)                    <span class="c"># ¡SIN y! No hay respuestas</span>
+modelo.labels_                   <span class="c"># el grupo de cada dato</span></pre>
+    <div class="chips"><span class="chip">❌ No hay <code>y</code></span><span class="chip">❌ No hay train/test</span><span class="chip">✅ “Método del codo” para elegir K</span></div>
+    <h4>¿Cómo sé si lo hace bien?</h4>
+    <p>No hay “% de aciertos”: miras si los grupos <b>tienen sentido</b> en el gráfico. El nombre de cada grupo se lo pones tú.</p>
+  </div>
+</section>
+
+<!-- ============================================================ 4 -->
+<section class="modelo" id="m4">
+  <div class="cabecera" style="background:var(--rosa)">
+    <div class="num">Ejemplo 4 · No supervisado → Simplificar</div>
+    <h3>🔦 PCA (reducción de dimensiones)</h3>
+    <span class="archivo">04_reduccion_pca.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Convierte muchas columnas en <b>pocas</b>. En el ejemplo: flores con <b>4 medidas → 2</b>, para poder dibujarlas.</p>
+    <div class="tontitos" style="border-color:var(--rosa);background:var(--rosa-claro)">
+      <b style="color:var(--rosa)">Para tontitos</b>
+      Es como la <b>sombra</b> de un objeto en la pared: pasa de 3D a 2D, pero con la linterna bien colocada sigues reconociendo lo que es.
+    </div>
+    <h4>★ Lo que tiene de especial</h4>
+<pre><span class="k">from</span> sklearn.decomposition <span class="k">import</span> PCA
+X = StandardScaler().fit_transform(X)    <span class="c"># OBLIGATORIO escalar antes</span>
+modelo = PCA(n_components=2)             <span class="c"># reducir a 2 columnas</span>
+X_reducido = modelo.fit_transform(X)     <span class="c"># no predice: TRANSFORMA</span></pre>
+    <h4>¿Cómo sé si lo hace bien?</h4>
+    <div class="chips"><span class="chip"><b>explained_variance_ratio_</b>: % de información conservada</span></div>
+    <p class="resultado">Resultado del ejemplo: con 2 columnas conserva el 96 % de la información</p>
+  </div>
+</section>
+
+<!-- ============================================================ 5 -->
+<section class="modelo" id="m5">
+  <div class="cabecera" style="background:var(--rojo)">
+    <div class="num">Ejemplo 5 · No supervisado → Cosas raras</div>
+    <h3>🚨 Isolation Forest (anomalías)</h3>
+    <span class="archivo">05_anomalias_isolation_forest.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Encuentra los datos que <b>no se parecen al resto</b>. En el ejemplo: lecturas raras de un <b>sensor de temperatura</b> (como el de tu ESP01).</p>
+    <div class="tontitos" style="border-color:var(--rojo);background:var(--rojo-claro)">
+      <b style="color:var(--rojo)">Para tontitos</b>
+      Juego de <i>“¿Quién es quién?”</i>: si con una o dos preguntas ya encuentras a alguien, es porque es <b>muy raro</b>.
+    </div>
+    <h4>★ Lo que tiene de especial</h4>
+<pre><span class="k">from</span> sklearn.ensemble <span class="k">import</span> IsolationForest
+modelo = IsolationForest(contamination=0.025)  <span class="c"># ~2,5 % de datos raros</span>
+modelo.fit(X)                                  <span class="c"># SIN y</span>
+modelo.predict(X)                              <span class="c">#  1 = normal   -1 = ANOMALÍA</span></pre>
+    <h4>¿Cómo sé si lo hace bien?</h4>
+    <p>Normalmente no lo sabes de antemano. Revisas lo que ha marcado y ajustas <code>contamination</code>: si lo subes salen más falsas alarmas y si lo bajas se le escapan anomalías.</p>
+    <p class="resultado">Resultado del ejemplo: encuentra las 6 anomalías y no da ninguna falsa alarma</p>
+  </div>
+</section>
+
+<!-- ============================================================ 6 -->
+<section class="modelo" id="m6">
+  <div class="cabecera" style="background:var(--naranja)">
+    <div class="num">Ejemplo 6 · Aprendizaje por refuerzo</div>
+    <h3>🕹️ Q-Learning</h3>
+    <span class="archivo">06_refuerzo_q_learning.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Un robot <b>aprende a actuar</b> probando. En el ejemplo: llegar a la batería sin caer al agujero.</p>
+<pre>[ 0 ]   [ 1 ]   [ 2 ]   [ 3 ]   [ 4 ]   [ 5 ]
+AGUJERO        ROBOT                  BATERÍA
+ -10                                    +10</pre>
+    <div class="tontitos" style="border-color:var(--naranja);background:var(--naranja-claro)">
+      <b style="color:var(--naranja)">Para tontitos</b>
+      Como enseñar a un perro: <b>galleta</b> si lo hace bien y <b>“¡NO!”</b> si lo hace mal. Apunta en una tabla qué funcionó en cada sitio.
+    </div>
+    <h4>★ Lo que tiene de especial (¡es totalmente distinto!)</h4>
+<pre><span class="c"># NO usa scikit-learn. NO hay X, y, fit ni predict.</span>
+tabla_Q = np.zeros((6, 2))              <span class="c"># casillas × acciones</span>
+<span class="k">for</span> partida <span class="k">in</span> range(200):            <span class="c"># jugar muchas partidas</span>
+    ...
+    tabla_Q[c, a] += alpha * (premio + gamma * mejor_futuro - tabla_Q[c, a])</pre>
+    <div class="chips"><span class="chip"><b>alpha</b>: velocidad de aprendizaje</span><span class="chip"><b>gamma</b>: paciencia (premios futuros)</span><span class="chip"><b>epsilon</b>: curiosidad (probar al azar)</span></div>
+    <h4>¿Cómo sé si lo hace bien?</h4>
+    <p>El <b>premio por partida sube</b> con el tiempo, y al final el robot va directo: <code>2 → 3 → 4 → 5</code> 🔋</p>
+  </div>
+</section>
+
+<!-- ============================================================ 7 -->
+<section class="modelo" id="m7">
+  <div class="cabecera" style="background:var(--turquesa)">
+    <div class="num">Ejemplo 7 · Redes neuronales</div>
+    <h3>🧠 Red neuronal (MLP)</h3>
+    <span class="archivo">07_red_neuronal.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Reconoce <b>números escritos a mano</b> (del 0 al 9) en imágenes de 8×8 píxeles.</p>
+<pre>ENTRADA          CAPA OCULTA         SALIDA
+64 píxeles  →    64 neuronas    →    10 neuronas (0, 1, 2 … 9)</pre>
+    <div class="tontitos" style="border-color:var(--turquesa);background:var(--turquesa-claro)">
+      <b style="color:var(--turquesa)">Para tontitos</b>
+      Un equipo en cadena: los primeros ven píxeles, los del medio ven trazos (“una raya”, “un círculo”) y los últimos dicen <i>“¡esto es un 8!”</i>.
+    </div>
+    <h4>★ Lo que tiene de especial</h4>
+<pre><span class="k">from</span> sklearn.neural_network <span class="k">import</span> MLPClassifier
+X_train = escalador.fit_transform(X_train)   <span class="c"># OBLIGATORIO escalar</span>
+X_test  = escalador.transform(X_test)        <span class="c"># ¡solo transform aquí!</span>
+modelo = MLPClassifier(hidden_layer_sizes=(64,), max_iter=300)
+modelo.predict_proba(X_test)                 <span class="c"># % de seguridad</span></pre>
+    <div class="chips"><span class="chip"><b>hidden_layer_sizes</b>: capas y neuronas</span><span class="chip"><b>max_iter</b>: vueltas de entrenamiento</span><span class="chip"><b>loss_curve_</b>: cómo baja el error</span></div>
+    <p class="resultado">Resultado del ejemplo: acierta el 98,3 % ajustando 4.810 pesos</p>
+  </div>
+</section>
+
+<!-- ============================================================ TABLA -->
+<h2 class="seccion" id="tabla">📊 Comparativa rápida</h2>
+<div class="tabla-wrap">
+<table>
+  <tr><th>Modelo</th><th>Familia</th><th>Responde</th><th>¿Usa y?</th><th>¿Train/test?</th><th>¿Escalar?</th><th>Se mide con</th></tr>
+  <tr><td style="color:var(--azul)">1 · Regresión lineal</td><td>Supervisado</td><td>Un número</td><td class="si">Sí</td><td class="si">Sí</td><td>No hace falta</td><td>MAE, R²</td></tr>
+  <tr><td style="color:var(--verde)">2 · Árbol de decisión</td><td>Supervisado</td><td>Una categoría</td><td class="si">Sí</td><td class="si">Sí</td><td>No hace falta</td><td>Accuracy, matriz</td></tr>
+  <tr><td style="color:var(--morado)">3 · K-Means</td><td>No supervisado</td><td>Grupo de cada dato</td><td class="no">No</td><td class="no">No</td><td>Recomendable</td><td>Codo, a ojo</td></tr>
+  <tr><td style="color:var(--rosa)">4 · PCA</td><td>No supervisado</td><td>Datos simplificados</td><td class="no">No</td><td class="no">No</td><td class="si">Obligatorio</td><td>% información</td></tr>
+  <tr><td style="color:var(--rojo)">5 · Isolation Forest</td><td>No supervisado</td><td>1 normal / −1 raro</td><td class="no">No</td><td class="no">No</td><td>No hace falta</td><td>Revisar lo marcado</td></tr>
+  <tr><td style="color:var(--naranja)">6 · Q-Learning</td><td>Refuerzo</td><td>Qué acción tomar</td><td class="no">No</td><td class="no">No</td><td>—</td><td>Premio por partida</td></tr>
+  <tr><td style="color:var(--turquesa)">7 · Red neuronal</td><td>Supervisado*</td><td>Categoría o número</td><td class="si">Sí</td><td class="si">Sí</td><td class="si">Obligatorio</td><td>Accuracy, curva loss</td></tr>
+</table>
+</div>
+<p style="color:var(--suave);font-size:.9rem">* En este ejemplo. Las redes neuronales también se usan en no supervisado y en refuerzo.</p>
+
+<!-- ============================================================ ELEGIR -->
+<h2 class="seccion" id="elegir">🤔 ¿Qué modelo elijo?</h2>
+<div class="caja elegir">
+  <div class="pregunta"><span class="q">¿Quiero predecir un número? (precio, consumo, temperatura)</span><span class="flecha" style="background:var(--azul)">→ Regresión</span></div>
+  <div class="pregunta"><span class="q">¿Quiero predecir un SÍ/NO o un tipo? (encender, spam…)</span><span class="flecha" style="background:var(--verde)">→ Clasificación</span></div>
+  <div class="pregunta"><span class="q">¿No tengo respuestas y quiero ver qué grupos hay?</span><span class="flecha" style="background:var(--morado)">→ K-Means</span></div>
+  <div class="pregunta"><span class="q">¿Tengo demasiadas columnas o las quiero dibujar?</span><span class="flecha" style="background:var(--rosa)">→ PCA</span></div>
+  <div class="pregunta"><span class="q">¿Quiero detectar fallos o valores raros en un sensor?</span><span class="flecha" style="background:var(--rojo)">→ Isolation Forest</span></div>
+  <div class="pregunta"><span class="q">¿Quiero que algo aprenda a actuar probando? (robot, juego)</span><span class="flecha" style="background:var(--naranja)">→ Q-Learning</span></div>
+  <div class="pregunta"><span class="q">¿Trabajo con imágenes, sonido o texto?</span><span class="flecha" style="background:var(--turquesa)">→ Red neuronal</span></div>
+</div>
+
+<div class="caja" style="background:#fff6d6;border-color:#f0dc8a">
+  <b>💡 Cómo ejecutar los ejemplos en Visual Studio Code</b>
+  <ol style="margin:8px 0 0">
+    <li>Pon los 7 archivos <code>.py</code> en una misma carpeta y ábrela en VS Code.</li>
+    <li>Abre un archivo y pulsa el botón ▶ (arriba a la derecha), o en la terminal: <code>python 01_regresion_lineal.py</code></li>
+    <li>Verás el texto en la terminal y se abrirá una ventana con el gráfico. <b>Ciérrala para que termine el programa.</b></li>
+    <li>Juega a cambiar los números marcados con <span class="estrella">★</span> (por ejemplo <code>max_depth</code> o <code>n_clusters</code>) y mira qué pasa.</li>
+  </ol>
+</div>
+
+<footer>Librerías usadas: numpy · pandas · matplotlib · scikit-learn</footer>
+
+</div>
+</body>
+</html>

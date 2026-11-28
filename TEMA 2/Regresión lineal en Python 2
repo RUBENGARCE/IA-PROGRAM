@@ -1,0 +1,122 @@
+# Regresión lineal MÚLTIPLE: predecir el precio de una vivienda
+# Diferencias con el ejemplo anterior:
+#   - Varias variables independientes (no solo una)
+#   - Datos en un DataFrame de pandas (como si vinieran de un CSV)
+#   - Escalado de datos + modelo en un Pipeline
+#   - Validación cruzada y gráfico de residuos
+#
+# Instalación (PowerShell): pip install numpy pandas matplotlib scikit-learn
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.pipeline import Pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+
+# ---------------------------------------------------------------------------
+# 1. Datos simulados (sustituye esto por pd.read_csv("tus_datos.csv") con datos reales)
+# ---------------------------------------------------------------------------
+rng = np.random.default_rng(7)  # generador moderno de NumPy, reproducible
+n = 300
+
+datos = pd.DataFrame({
+    "metros":        rng.uniform(40, 200, n),        # superficie en m²
+    "habitaciones":  rng.integers(1, 6, n),          # 1 a 5
+    "antiguedad":    rng.integers(0, 60, n),         # años
+    "km_al_centro":  rng.uniform(0.5, 20, n),        # distancia al centro
+})
+
+# Relación "real" que el modelo tendrá que descubrir (más ruido)
+datos["precio"] = (
+    30_000
+    + 2_200 * datos["metros"]
+    + 8_000 * datos["habitaciones"]
+    - 900   * datos["antiguedad"]
+    - 4_500 * datos["km_al_centro"]
+    + rng.normal(0, 15_000, n)                        # ruido: lo que no explican las variables
+)
+
+print("Primeras filas:")
+print(datos.head(), "\n")
+
+
+# ---------------------------------------------------------------------------
+# 2. Separar variables independientes (X) y variable a predecir (y)
+# ---------------------------------------------------------------------------
+X = datos[["metros", "habitaciones", "antiguedad", "km_al_centro"]]  # DataFrame 2D
+y = datos["precio"]                                                   # Serie 1D
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# ---------------------------------------------------------------------------
+# 3. Pipeline: escalar y luego regresión lineal
+# ---------------------------------------------------------------------------
+# StandardScaler deja cada variable con media 0 y desviación 1.
+# En regresión lineal simple no cambia las predicciones, pero hace que los coeficientes
+# sean comparables entre sí (sirve para ver qué variable pesa más).
+modelo = Pipeline([
+    ("escalado", StandardScaler()),
+    ("regresion", LinearRegression()),
+])
+modelo.fit(X_train, y_train)
+
+# ---------------------------------------------------------------------------
+# 4. Qué ha aprendido el modelo
+# ---------------------------------------------------------------------------
+reg = modelo.named_steps["regresion"]
+coef = pd.Series(reg.coef_, index=X.columns).sort_values(key=abs, ascending=False)
+print("Intercepto (precio medio):", round(reg.intercept_, 2))
+print("Coeficientes (por cada desviación estándar de cada variable):")
+print(coef.round(2), "\n")
+
+# ---------------------------------------------------------------------------
+# 5. Evaluación en datos de prueba
+# ---------------------------------------------------------------------------
+y_pred = modelo.predict(X_test)
+mse = mean_squared_error(y_test, y_pred)
+print(f"MAE  (error medio absoluto): {mean_absolute_error(y_test, y_pred):,.0f} €")
+print(f"RMSE (raíz del error cuadrático): {np.sqrt(mse):,.0f} €")
+print(f"R²: {r2_score(y_test, y_pred):.3f}")
+
+# Validación cruzada: repite el entrenamiento con 5 particiones distintas.
+# Da una idea más fiable que un único reparto train/test.
+r2_cv = cross_val_score(modelo, X, y, cv=5, scoring="r2")
+print(f"R² en validación cruzada (5 particiones): {r2_cv.mean():.3f} ± {r2_cv.std():.3f}\n")
+
+# ---------------------------------------------------------------------------
+# 6. Predecir una vivienda nueva
+# ---------------------------------------------------------------------------
+nueva = pd.DataFrame([{"metros": 90, "habitaciones": 3, "antiguedad": 10, "km_al_centro": 5}])
+print(f"Precio estimado de la vivienda nueva: {modelo.predict(nueva)[0]:,.0f} €")
+
+# ---------------------------------------------------------------------------
+# 7. Gráficos: real vs predicho y residuos
+# ---------------------------------------------------------------------------
+fig, ejes = plt.subplots(1, 2, figsize=(12, 5))
+
+# Real vs predicho: si el modelo fuera perfecto, todos los puntos estarían sobre la diagonal
+ejes[0].scatter(y_test, y_pred, alpha=0.7)
+lim = [min(y_test.min(), y_pred.min()), max(y_test.max(), y_pred.max())]
+ejes[0].plot(lim, lim, color="red", linestyle="--", label="Predicción perfecta")
+ejes[0].set_xlabel("Precio real (€)")
+ejes[0].set_ylabel("Precio predicho (€)")
+ejes[0].set_title("Real vs predicho")
+ejes[0].legend()
+
+# Residuos: error de cada predicción. Deben quedar repartidos al azar alrededor de 0;
+# si ves una curva o un abanico, la relación no es del todo lineal.
+residuos = y_test - y_pred
+ejes[1].scatter(y_pred, residuos, alpha=0.7)
+ejes[1].axhline(0, color="red", linestyle="--")
+ejes[1].set_xlabel("Precio predicho (€)")
+ejes[1].set_ylabel("Residuo (real - predicho)")
+ejes[1].set_title("Residuos")
+
+plt.tight_layout()
+plt.savefig("regresion_viviendas.png", dpi=120)  # guarda la imagen además de mostrarla
+plt.show()
