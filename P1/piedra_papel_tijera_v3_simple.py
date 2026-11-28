@@ -1,5 +1,5 @@
 # ======================================================================
-# P1/ppt3.py  ->  Piedra, papel o tijera (VERSIÓN 3: la más simple)
+# P1/piedra_papel_tijera_v3_simple.py  ->  Piedra, papel o tijera (VERSIÓN 3: la más simple)
 # Una sola ronda, sin bucle, sin marcador y sin validar lo que escribe el usuario.
 # ======================================================================
 

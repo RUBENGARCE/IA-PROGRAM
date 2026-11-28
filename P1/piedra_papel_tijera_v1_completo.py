@@ -1,5 +1,5 @@
 # ======================================================================
-# P1/ppt.py  ->  Piedra, papel o tijera (VERSIÓN 1: la más completa)
+# P1/piedra_papel_tijera_v1_completo.py  ->  Piedra, papel o tijera (VERSIÓN 1: la más completa)
 # Con funciones (decidir_ganador, pedir_jugada, main), menú numérico 1-2-3,
 # partidas ilimitadas y marcador final. Se sale con Ctrl+C.
 # ======================================================================

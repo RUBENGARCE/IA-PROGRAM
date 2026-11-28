@@ -1,5 +1,5 @@
 # ======================================================================
-# P2/adivina.py  ->  Juego de adivinar el número
+# P2/adivina_el_numero.py  ->  Juego de adivinar el número
 # El ordenador piensa un número del 1 al 20 y tienes 5 intentos;
 # te dice 'más alto' o 'más bajo'. Permite jugar varias partidas.
 # ======================================================================

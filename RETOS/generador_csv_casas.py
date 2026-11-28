@@ -1,5 +1,5 @@
 # ======================================================================
-# RETOS/generador_casas.py  ->  Generador de datos de viviendas (CSV)
+# RETOS/generador_csv_casas.py  ->  Generador de datos de viviendas (CSV)
 # Hace 10 preguntas y genera datos aleatorios de casas y un resumen
 # estadístico por ciudad y barrio en dos archivos .csv.
 # ======================================================================

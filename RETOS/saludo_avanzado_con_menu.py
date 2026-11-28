@@ -1,5 +1,5 @@
 # ======================================================================
-# RETOS/saludo_mejorado.py  ->  Saludo avanzado (mejora de saludo.py)
+# RETOS/saludo_avanzado_con_menu.py  ->  Saludo avanzado (mejora de saludo_basico.py)
 # Saluda según la hora, valida nombre y edad, muestra datos curiosos
 # y ofrece un menú (fecha, frase motivadora, chiste, nombre al revés).
 # ======================================================================

@@ -1,5 +1,5 @@
 # ======================================================================
-# RETOS/suma_aleatoria.py  ->  Sumas aleatorias en bucle
+# RETOS/sumas_aleatorias_en_bucle.py  ->  Sumas aleatorias en bucle
 # Suma dos números aleatorios varias veces por segundo sin parar,
 # mostrando la hora de cada suma. Se detiene con Ctrl+C.
 # ======================================================================

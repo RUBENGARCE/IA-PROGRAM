@@ -1,5 +1,5 @@
 # ======================================================================
-# RETOS/temperaturas.py  ->  Ejemplo de listas
+# RETOS/lista_temperaturas.py  ->  Ejemplo de listas
 # Crea una lista de temperaturas y la imprime por pantalla.
 # ======================================================================
 
