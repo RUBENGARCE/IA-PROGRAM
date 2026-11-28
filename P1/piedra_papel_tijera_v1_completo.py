@@ -1,3 +1,9 @@
+# ======================================================================
+# P1/piedra_papel_tijera_v1_completo.py  ->  Piedra, papel o tijera (VERSIÓN 1: la más completa)
+# Con funciones (decidir_ganador, pedir_jugada, main), menú numérico 1-2-3,
+# partidas ilimitadas y marcador final. Se sale con Ctrl+C.
+# ======================================================================
+
 """
 Tarea PIA01 - Juego de Piedra, Papel o Tijera
 IABD - Programación de Inteligencia Artificial
@@ -50,7 +56,7 @@ def pedir_jugada():
         print("Opción no válida. Introduce 1, 2 o 3.")
 def main():
     print("=== PIEDRA, PAPEL O TIJERA ===")
-    print("(Pulsa Ctrl + C para salir)")1
+    print("(Pulsa Ctrl + C para salir)")
     victorias = derrotas = empates = 0
     try:
         while True:

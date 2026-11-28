@@ -1,0 +1,280 @@
+<?xml version='1.0' encoding='utf-8'?>
+<scheme version="2.0" title="Casas - Análisis estadístico y regresión" description="">
+	<nodes>
+		<node id="0" name="File" qualified_name="Orange.widgets.data.owfile.OWFile" project_name="Orange3" version="" title="Fichero casas" position="(60, 420)" />
+		<node id="1" name="Column Statistics" qualified_name="Orange.widgets.data.owfeaturestatistics.OWFeatureStatistics" project_name="Orange3" version="" title="Estadística descriptiva" position="(300, 40)" />
+		<node id="2" name="Distributions" qualified_name="Orange.widgets.visualize.owdistributions.OWDistributions" project_name="Orange3" version="" title="Distribución del precio" position="(300, 140)" />
+		<node id="3" name="Box Plot" qualified_name="Orange.widgets.visualize.owboxplot.OWBoxPlot" project_name="Orange3" version="" title="Precio por ciudad (ANOVA)" position="(300, 240)" />
+		<node id="4" name="Box Plot" qualified_name="Orange.widgets.visualize.owboxplot.OWBoxPlot" project_name="Orange3" version="" title="Precio por tipo (ANOVA)" position="(386.0, 384.0)" />
+		<node id="5" name="Correlations" qualified_name="Orange.widgets.data.owcorrelations.OWCorrelations" project_name="Orange3" version="" title="Correlaciones" position="(520, 40)" />
+		<node id="6" name="Rank" qualified_name="Orange.widgets.data.owrank.OWRank" project_name="Orange3" version="" title="Importancia de variables" position="(520, 140)" />
+		<node id="7" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="Gráfico regresión (m² vs precio)" position="(520, 260)" />
+		<node id="8" name="Python Script" qualified_name="Orange.widgets.data.owpythonscript.OWPythonScript" project_name="Orange3" version="" title="Curvas polinómicas (grado 1-3)" position="(300, 470)" />
+		<node id="9" name="Scatter Plot" qualified_name="Orange.widgets.visualize.owscatterplot.OWScatterPlot" project_name="Orange3" version="" title="Gráfico lineal vs polinómico" position="(520, 470)" />
+		<node id="10" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="Lineal (OLS)" position="(300, 600)" />
+		<node id="11" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="Ridge (L2)" position="(300, 700)" />
+		<node id="12" name="Linear Regression" qualified_name="Orange.widgets.model.owlinearregression.OWLinearRegression" project_name="Orange3" version="" title="Lasso (L1)" position="(300, 800)" />
+		<node id="13" name="Python Script" qualified_name="Orange.widgets.data.owpythonscript.OWPythonScript" project_name="Orange3" version="" title="Polinómica grado 2" position="(300, 900)" />
+		<node id="14" name="Python Script" qualified_name="Orange.widgets.data.owpythonscript.OWPythonScript" project_name="Orange3" version="" title="Polinómica grado 3" position="(300, 1000)" />
+		<node id="15" name="Data Table" qualified_name="Orange.widgets.data.owtable.OWTable" project_name="Orange3" version="" title="Coeficientes del modelo lineal" position="(520, 600)" />
+		<node id="16" name="Test and Score" qualified_name="Orange.widgets.evaluate.owtestandscore.OWTestAndScore" project_name="Orange3" version="" title="Comparativa de modelos (CV 10)" position="(760, 760)" />
+		<node id="17" name="Predictions" qualified_name="Orange.widgets.evaluate.owpredictions.OWPredictions" project_name="Orange3" version="" title="Predicciones" position="(760, 900)" />
+	</nodes>
+	<links>
+		<link id="0" source_node_id="0" sink_node_id="1" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="1" source_node_id="0" sink_node_id="2" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="2" source_node_id="0" sink_node_id="3" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="3" source_node_id="0" sink_node_id="4" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="4" source_node_id="0" sink_node_id="5" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="5" source_node_id="0" sink_node_id="6" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="6" source_node_id="0" sink_node_id="7" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="7" source_node_id="0" sink_node_id="8" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="8" source_node_id="0" sink_node_id="10" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="9" source_node_id="0" sink_node_id="11" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="10" source_node_id="0" sink_node_id="12" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="11" source_node_id="0" sink_node_id="17" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="12" source_node_id="0" sink_node_id="16" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="train_data" />
+		<link id="13" source_node_id="8" sink_node_id="9" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="14" source_node_id="10" sink_node_id="15" source_channel="Coefficients" sink_channel="Data" enabled="true" source_channel_id="coefficients" sink_channel_id="data" />
+		<link id="15" source_node_id="10" sink_node_id="16" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="16" source_node_id="10" sink_node_id="17" source_channel="Model" sink_channel="Predictors" enabled="true" source_channel_id="model" sink_channel_id="predictors" />
+		<link id="17" source_node_id="11" sink_node_id="16" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="18" source_node_id="11" sink_node_id="17" source_channel="Model" sink_channel="Predictors" enabled="true" source_channel_id="model" sink_channel_id="predictors" />
+		<link id="19" source_node_id="12" sink_node_id="16" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="20" source_node_id="12" sink_node_id="17" source_channel="Model" sink_channel="Predictors" enabled="true" source_channel_id="model" sink_channel_id="predictors" />
+		<link id="21" source_node_id="0" sink_node_id="13" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="22" source_node_id="13" sink_node_id="16" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="23" source_node_id="13" sink_node_id="17" source_channel="Classifier" sink_channel="Predictors" enabled="true" source_channel_id="classifier" sink_channel_id="predictors" />
+		<link id="24" source_node_id="0" sink_node_id="14" source_channel="Data" sink_channel="Data" enabled="true" source_channel_id="data" sink_channel_id="data" />
+		<link id="25" source_node_id="14" sink_node_id="16" source_channel="Learner" sink_channel="Learner" enabled="true" source_channel_id="learner" sink_channel_id="learner" />
+		<link id="26" source_node_id="14" sink_node_id="17" source_channel="Classifier" sink_channel="Predictors" enabled="true" source_channel_id="classifier" sink_channel_id="predictors" />
+	</links>
+	<annotations />
+	<thumbnail />
+	<node_properties>
+		<properties node_id="0" format="pickle">gASVbwoAAAAAAAB9lCiMC2FjdGl2ZV9wYXRolIweb3Jhbmdld2lkZ2V0LnV0aWxzLmZpbGVkaWFs
+b2dzlIwKUmVjZW50UGF0aJSTlCmBlH2UKIwHYWJzcGF0aJSMO0M6L1VzZXJzL3BhcG1hL0lBLVBS
+T0dSQU0vUkVUT1MvQ0FTQVMgREUgUFJVRUJBU19vcmFuZ2UuY3N2lIwGcHJlZml4lIwHYmFzZWRp
+cpSMB3JlbHBhdGiUjBtDQVNBUyBERSBQUlVFQkFTX29yYW5nZS5jc3aUjAV0aXRsZZSMAJSMBXNo
+ZWV0lGgOjAtmaWxlX2Zvcm1hdJROdWKMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjAtyZWNlbnRfdXJs
+c5RdlIwTc2F2ZWRXaWRnZXRHZW9tZXRyeZRDQgHZ0MsAAwAAAAAAhwAAAAAAAAKqAAACaQAAAIgA
+AAAeAAACqQAAAmgAAAAAAAAAAAMzAAAAiAAAAB4AAAKpAAACaJSMC3NoZWV0X25hbWVzlH2UjAZz
+b3VyY2WUSwCMA3VybJRoDowNZG9tYWluX2VkaXRvcpR9lIwLX192ZXJzaW9uX1+USwKMEGNvbnRl
+eHRfc2V0dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQo
+jAZ2YWx1ZXOUfZQojAl2YXJpYWJsZXOUXZRoGn2UaCZdlChdlCiMBmNpdWRhZJSMFE9yYW5nZS5k
+YXRhLnZhcmlhYmxllIwQRGlzY3JldGVWYXJpYWJsZZSTlEsAjNNBIENvcnXDsWEsIEFsaWNhbnRl
+LCBCYXJjZWxvbmEsIEJpbGJhbywgQ8OhZGl6LCBDw7NyZG9iYSwgR2lqw7NuLCBHcmFuYWRhLCBM
+YXMgUGFsbWFzIGRlIEdyYW4gQ2FuYXJpYSwgTWFkcmlkLCBNdXJjaWEsIE3DoWxhZ2EsIE92aWVk
+bywgUGFsbWEsIFBhbXBsb25hLCBTYWxhbWFuY2EsIFNhbiBTZWJhc3Rpw6FuLCBTYW50YW5kZXIs
+IFNldmlsbGEsIFRvbGVkbywgLi4ulIllXZQojAZiYXJyaW+UaC5LAIxkQ2FzY28gQW50aWd1bywg
+Q2VudHJvLCBFbnNhbmNoZSwgSW5kdXN0cmlhbCwgSmFyZGluZXMsIExhcyBMb21hcywgTm9ydGUs
+IFNhbiBKb3PDqSwgU3VyLCBVbml2ZXJzaWRhZJSJZV2UKIwEdGlwb5RoLksAjC9BZG9zYWRvLCBD
+aGFsZXQsIETDunBsZXgsIEVzdHVkaW8sIFBpc28sIMOBdGljb5SJZV2UKIwQbWV0cm9zX2N1YWRy
+YWRvc5RoLIwSQ29udGludW91c1ZhcmlhYmxllJOUSwBoDohlXZQojAxoYWJpdGFjaW9uZXOUaDlL
+AGgOiGVdlCiMBWJhbm9zlGg5SwBoDohlXZQojAZwbGFudGGUaDlLAGgOiGVdlCiMCGFzY2Vuc29y
+lGguSwCMB05vLCBTw62UiWVdlCiMBmdhcmFqZZRoLksAjAdObywgU8OtlIllXZQojAd0ZXJyYXph
+lGguSwCMB05vLCBTw62UiWVdlCiMBmVzdGFkb5RoLksAjC5BIHJlZm9ybWFyLCBCdWVuIGVzdGFk
+bywgT2JyYSBudWV2YSwgUmVmb3JtYWRvlIllXZQojBFhbmlvX2NvbnN0cnVjY2lvbpRoOUsAaA6I
+ZV2UKIwRYW5pb192ZW50YV9wcmV2aWGUaDlLAGgOiGVdlCiMDXByZWNpb19wcmV2aW+UaDlLAGgO
+iGVdlCiMBnByZWNpb5RoOUsBaA6IZV2UKIwCaWSUaDlLAmgOiGVdlCiMCXByZWNpb19tMpRoOUsC
+aA6IZV2UKIwUdmFyaWFjaW9uX3ByZWNpb19wY3SUaDlLAmgOiGVlc2gcSwJ1jAphdHRyaWJ1dGVz
+lCiMBmNpdWRhZJRdlCiMCUEgQ29ydcOxYZSMCEFsaWNhbnRllIwJQmFyY2Vsb25hlIwGQmlsYmFv
+lIwGQ8OhZGl6lIwIQ8OzcmRvYmGUjAZHaWrDs26UjAdHcmFuYWRhlIwaTGFzIFBhbG1hcyBkZSBH
+cmFuIENhbmFyaWGUjAZNYWRyaWSUjAZNdXJjaWGUjAdNw6FsYWdhlIwGT3ZpZWRvlIwFUGFsbWGU
+jAhQYW1wbG9uYZSMCVNhbGFtYW5jYZSMDlNhbiBTZWJhc3Rpw6FulIwJU2FudGFuZGVylIwHU2V2
+aWxsYZSMBlRvbGVkb5SMCFZhbGVuY2lhlIwKVmFsbGFkb2xpZJSMBFZpZ2+UjA9WaXRvcmlhLUdh
+c3RlaXqUjAhaYXJhZ296YZRlhpSMBmJhcnJpb5RdlCiMDUNhc2NvIEFudGlndW+UjAZDZW50cm+U
+jAhFbnNhbmNoZZSMCkluZHVzdHJpYWyUjAhKYXJkaW5lc5SMCUxhcyBMb21hc5SMBU5vcnRllIwJ
+U2FuIEpvc8OplIwDU3VylIwLVW5pdmVyc2lkYWSUZYaUjAR0aXBvlF2UKIwHQWRvc2Fkb5SMBkNo
+YWxldJSMB0TDunBsZXiUjAdFc3R1ZGlvlIwEUGlzb5SMBsOBdGljb5RlhpSMEG1ldHJvc19jdWFk
+cmFkb3OUSwKGlIwMaGFiaXRhY2lvbmVzlEsChpSMBWJhbm9zlEsChpSMBnBsYW50YZRLAoaUjAhh
+c2NlbnNvcpRdlCiMAk5vlIwDU8OtlGWGlIwGZ2FyYWpllF2UKIwCTm+UjANTw62UZYaUjAd0ZXJy
+YXphlF2UKIwCTm+UjANTw62UZYaUjAZlc3RhZG+UXZQojApBIHJlZm9ybWFylIwLQnVlbiBlc3Rh
+ZG+UjApPYnJhIG51ZXZhlIwJUmVmb3JtYWRvlGWGlIwRYW5pb19jb25zdHJ1Y2Npb26USwKGlIwR
+YW5pb192ZW50YV9wcmV2aWGUSwKGlIwNcHJlY2lvX3ByZXZpb5RLAoaUdJSMBW1ldGFzlIwCaWSU
+SwKGlIwJcHJlY2lvX20ylEsChpSMFHZhcmlhY2lvbl9wcmVjaW9fcGN0lEsChpSHlIwKY2xhc3Nf
+dmFyc5SMBnByZWNpb5RLAoaUhZSMEm1vZGlmaWVkX3ZhcmlhYmxlc5RdlHViaCEpgZR9lChoJH2U
+KGgmXZRoGn2UaCZdlChdlCiMDHNlcGFsIGxlbmd0aJRoOUsAaA6IZV2UKIwLc2VwYWwgd2lkdGiU
+aDlLAGgOiGVdlCiMDHBldGFsIGxlbmd0aJRoOUsAaA6IZV2UKIwLcGV0YWwgd2lkdGiUaDlLAGgO
+iGVdlCiMBGlyaXOUaC5LAYwsSXJpcy1zZXRvc2EsIElyaXMtdmVyc2ljb2xvciwgSXJpcy12aXJn
+aW5pY2GUiWVlc2gcSwJ1aFooaMdLAoaUaMlLAoaUaMtLAoaUaM1LAoaUdJRosiloumjPXZQojAtJ
+cmlzLXNldG9zYZSMD0lyaXMtdmVyc2ljb2xvcpSMDklyaXMtdmlyZ2luaWNhlGWGlIWUaL5dlHVi
+ZXUu
+</properties>
+		<properties node_id="1" format="pickle">gASVqgIAAAAAAAB9lCiMC2F1dG9fY29tbWl0lIiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZl
+ZFdpZGdldEdlb21ldHJ5lE6MB3NvcnRpbmeUSwCMA3NpcJSMDl91bnBpY2tsZV9lbnVtlJOUjAxQ
+eVF0NS5RdENvcmWUjAlTb3J0T3JkZXKUSwCHlFKUhpSMC19fdmVyc2lvbl9flEsCjBBjb250ZXh0
+X3NldHRpbmdzlF2UKIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJSTlCmBlH2UKIwG
+dmFsdWVzlH2UKIwJY29sb3JfdmFylIwGcHJlY2lvlEtmhpSMDXNlbGVjdGVkX3ZhcnOUXZRoDUsC
+dYwKYXR0cmlidXRlc5R9lCiMBmNpdWRhZJRLAYwGYmFycmlvlEsBjAR0aXBvlEsBjBBtZXRyb3Nf
+Y3VhZHJhZG9zlEsCjAxoYWJpdGFjaW9uZXOUSwKMBWJhbm9zlEsCjAZwbGFudGGUSwKMCGFzY2Vu
+c29ylEsBjAZnYXJhamWUSwGMB3RlcnJhemGUSwGMBmVzdGFkb5RLAYwRYW5pb19jb25zdHJ1Y2Np
+b26USwKMEWFuaW9fdmVudGFfcHJldmlhlEsCjA1wcmVjaW9fcHJldmlvlEsCjAZwcmVjaW+USwJ1
+jAVtZXRhc5R9lCiMAmlklEsCjAlwcmVjaW9fbTKUSwKMFHZhcmlhY2lvbl9wcmVjaW9fcGN0lEsC
+dXViaBIpgZR9lChoFX2UKGgXjARpcmlzlEtlhpRoGl2UaA1LAnVoHH2UKIwMc2VwYWwgbGVuZ3Ro
+lEsCjAtzZXBhbCB3aWR0aJRLAowMcGV0YWwgbGVuZ3RolEsCjAtwZXRhbCB3aWR0aJRLAmg1SwF1
+aC19lHViZXUu
+</properties>
+		<properties node_id="2" format="pickle">gASVRAMAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiMEGN1bXVs
+YXRpdmVfZGlzdHKUiYwTZml0dGVkX2Rpc3RyaWJ1dGlvbpRLAYwJaGlkZV9iYXJzlImMDWtkZV9z
+bW9vdGhpbmeUSwqME3NhdmVkV2lkZ2V0R2VvbWV0cnmUTowLc2hvd19sZWdlbmSUiIwKc2hvd19w
+cm9ic5SJjAxzb3J0X2J5X2ZyZXGUiYwPc3RhY2tlZF9jb2x1bW5zlImMD3Zpc3VhbF9zZXR0aW5n
+c5R9lIwLX192ZXJzaW9uX1+USwKMEGNvbnRleHRfc2V0dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQu
+c2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojARjdmFylE5K/v///4aUjA5u
+dW1iZXJfb2ZfYmluc5RLBUr+////hpSMDXNlbGVjdGVkX2JhcnOUj5RK/v///4aUjAN2YXKUjAZw
+cmVjaW+US2aGlGgOSwJ1jAphdHRyaWJ1dGVzlH2UKIwGY2l1ZGFklEsBjAZiYXJyaW+USwGMBHRp
+cG+USwGMEG1ldHJvc19jdWFkcmFkb3OUSwKMDGhhYml0YWNpb25lc5RLAowFYmFub3OUSwKMBnBs
+YW50YZRLAowIYXNjZW5zb3KUSwGMBmdhcmFqZZRLAYwHdGVycmF6YZRLAYwGZXN0YWRvlEsBjBFh
+bmlvX2NvbnN0cnVjY2lvbpRLAowRYW5pb192ZW50YV9wcmV2aWGUSwKMDXByZWNpb19wcmV2aW+U
+SwKMBnByZWNpb5RLAnWMBW1ldGFzlH2UKIwCaWSUSwKMCXByZWNpb19tMpRLAowUdmFyaWFjaW9u
+X3ByZWNpb19wY3SUSwJ1dWJoEymBlH2UKGgWfZQoaBiMBGlyaXOUS2WGlGgaSwRK/v///4aUaByP
+lEr+////hpRoH4wMc2VwYWwgbGVuZ3RolEtmhpRoDksCdWgifZQoaEBLAowLc2VwYWwgd2lkdGiU
+SwKMDHBldGFsIGxlbmd0aJRLAowLcGV0YWwgd2lkdGiUSwJoO0sBdWgzfZR1YmV1Lg==
+</properties>
+		<properties node_id="3" format="pickle">gASVIwMAAAAAAAB9lCiMB2NvbXBhcmWUSwKMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNvcmRlcl9i
+eV9pbXBvcnRhbmNllImMHG9yZGVyX2dyb3VwaW5nX2J5X2ltcG9ydGFuY2WUiYwTc2F2ZWRXaWRn
+ZXRHZW9tZXRyeZROjBBzaG93X2Fubm90YXRpb25zlIiMC3Nob3dfbGFiZWxzlIiMDXNpZ190aHJl
+c2hvbGSURz+pmZmZmZmajApzb3J0X2ZyZXFzlImMCHN0YXR0ZXN0lEsAjAlzdHJldGNoZWSUiIwL
+X192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQuc2V0dGlu
+Z3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAlhdHRyaWJ1dGWUjAZwcmVjaW+US2aG
+lIwJZ3JvdXBfdmFylIwGY2l1ZGFklEtlhpSMCXNlbGVjdGlvbpQpSv7///+GlGgMSwF1jAphdHRy
+aWJ1dGVzlH2UKIwGY2l1ZGFklEsBjAZiYXJyaW+USwGMBHRpcG+USwGMEG1ldHJvc19jdWFkcmFk
+b3OUSwKMDGhhYml0YWNpb25lc5RLAowFYmFub3OUSwKMBnBsYW50YZRLAowIYXNjZW5zb3KUSwGM
+BmdhcmFqZZRLAYwHdGVycmF6YZRLAYwGZXN0YWRvlEsBjBFhbmlvX2NvbnN0cnVjY2lvbpRLAowR
+YW5pb192ZW50YV9wcmV2aWGUSwKMDXByZWNpb19wcmV2aW+USwKMBnByZWNpb5RLAnWMBW1ldGFz
+lH2UKIwCaWSUSwKMCXByZWNpb19tMpRLAowUdmFyaWFjaW9uX3ByZWNpb19wY3SUSwJ1dWJoESmB
+lH2UKGgUfZQoaBaMDHNlcGFsIGxlbmd0aJRLZoaUaBmMBGlyaXOUS2WGlGgcKUr+////hpRoDEsB
+dWgefZQoaDdLAowLc2VwYWwgd2lkdGiUSwKMDHBldGFsIGxlbmd0aJRLAowLcGV0YWwgd2lkdGiU
+SwJoOUsBdWgvfZR1YmV1Lg==
+</properties>
+		<properties node_id="4" format="pickle">gASVIQMAAAAAAAB9lCiMB2NvbXBhcmWUSwKMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNvcmRlcl9i
+eV9pbXBvcnRhbmNllImMHG9yZGVyX2dyb3VwaW5nX2J5X2ltcG9ydGFuY2WUiYwTc2F2ZWRXaWRn
+ZXRHZW9tZXRyeZROjBBzaG93X2Fubm90YXRpb25zlIiMC3Nob3dfbGFiZWxzlIiMDXNpZ190aHJl
+c2hvbGSURz+pmZmZmZmajApzb3J0X2ZyZXFzlImMCHN0YXR0ZXN0lEsAjAlzdHJldGNoZWSUiIwL
+X192ZXJzaW9uX1+USwGMEGNvbnRleHRfc2V0dGluZ3OUXZQojBVvcmFuZ2V3aWRnZXQuc2V0dGlu
+Z3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAlhdHRyaWJ1dGWUjAZwcmVjaW+US2aG
+lIwJZ3JvdXBfdmFylIwEdGlwb5RLZYaUjAlzZWxlY3Rpb26UKUr+////hpRoDEsBdYwKYXR0cmli
+dXRlc5R9lCiMBmNpdWRhZJRLAYwGYmFycmlvlEsBjAR0aXBvlEsBjBBtZXRyb3NfY3VhZHJhZG9z
+lEsCjAxoYWJpdGFjaW9uZXOUSwKMBWJhbm9zlEsCjAZwbGFudGGUSwKMCGFzY2Vuc29ylEsBjAZn
+YXJhamWUSwGMB3RlcnJhemGUSwGMBmVzdGFkb5RLAYwRYW5pb19jb25zdHJ1Y2Npb26USwKMEWFu
+aW9fdmVudGFfcHJldmlhlEsCjA1wcmVjaW9fcHJldmlvlEsCjAZwcmVjaW+USwJ1jAVtZXRhc5R9
+lCiMAmlklEsCjAlwcmVjaW9fbTKUSwKMFHZhcmlhY2lvbl9wcmVjaW9fcGN0lEsCdXViaBEpgZR9
+lChoFH2UKGgWjAxzZXBhbCBsZW5ndGiUS2aGlGgZjARpcmlzlEtlhpRoHClK/v///4aUaAxLAXVo
+Hn2UKGg3SwKMC3NlcGFsIHdpZHRolEsCjAxwZXRhbCBsZW5ndGiUSwKMC3BldGFsIHdpZHRolEsC
+aDlLAXVoL32UdWJldS4=
+</properties>
+		<properties node_id="5" format="pickle">gASVVQIAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBBjb3JyZWxhdGlvbl90eXBllEsA
+jA5pbXB1dGVfbWlzc2luZ5SIjBNzYXZlZFdpZGdldEdlb21ldHJ5lE6MC19fdmVyc2lvbl9flEsD
+jBBjb250ZXh0X3NldHRpbmdzlF2UKIwVb3Jhbmdld2lkZ2V0LnNldHRpbmdzlIwHQ29udGV4dJST
+lCmBlH2UKIwGdmFsdWVzlH2UKIwHZmVhdHVyZZSMBnByZWNpb5RLZoaUjAlzZWxlY3Rpb26UXZQo
+aBBLZoaUjA1wcmVjaW9fcHJldmlvlEtmhpRlSv3///+GlGgFSwN1jAphdHRyaWJ1dGVzlH2UKIwG
+cHJlY2lvlEsCjAJpZJRLAowJcHJlY2lvX20ylEsCjBR2YXJpYWNpb25fcHJlY2lvX3BjdJRLAowQ
+bWV0cm9zX2N1YWRyYWRvc5RLAowMaGFiaXRhY2lvbmVzlEsCjAViYW5vc5RLAowGcGxhbnRhlEsC
+jBFhbmlvX2NvbnN0cnVjY2lvbpRLAowRYW5pb192ZW50YV9wcmV2aWGUSwKMDXByZWNpb19wcmV2
+aW+USwJ1jAVtZXRhc5R9lHViaAopgZR9lChoDX2UKGgPTkr+////hpRoEl2UKIwMcGV0YWwgbGVu
+Z3RolEtmhpSMC3BldGFsIHdpZHRolEtmhpRlSv3///+GlGgFSwN1aBh9lCiMDHNlcGFsIGxlbmd0
+aJRLAowLc2VwYWwgd2lkdGiUSwJoLEsCaC5LAnVoJX2UdWJldS4=
+</properties>
+		<properties node_id="6" format="pickle">gASV/gIAAAAAAAB9lCiMCmF1dG9fYXBwbHmUiIwSY29udHJvbEFyZWFWaXNpYmxllIiME3NhdmVk
+V2lkZ2V0R2VvbWV0cnmUTowQc2VsZWN0ZWRfbWV0aG9kc5SPlChLCEsJSwJLA5CMB3NvcnRpbmeU
+SwBLAYaUjAtfX3ZlcnNpb25fX5RLBYwQY29udGV4dF9zZXR0aW5nc5RdlCiMFW9yYW5nZXdpZGdl
+dC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCW5TZWxlY3RlZJRLBUr+
+////hpSMDnNlbGVjdGVkX2F0dHJzlF2UKIwNcHJlY2lvX3ByZXZpb5RLZoaUjBFhbmlvX3ZlbnRh
+X3ByZXZpYZRLZoaUjBFhbmlvX2NvbnN0cnVjY2lvbpRLZoaUjAZlc3RhZG+US2WGlIwHdGVycmF6
+YZRLZYaUZUr9////hpSMD3NlbGVjdGlvbk1ldGhvZJRLA0r+////hpRoCEsFdYwKYXR0cmlidXRl
+c5R9lCiMBmNpdWRhZJRLAYwGYmFycmlvlEsBjAR0aXBvlEsBjBBtZXRyb3NfY3VhZHJhZG9zlEsC
+jAxoYWJpdGFjaW9uZXOUSwKMBWJhbm9zlEsCjAZwbGFudGGUSwKMCGFzY2Vuc29ylEsBjAZnYXJh
+amWUSwFoHksBaBxLAWgaSwJoGEsCaBZLAowGcHJlY2lvlEsCdYwFbWV0YXOUfZQojAJpZJRLAowJ
+cHJlY2lvX20ylEsCjBR2YXJpYWNpb25fcHJlY2lvX3BjdJRLAnV1YmgNKYGUfZQoaBB9lChoEksF
+Sv7///+GlGgUXZQojAxwZXRhbCBsZW5ndGiUS2aGlIwLcGV0YWwgd2lkdGiUS2aGlIwMc2VwYWwg
+bGVuZ3RolEtmhpSMC3NlcGFsIHdpZHRolEtmhpRlSv3///+GlGghSwNK/v///4aUaAhLBXVoI32U
+KGg9SwJoP0sCaDlLAmg7SwKMBGlyaXOUSwF1aC99lHViZXUu
+</properties>
+		<properties node_id="7" format="pickle">gASVxgQAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
+bW1pdJSIjAthdXRvX3NhbXBsZZSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTc2F2ZWRXaWRnZXRH
+ZW9tZXRyeZROjAlzZWxlY3Rpb26UTowRdG9vbHRpcF9zaG93c19hbGyUiIwPdmlzdWFsX3NldHRp
+bmdzlH2UjAVncmFwaJR9lCiMF2FnZ3JlZ2F0ZV9kZW5zZV9yZWdpb25zlImMC2FscGhhX3ZhbHVl
+lEuAjA1jbGFzc19kZW5zaXR5lImMEWppdHRlcl9jb250aW51b3VzlImMC2ppdHRlcl9zaXpllEsA
+jBNsYWJlbF9vbmx5X3NlbGVjdGVklImMFm9ydGhvbm9ybWFsX3JlZ3Jlc3Npb26UiYwLcG9pbnRf
+d2lkdGiUSwqMDHNob3dfZWxsaXBzZZSJjAlzaG93X2dyaWSUiYwLc2hvd19sZWdlbmSUiIwNc2hv
+d19yZWdfbGluZZSIdYwLX192ZXJzaW9uX1+USwWMEGNvbnRleHRfc2V0dGluZ3OUXZQojBVvcmFu
+Z2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojAphdHRyX2Nv
+bG9ylIwGcHJlY2lvlEtmhpSMCmF0dHJfbGFiZWyUTkr+////hpSMCmF0dHJfc2hhcGWUTkr+////
+hpSMCWF0dHJfc2l6ZZROSv7///+GlIwGYXR0cl94lIwQbWV0cm9zX2N1YWRyYWRvc5RLZoaUjAxh
+dHRyX3hfbG93ZXKUTkr+////hpSMDGF0dHJfeF91cHBlcpROSv7///+GlIwGYXR0cl95lGgkS2aG
+lIwMYXR0cl95X2xvd2VylE5K/v///4aUjAxhdHRyX3lfdXBwZXKUTkr+////hpRoC32UaBlLBXWM
+CmF0dHJpYnV0ZXOUfZQojAZjaXVkYWSUSwGMBmJhcnJpb5RLAYwEdGlwb5RLAYwQbWV0cm9zX2N1
+YWRyYWRvc5RLAowMaGFiaXRhY2lvbmVzlEsCjAViYW5vc5RLAowGcGxhbnRhlEsCjAhhc2NlbnNv
+cpRLAYwGZ2FyYWpllEsBjAd0ZXJyYXphlEsBjAZlc3RhZG+USwGMEWFuaW9fY29uc3RydWNjaW9u
+lEsCjBFhbmlvX3ZlbnRhX3ByZXZpYZRLAowNcHJlY2lvX3ByZXZpb5RLAowGcHJlY2lvlEsCdYwF
+bWV0YXOUfZQojAJpZJRLAowJcHJlY2lvX20ylEsCjBR2YXJpYWNpb25fcHJlY2lvX3BjdJRLAnV1
+YmgeKYGUfZQoaCF9lChoI4wEaXJpc5RLZYaUaCZOSv7///+GlGgoTkr+////hpRoKk5K/v///4aU
+aCyMDHNlcGFsIGxlbmd0aJRLZoaUaC9OSv7///+GlGgxTkr+////hpRoM4wLc2VwYWwgd2lkdGiU
+S2aGlGg1Tkr+////hpRoN05K/v///4aUaAt9lGgZSwV1aDp9lChoWEsCaFxLAowMcGV0YWwgbGVu
+Z3RolEsCjAtwZXRhbCB3aWR0aJRLAmhTSwF1aEt9lHViZXUu
+</properties>
+		<properties node_id="8" format="literal">{'controlAreaVisible': True, 'currentScriptIndex': 0, 'savedWidgetGeometry': None, 'scriptLibrary': [{'name': 'Curvas polinómicas', 'script': '# Ajuste polinómico simple: precio en función de metros_cuadrados (grados 1, 2 y 3)\nimport numpy as np\nfrom Orange.data import Table, Domain, ContinuousVariable, DiscreteVariable\n\nx = in_data.get_column("metros_cuadrados").astype(float)\ny = in_data.get_column("precio").astype(float)\ngrid = np.linspace(x.min(), x.max(), 200)\n\nseries = ["Datos reales", "Grado 1 (lineal)", "Grado 2 (cuadrática)", "Grado 3 (cúbica)"]\nrows_x, rows_y, rows_s = list(x), list(y), [0] * len(x)\nprint("Ajuste precio ~ metros_cuadrados")\nfor deg in (1, 2, 3):\n    coefs = np.polyfit(x, y, deg)\n    pred = np.polyval(coefs, x)\n    r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()\n    rmse = np.sqrt(((y - pred) ** 2).mean())\n    print(f"  Grado {deg}: R2 = {r2:.4f}  RMSE = {rmse:,.0f} EUR  coef = {np.round(coefs, 4)}")\n    rows_x += list(grid); rows_y += list(np.polyval(coefs, grid)); rows_s += [deg] * len(grid)\n\ndomain = Domain([ContinuousVariable("metros_cuadrados"), ContinuousVariable("precio"),\n                 DiscreteVariable("serie", values=series)])\nout_data = Table.from_numpy(domain, np.column_stack([rows_x, rows_y, rows_s]))\n', 'filename': None}], 'scriptText': '# Ajuste polinómico simple: precio en función de metros_cuadrados (grados 1, 2 y 3)\nimport numpy as np\nfrom Orange.data import Table, Domain, ContinuousVariable, DiscreteVariable\n\nx = in_data.get_column("metros_cuadrados").astype(float)\ny = in_data.get_column("precio").astype(float)\ngrid = np.linspace(x.min(), x.max(), 200)\n\nseries = ["Datos reales", "Grado 1 (lineal)", "Grado 2 (cuadrática)", "Grado 3 (cúbica)"]\nrows_x, rows_y, rows_s = list(x), list(y), [0] * len(x)\nprint("Ajuste precio ~ metros_cuadrados")\nfor deg in (1, 2, 3):\n    coefs = np.polyfit(x, y, deg)\n    pred = np.polyval(coefs, x)\n    r2 = 1 - ((y - pred) ** 2).sum() / ((y - y.mean()) ** 2).sum()\n    rmse = np.sqrt(((y - pred) ** 2).mean())\n    print(f"  Grado {deg}: R2 = {r2:.4f}  RMSE = {rmse:,.0f} EUR  coef = {np.round(coefs, 4)}")\n    rows_x += list(grid); rows_y += list(np.polyval(coefs, grid)); rows_s += [deg] * len(grid)\n\ndomain = Domain([ContinuousVariable("metros_cuadrados"), ContinuousVariable("precio"),\n                 DiscreteVariable("serie", values=series)])\nout_data = Table.from_numpy(domain, np.column_stack([rows_x, rows_y, rows_s]))\n', 'splitterState': b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\xad\x00\x00\x00i\x01\xff\xff\xff\xff\x01\x00\x00\x00\x02\x00', 'vimModeEnabled': False, '__version__': 2}</properties>
+		<properties node_id="9" format="pickle">gASVCgMAAAAAAAB9lCiMDWF0dHJfeF9pc19hYnOUiYwNYXR0cl95X2lzX2Fic5SJjAthdXRvX2Nv
+bW1pdJSIjAthdXRvX3NhbXBsZZSIjBJjb250cm9sQXJlYVZpc2libGWUiIwTc2F2ZWRXaWRnZXRH
+ZW9tZXRyeZROjAlzZWxlY3Rpb26UTowRdG9vbHRpcF9zaG93c19hbGyUiIwPdmlzdWFsX3NldHRp
+bmdzlH2UjAVncmFwaJR9lCiMF2FnZ3JlZ2F0ZV9kZW5zZV9yZWdpb25zlImMC2FscGhhX3ZhbHVl
+lEuAjA1jbGFzc19kZW5zaXR5lImMEWppdHRlcl9jb250aW51b3VzlImMC2ppdHRlcl9zaXpllEsA
+jBNsYWJlbF9vbmx5X3NlbGVjdGVklImMFm9ydGhvbm9ybWFsX3JlZ3Jlc3Npb26UiYwLcG9pbnRf
+d2lkdGiUSwqMDHNob3dfZWxsaXBzZZSJjAlzaG93X2dyaWSUiYwLc2hvd19sZWdlbmSUiIwNc2hv
+d19yZWdfbGluZZSJdYwLX192ZXJzaW9uX1+USwWMEGNvbnRleHRfc2V0dGluZ3OUXZSMFW9yYW5n
+ZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiMCmF0dHJfY29s
+b3KUjAVzZXJpZZRLZYaUjAphdHRyX2xhYmVslE5K/v///4aUjAphdHRyX3NoYXBllE5K/v///4aU
+jAlhdHRyX3NpemWUTkr+////hpSMBmF0dHJfeJSMEG1ldHJvc19jdWFkcmFkb3OUS2aGlIwMYXR0
+cl94X2xvd2VylE5K/v///4aUjAxhdHRyX3hfdXBwZXKUTkr+////hpSMBmF0dHJfeZSMBnByZWNp
+b5RLZoaUjAxhdHRyX3lfbG93ZXKUTkr+////hpSMDGF0dHJfeV91cHBlcpROSv7///+GlGgLfZRo
+GUsFdYwKYXR0cmlidXRlc5R9lChoLUsCaDRLAmgkSwF1jAVtZXRhc5R9lHViYXUu
+</properties>
+		<properties node_id="10" format="literal">{'alpha_index': 0, 'auto_apply': True, 'autosend': True, 'controlAreaVisible': True, 'fit_intercept': True, 'l2_ratio': 0.5, 'learner_name': 'Lineal (OLS)', 'reg_type': 0, 'ridge': False, 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="11" format="literal">{'alpha_index': 62, 'auto_apply': True, 'autosend': True, 'controlAreaVisible': True, 'fit_intercept': True, 'l2_ratio': 0.5, 'learner_name': 'Ridge (L2)', 'reg_type': 1, 'ridge': False, 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="12" format="literal">{'alpha_index': 88, 'auto_apply': True, 'autosend': True, 'controlAreaVisible': True, 'fit_intercept': True, 'l2_ratio': 0.5, 'learner_name': 'Lasso (L1)', 'reg_type': 2, 'ridge': False, 'savedWidgetGeometry': None, '__version__': 1}</properties>
+		<properties node_id="13" format="literal">{'controlAreaVisible': True, 'currentScriptIndex': 0, 'savedWidgetGeometry': None, 'scriptLibrary': [{'name': 'Polinómica grado 2', 'script': '# Regresión polinómica de grado 2:\n#  - variables numéricas -&gt; estandarizadas + términos polinómicos (x², x·y, ...)\n#  - variables categóricas (ciudad, barrio, tipo...) -&gt; one-hot, sin expandir\n#  - Ridge (alpha=1) para controlar el sobreajuste\nfrom Orange.base import Learner, Model\nfrom Orange.preprocess import RemoveNaNColumns, Impute\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler, PolynomialFeatures\nfrom sklearn.linear_model import Ridge\n\nDEGREE, ALPHA = 2, 1\n\nclass PolyModel(Model):\n    def __init__(self, domain, pipe):\n        super().__init__(domain)\n        self.pipe = pipe\n    def predict(self, X):\n        return self.pipe.predict(X)\n\nclass PolyLearner(Learner):\n    name = "Polinómica grado 2"\n    preprocessors = [RemoveNaNColumns(), Impute()]\n    def fit_storage(self, data):\n        attrs = data.domain.attributes\n        cat = [i for i, a in enumerate(attrs) if a.is_discrete]\n        num = [i for i, a in enumerate(attrs) if a.is_continuous]\n        enc = OneHotEncoder(categories=[list(range(len(attrs[i].values))) for i in cat],\n                            handle_unknown="ignore")\n        poly = make_pipeline(StandardScaler(), PolynomialFeatures(DEGREE, include_bias=False))\n        pipe = make_pipeline(ColumnTransformer([("cat", enc, cat), ("num", poly, num)]),\n                             Ridge(alpha=ALPHA))\n        pipe.fit(data.X, data.Y)\n        return PolyModel(data.domain, pipe)\n\nout_learner = PolyLearner()\n# Modelo entrenado con todos los datos (para el widget Predicciones)\nif in_data:\n    out_classifier = out_learner(in_data)\n    out_classifier.name = out_learner.name\n', 'filename': None}], 'scriptText': '# Regresión polinómica de grado 2:\n#  - variables numéricas -&gt; estandarizadas + términos polinómicos (x², x·y, ...)\n#  - variables categóricas (ciudad, barrio, tipo...) -&gt; one-hot, sin expandir\n#  - Ridge (alpha=1) para controlar el sobreajuste\nfrom Orange.base import Learner, Model\nfrom Orange.preprocess import RemoveNaNColumns, Impute\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler, PolynomialFeatures\nfrom sklearn.linear_model import Ridge\n\nDEGREE, ALPHA = 2, 1\n\nclass PolyModel(Model):\n    def __init__(self, domain, pipe):\n        super().__init__(domain)\n        self.pipe = pipe\n    def predict(self, X):\n        return self.pipe.predict(X)\n\nclass PolyLearner(Learner):\n    name = "Polinómica grado 2"\n    preprocessors = [RemoveNaNColumns(), Impute()]\n    def fit_storage(self, data):\n        attrs = data.domain.attributes\n        cat = [i for i, a in enumerate(attrs) if a.is_discrete]\n        num = [i for i, a in enumerate(attrs) if a.is_continuous]\n        enc = OneHotEncoder(categories=[list(range(len(attrs[i].values))) for i in cat],\n                            handle_unknown="ignore")\n        poly = make_pipeline(StandardScaler(), PolynomialFeatures(DEGREE, include_bias=False))\n        pipe = make_pipeline(ColumnTransformer([("cat", enc, cat), ("num", poly, num)]),\n                             Ridge(alpha=ALPHA))\n        pipe.fit(data.X, data.Y)\n        return PolyModel(data.domain, pipe)\n\nout_learner = PolyLearner()\n# Modelo entrenado con todos los datos (para el widget Predicciones)\nif in_data:\n    out_classifier = out_learner(in_data)\n    out_classifier.name = out_learner.name\n', 'splitterState': b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\xad\x00\x00\x00i\x01\xff\xff\xff\xff\x01\x00\x00\x00\x02\x00', 'vimModeEnabled': False, '__version__': 2}</properties>
+		<properties node_id="14" format="literal">{'controlAreaVisible': True, 'currentScriptIndex': 0, 'savedWidgetGeometry': None, 'scriptLibrary': [{'name': 'Polinómica grado 3', 'script': '# Regresión polinómica de grado 3:\n#  - variables numéricas -&gt; estandarizadas + términos polinómicos (x², x·y, ...)\n#  - variables categóricas (ciudad, barrio, tipo...) -&gt; one-hot, sin expandir\n#  - Ridge (alpha=1) para controlar el sobreajuste\nfrom Orange.base import Learner, Model\nfrom Orange.preprocess import RemoveNaNColumns, Impute\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler, PolynomialFeatures\nfrom sklearn.linear_model import Ridge\n\nDEGREE, ALPHA = 3, 1\n\nclass PolyModel(Model):\n    def __init__(self, domain, pipe):\n        super().__init__(domain)\n        self.pipe = pipe\n    def predict(self, X):\n        return self.pipe.predict(X)\n\nclass PolyLearner(Learner):\n    name = "Polinómica grado 3"\n    preprocessors = [RemoveNaNColumns(), Impute()]\n    def fit_storage(self, data):\n        attrs = data.domain.attributes\n        cat = [i for i, a in enumerate(attrs) if a.is_discrete]\n        num = [i for i, a in enumerate(attrs) if a.is_continuous]\n        enc = OneHotEncoder(categories=[list(range(len(attrs[i].values))) for i in cat],\n                            handle_unknown="ignore")\n        poly = make_pipeline(StandardScaler(), PolynomialFeatures(DEGREE, include_bias=False))\n        pipe = make_pipeline(ColumnTransformer([("cat", enc, cat), ("num", poly, num)]),\n                             Ridge(alpha=ALPHA))\n        pipe.fit(data.X, data.Y)\n        return PolyModel(data.domain, pipe)\n\nout_learner = PolyLearner()\n# Modelo entrenado con todos los datos (para el widget Predicciones)\nif in_data:\n    out_classifier = out_learner(in_data)\n    out_classifier.name = out_learner.name\n', 'filename': None}], 'scriptText': '# Regresión polinómica de grado 3:\n#  - variables numéricas -&gt; estandarizadas + términos polinómicos (x², x·y, ...)\n#  - variables categóricas (ciudad, barrio, tipo...) -&gt; one-hot, sin expandir\n#  - Ridge (alpha=1) para controlar el sobreajuste\nfrom Orange.base import Learner, Model\nfrom Orange.preprocess import RemoveNaNColumns, Impute\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.compose import ColumnTransformer\nfrom sklearn.preprocessing import OneHotEncoder, StandardScaler, PolynomialFeatures\nfrom sklearn.linear_model import Ridge\n\nDEGREE, ALPHA = 3, 1\n\nclass PolyModel(Model):\n    def __init__(self, domain, pipe):\n        super().__init__(domain)\n        self.pipe = pipe\n    def predict(self, X):\n        return self.pipe.predict(X)\n\nclass PolyLearner(Learner):\n    name = "Polinómica grado 3"\n    preprocessors = [RemoveNaNColumns(), Impute()]\n    def fit_storage(self, data):\n        attrs = data.domain.attributes\n        cat = [i for i, a in enumerate(attrs) if a.is_discrete]\n        num = [i for i, a in enumerate(attrs) if a.is_continuous]\n        enc = OneHotEncoder(categories=[list(range(len(attrs[i].values))) for i in cat],\n                            handle_unknown="ignore")\n        poly = make_pipeline(StandardScaler(), PolynomialFeatures(DEGREE, include_bias=False))\n        pipe = make_pipeline(ColumnTransformer([("cat", enc, cat), ("num", poly, num)]),\n                             Ridge(alpha=ALPHA))\n        pipe.fit(data.X, data.Y)\n        return PolyModel(data.domain, pipe)\n\nout_learner = PolyLearner()\n# Modelo entrenado con todos los datos (para el widget Predicciones)\nif in_data:\n    out_classifier = out_learner(in_data)\n    out_classifier.name = out_learner.name\n', 'splitterState': b'\x00\x00\x00\xff\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\xad\x00\x00\x00i\x01\xff\xff\xff\xff\x01\x00\x00\x00\x02\x00', 'vimModeEnabled': False, '__version__': 2}</properties>
+		<properties node_id="15" format="literal">{'auto_commit': True, 'color_by_class': True, 'controlAreaVisible': True, 'savedWidgetGeometry': None, 'select_rows': True, 'show_attribute_labels': True, 'show_distributions': False, 'stored_selection': {'rows': [], 'columns': []}, 'stored_sort': [], '__version__': 1}</properties>
+		<properties node_id="16" format="pickle">gASVyQQAAAAAAAB9lCiMFGNvbXBhcmlzb25fY3JpdGVyaW9ulEsAjBJjb250cm9sQXJlYVZpc2li
+bGWUiIwNY3Zfc3RyYXRpZmllZJSIjAduX2ZvbGRzlEsDjAluX3JlcGVhdHOUSwOMCnJlc2FtcGxp
+bmeUSwCMBHJvcGWURz+5mZmZmZmajAtzYW1wbGVfc2l6ZZRLCYwTc2F2ZWRXaWRnZXRHZW9tZXRy
+eZROjBJzaHVmZmxlX3N0cmF0aWZpZWSUiIwIdXNlX3JvcGWUiYwLc2NvcmVfdGFibGWUfZSMEHNo
+b3dfc2NvcmVfaGludHOUfZQojAZNb2RlbF+UiIwGVHJhaW5flImMBVRlc3RflImMAkNBlIiMF1By
+ZWNpc2lvblJlY2FsbEZTdXBwb3J0lIiMC1RhcmdldFNjb3JllIiMCVByZWNpc2lvbpSIjAZSZWNh
+bGyUiIwCRjGUiIwDQVVDlIiMB0xvZ0xvc3OUiYwLU3BlY2lmaWNpdHmUiYwXTWF0dGhld3NDb3Jy
+Q29lZmZpY2llbnSUiIwDTVNFlIiMBFJNU0WUiIwDTUFFlIiMBE1BUEWUiIwFU01BUEWUiIwCUjKU
+iIwGQ1ZSTVNFlImMD0NsdXN0ZXJpbmdTY29yZZSIjApTaWxob3VldHRllIiMF0FkanVzdGVkTXV0
+dWFsSW5mb1Njb3JllIh1c4wLX192ZXJzaW9uX1+USwSMEGNvbnRleHRfc2V0dGluZ3OUXZQojBVv
+cmFuZ2V3aWRnZXQuc2V0dGluZ3OUjAdDb250ZXh0lJOUKYGUfZQojAZ2YWx1ZXOUfZQojA9jbGFz
+c19zZWxlY3Rpb26UjCEoTm9uZSwgc2hvdyBhdmVyYWdlIG92ZXIgY2xhc3NlcymUSv////+GlIwM
+Zm9sZF9mZWF0dXJllE5K/v///4aUjBVmb2xkX2ZlYXR1cmVfc2VsZWN0ZWSUiUr+////hpRoDH2U
+aCdLBHWMCmF0dHJpYnV0ZXOUKIwGY2l1ZGFklEsBhpSMBmJhcnJpb5RLAYaUjAR0aXBvlEsBhpSM
+EG1ldHJvc19jdWFkcmFkb3OUSwKGlIwMaGFiaXRhY2lvbmVzlEsChpSMBWJhbm9zlEsChpSMBnBs
+YW50YZRLAoaUjAhhc2NlbnNvcpRLAYaUjAZnYXJhamWUSwGGlIwHdGVycmF6YZRLAYaUjAZlc3Rh
+ZG+USwGGlIwRYW5pb19jb25zdHJ1Y2Npb26USwKGlIwRYW5pb192ZW50YV9wcmV2aWGUSwKGlIwN
+cHJlY2lvX3ByZXZpb5RLAoaUdJSMBW1ldGFzlIwCaWSUSwKGlIwJcHJlY2lvX20ylEsChpSMFHZh
+cmlhY2lvbl9wcmVjaW9fcGN0lEsChpSHlIwKY2xhc3NfdmFyc5SMBnByZWNpb5RLAoaUhZR1Ymgs
+KYGUfZQoaC99lChoMWgySv////+GlGg0Tkr+////hpRoNolK/v///4aUaAx9lGgnSwR1aDkojAxz
+ZXBhbCBsZW5ndGiUSwKGlIwLc2VwYWwgd2lkdGiUSwKGlIwMcGV0YWwgbGVuZ3RolEsChpSMC3Bl
+dGFsIHdpZHRolEsChpR0lGhXKWhfjARpcmlzlEsBhpSFlHViZXUu
+</properties>
+		<properties node_id="17" format="pickle">gASV9AIAAAAAAAB9lCiMEmNvbnRyb2xBcmVhVmlzaWJsZZSIjBNzYXZlZFdpZGdldEdlb21ldHJ5
+lENCAdnQywADAAAAAACSAAAANQAAAp8AAAHsAAAAkwAAAFMAAAKeAAAB6wAAAAAAAAAAAzMAAACT
+AAAAUwAAAp4AAAHrlIwJc2VsZWN0aW9ulF2UjAtzaG93X3Njb3Jlc5SIjAtzY29yZV90YWJsZZR9
+lIwQc2hvd19zY29yZV9oaW50c5R9lCiMBk1vZGVsX5SIjAZUcmFpbl+UiYwFVGVzdF+UiYwCQ0GU
+iIwXUHJlY2lzaW9uUmVjYWxsRlN1cHBvcnSUiIwLVGFyZ2V0U2NvcmWUiIwJUHJlY2lzaW9ulIiM
+BlJlY2FsbJSIjAJGMZSIjANBVUOUiIwHTG9nTG9zc5SJjAtTcGVjaWZpY2l0eZSJjBdNYXR0aGV3
+c0NvcnJDb2VmZmljaWVudJSIjANNU0WUiIwEUk1TRZSIjANNQUWUiIwETUFQRZSIjAVTTUFQRZSI
+jAJSMpSIjAZDVlJNU0WUiYwPQ2x1c3RlcmluZ1Njb3JllIiMClNpbGhvdWV0dGWUiIwXQWRqdXN0
+ZWRNdXR1YWxJbmZvU2NvcmWUiHVzjAtfX3ZlcnNpb25fX5RLA4wQY29udGV4dF9zZXR0aW5nc5Rd
+lCiMFW9yYW5nZXdpZGdldC5zZXR0aW5nc5SMB0NvbnRleHSUk5QpgZR9lCiMBnZhbHVlc5R9lCiM
+F3Nob3dfcHJvYmFiaWxpdHlfZXJyb3JzlIiMD3Nob3dfcmVnX2Vycm9yc5RLAYwLc2hvd25fcHJv
+YnOUSwCMDHRhcmdldF9jbGFzc5SMAJRoB32UaCJLA3WMB2NsYXNzZXOUKXViaCcpgZR9lChoKn2U
+KGgsiGgtSwFoLksBaC9oMGgHfZRoIksDdWgyjAtJcmlzLXNldG9zYZSMD0lyaXMtdmVyc2ljb2xv
+cpSMDklyaXMtdmlyZ2luaWNhlIeUdWJldS4=
+</properties>
+	</node_properties>
+	<session_state>
+		<window_groups />
+	</session_state>
+</scheme>
