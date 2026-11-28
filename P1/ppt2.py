@@ -1,3 +1,9 @@
+# ======================================================================
+# P1/ppt2.py  ->  Piedra, papel o tijera (VERSIÓN 2: intermedia)
+# Sin funciones, todo en un bucle while. La jugada se escribe con texto,
+# lleva marcador de victorias/derrotas/empates y se sale escribiendo 'salir'.
+# ======================================================================
+
 # Tarea PIA01 - Juego de Piedra, Papel o Tijera
 import random
 

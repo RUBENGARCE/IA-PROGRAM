@@ -1,4 +1,10 @@
-"""Suma dos números aleatorios 4 veces por segundo, de forma indefinida.
+# ======================================================================
+# RETOS/suma_aleatoria.py  ->  Sumas aleatorias en bucle
+# Suma dos números aleatorios varias veces por segundo sin parar,
+# mostrando la hora de cada suma. Se detiene con Ctrl+C.
+# ======================================================================
+
+"""Suma dos números aleatorios 10 veces por segundo, de forma indefinida.
 
 Para detenerlo, pulsa Ctrl+C.
 """
@@ -8,7 +14,7 @@ import time
 from datetime import datetime
 
 SUMAS_POR_SEGUNDO = 10
-INTERVALO_SEGUNDOS = 1 / SUMAS_POR_SEGUNDO  # 0.25 s entre cada suma
+INTERVALO_SEGUNDOS = 1 / SUMAS_POR_SEGUNDO  # 0.1 s entre cada suma
 MINIMO = 1
 MAXIMO = 100
 
