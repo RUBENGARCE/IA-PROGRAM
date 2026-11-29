@@ -1,0 +1,1131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía completa de Machine Learning (TEMA 1 + TEMA 2 + ampliación)</title>
+<style>
+  :root {
+    --fondo: #f6f7fb; --texto: #1f2430; --suave: #5b6275; --tarjeta: #ffffff; --borde: #e3e6ef;
+    --codigo: #1e2230; --codigo-texto: #e8ebf5;
+    --azul: #2f6fed;    --azul-claro: #e8f0ff;
+    --verde: #1f9d55;   --verde-claro: #e5f6ec;
+    --morado: #7c3aed;  --morado-claro: #f1eafe;
+    --rosa: #db2777;    --rosa-claro: #fde8f1;
+    --rojo: #dc2626;    --rojo-claro: #fdeaea;
+    --naranja: #ea7a0c; --naranja-claro: #fff1e3;
+    --turquesa: #0e9aa7; --turquesa-claro: #e2f6f8;
+    --oro: #b88600; --oro-claro: #fff6d6;
+    --gris: #475066;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; font-family: "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--fondo);
+         color: var(--texto); line-height: 1.6; font-size: 16px; }
+  .contenedor { max-width: 1000px; margin: 0 auto; padding: 32px 16px 64px; }
+
+  header { text-align: center; margin-bottom: 28px; }
+  header h1 { font-size: 2.3rem; margin: 0 0 8px; text-wrap: balance; }
+  header p { color: var(--suave); margin: 0 auto; font-size: 1.08rem; max-width: 760px; }
+
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(246,247,251,.94); backdrop-filter: blur(6px);
+        display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; padding: 10px 0; margin: 0 0 28px;
+        border-bottom: 1px solid var(--borde); }
+  nav a { text-decoration: none; color: #fff; font-weight: 600; font-size: .82rem; padding: 5px 12px; border-radius: 999px; }
+
+  h2.seccion { font-size: 1.5rem; margin: 44px 0 14px; scroll-margin-top: 80px; }
+  section, .parte, [id] { scroll-margin-top: 80px; }
+  .caja { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 14px; padding: 20px 24px; margin-bottom: 20px; }
+  .caja.aviso { background: var(--oro-claro); border-color: #f0dc8a; }
+  .caja h3 { margin-top: 0; }
+
+  .familias { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+  .familia { border-radius: 12px; padding: 16px; }
+  .familia h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .familia p { margin: 0; font-size: .95rem; }
+
+  .pasos { counter-reset: paso; list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .pasos li { counter-increment: paso; display: flex; gap: 12px; align-items: baseline; padding: 8px 12px; border-radius: 10px; background: var(--fondo); }
+  .pasos li::before { content: counter(paso); flex: 0 0 28px; height: 28px; border-radius: 50%; background: var(--texto); color: #fff;
+                      font-weight: 700; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; }
+  .pasos li.cambia { background: var(--oro-claro); }
+  .pasos li.cambia::before { background: #e0a800; }
+  .estrella { color: var(--oro); font-weight: 700; }
+
+  .modelo { background: var(--tarjeta); border-radius: 16px; margin: 0 0 32px; border: 1px solid var(--borde); overflow: hidden; }
+  .modelo .cabecera { padding: 18px 24px; color: #fff; }
+  .modelo .cabecera .num { opacity: .88; font-size: .82rem; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; }
+  .modelo .cabecera h3 { margin: 2px 0 0; font-size: 1.5rem; }
+  .archivo-tag { display: inline-block; margin-top: 8px; background: rgba(255,255,255,.2); padding: 2px 10px; border-radius: 6px;
+                 font-family: Consolas, monospace; font-size: .85rem; }
+  .modelo .cuerpo { padding: 20px 24px; }
+  .modelo h4 { margin: 18px 0 6px; font-size: 1rem; }
+  .modelo h4:first-child { margin-top: 0; }
+  .modelo p { margin: 0 0 8px; }
+  .dos { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 0 24px; }
+
+  .tontitos { border-left: 5px solid; border-radius: 8px; padding: 10px 14px; margin: 8px 0 12px; }
+  .tontitos b.t { display: block; font-size: .78rem; text-transform: uppercase; letter-spacing: .05em; }
+  .ojo { background: var(--rojo-claro); border-left: 5px solid var(--rojo); border-radius: 8px; padding: 8px 14px; margin: 8px 0; font-size: .94rem; }
+  .ojo b:first-child { color: var(--rojo); }
+
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+  .chip { font-size: .85rem; padding: 3px 10px; border-radius: 999px; background: var(--fondo); border: 1px solid var(--borde); }
+
+  pre { background: var(--codigo); color: var(--codigo-texto); padding: 14px 16px; border-radius: 10px; overflow-x: auto;
+        font-family: Consolas, "Cascadia Code", monospace; font-size: .88rem; line-height: 1.5; margin: 6px 0 12px; }
+  pre .c { color: #8b93ad; } pre .k { color: #ffcb6b; }
+  code { font-family: Consolas, monospace; background: var(--fondo); padding: 1px 6px; border-radius: 4px; font-size: .9em; }
+  .resultado { font-weight: 600; color: var(--verde); }
+
+  .tabla-wrap { overflow-x: auto; margin-bottom: 12px; border-radius: 10px; border: 1px solid var(--borde); }
+  table { width: 100%; border-collapse: collapse; font-size: .9rem; background: var(--tarjeta); }
+  th, td { padding: 9px 12px; border-bottom: 1px solid var(--borde); text-align: left; vertical-align: top; }
+  th { background: var(--texto); color: #fff; font-weight: 600; }
+  td:first-child { font-weight: 600; }
+  .si { color: var(--verde); font-weight: 700; } .no { color: var(--rojo); font-weight: 700; }
+
+  .elegir { display: grid; gap: 8px; }
+  .pregunta { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; padding: 10px 16px; border-radius: 10px; background: var(--fondo); }
+  .pregunta .q { font-weight: 600; flex: 1 1 260px; }
+  .flecha { font-weight: 700; padding: 3px 12px; border-radius: 999px; color: #fff; font-size: .88rem; }
+
+  .parte { margin: 56px 0 8px; padding: 18px 24px; border-radius: 14px; color: #fff; background: linear-gradient(135deg, #1f2430, #3b4256); }
+  .parte h2 { margin: 0; font-size: 1.6rem; }
+  .parte p { margin: 4px 0 0; opacity: .88; }
+  .parte .carpeta { display: inline-block; margin-top: 8px; font-family: Consolas, monospace; font-size: .85rem; background: rgba(255,255,255,.15); padding: 2px 10px; border-radius: 6px; }
+  h3.grupo { margin: 32px 0 12px; font-size: 1.2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .pastilla { font-size: .74rem; color: #fff; padding: 2px 10px; border-radius: 999px; font-weight: 600; }
+
+  .minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
+  .mini { background: var(--tarjeta); border: 1px solid var(--borde); border-top: 6px solid; border-radius: 12px; padding: 16px 18px; display: flex; flex-direction: column; }
+  .mini h4 { margin: 0; font-size: 1.08rem; }
+  .mini .archivo { font-family: Consolas, monospace; font-size: .8rem; color: var(--suave); margin: 2px 0 10px; word-break: break-all; }
+  .mini p { margin: 0 0 8px; font-size: .94rem; }
+  .mini pre { font-size: .8rem; margin: 4px 0 8px; }
+  .mini .usar { font-size: .87rem; color: var(--suave); margin-top: auto; }
+  .mini .resultado { font-size: .88rem; margin: 0 0 6px; }
+  .nuevo { font-size: .7rem; background: var(--rosa); color: #fff; padding: 1px 7px; border-radius: 999px; vertical-align: middle; font-weight: 700; }
+
+  .herramientas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+  .herramienta { background: var(--tarjeta); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; }
+  .herramienta h4 { margin: 0 0 4px; }
+  .herramienta .web { font-family: Consolas, monospace; font-size: .84rem; color: var(--azul); word-break: break-all; }
+  .herramienta p { margin: 6px 0 0; font-size: .93rem; }
+  .nivel { display: inline-block; font-size: .72rem; padding: 1px 8px; border-radius: 999px; background: var(--verde-claro); color: var(--verde); font-weight: 700; }
+
+  .glosario { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 10px; }
+  .glosario div { background: var(--fondo); border-radius: 10px; padding: 10px 14px; font-size: .94rem; }
+  .glosario b { display: block; }
+
+  /* Plan de estudio */
+  .progreso { display: flex; align-items: center; gap: 14px; margin: 0 0 16px; flex-wrap: wrap; }
+  .barra { flex: 1 1 260px; height: 14px; background: var(--borde); border-radius: 999px; overflow: hidden; }
+  .barra div { height: 100%; width: 0; background: linear-gradient(90deg, var(--morado), var(--azul)); transition: width .3s; }
+  .progreso button { border: 1px solid var(--borde); background: var(--tarjeta); border-radius: 8px; padding: 5px 12px; cursor: pointer; font: inherit; font-size: .85rem; }
+  .semanas { display: grid; gap: 14px; }
+  .semana { background: var(--tarjeta); border: 1px solid var(--borde); border-left: 6px solid var(--morado); border-radius: 12px; padding: 14px 18px; }
+  .semana.hecha { border-left-color: var(--verde); }
+  .semana h3 { margin: 0 0 2px; font-size: 1.08rem; display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .semana h3 .cuenta { font-size: .8rem; color: var(--suave); font-weight: 600; }
+  .semana .meta { margin: 0 0 8px; color: var(--suave); font-size: .93rem; }
+  .semana label { display: flex; gap: 10px; align-items: baseline; padding: 4px 6px; border-radius: 6px; cursor: pointer; font-size: .93rem; }
+  .semana label:hover { background: var(--fondo); }
+  .semana input { transform: translateY(2px); accent-color: var(--verde); }
+  .semana label code { white-space: nowrap; }
+  .semana label.ok span { text-decoration: line-through; color: var(--suave); }
+  .semana .reto { margin-top: 8px; font-size: .9rem; background: var(--oro-claro); border-radius: 8px; padding: 6px 12px; }
+
+  footer { text-align: center; color: var(--suave); margin-top: 48px; font-size: .9rem; }
+  @media (max-width: 560px) { header h1 { font-size: 1.7rem; } .modelo .cuerpo, .caja { padding: 16px; } }
+  @media print { nav, .progreso button { display: none; } .modelo, .mini, .semana { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="contenedor">
+
+<header>
+  <h1>🤖 Machine Learning de cero a proyecto</h1>
+  <p>La guía unificada de <b>TEMA 1</b> y <b>TEMA 2</b>, ampliada con los ejemplos nuevos de <b>TEMA 3 AMPLIACION</b>.
+  Son <b>33 programas de IA</b> y los ejercicios de Python de <b>P1, P2 y RETOS</b>, todos con su <code>.py</code> para probar en VS Code,
+  y un <b>plan semana a semana</b> para ir marcando lo que ya has hecho.</p>
+</header>
+
+<nav>
+  <a href="#empezar" style="background:#444">Cómo empezar</a>
+  <a href="#fundamentos" style="background:var(--gris)">Fundamentos</a>
+  <a href="#python" style="background:var(--oro)">Parte 0 · Python</a>
+  <a href="#parte1" style="background:var(--azul)">Parte 1 · 7 básicos</a>
+  <a href="#tema2" style="background:var(--azul)">Regresión a fondo</a>
+  <a href="#parte2" style="background:var(--verde)">Parte 2 · Más algoritmos</a>
+  <a href="#parte3" style="background:#e0a800">Parte 3 · Trucos</a>
+  <a href="#parte4" style="background:var(--rosa)">Parte 4 · Ampliación</a>
+  <a href="#ajustes" style="background:var(--gris)">Hiperparámetros</a>
+  <a href="#errores" style="background:var(--rojo)">Errores típicos</a>
+  <a href="#tabla" style="background:#444">Comparativa</a>
+  <a href="#elegir" style="background:#444">¿Cuál elijo?</a>
+  <a href="#recursos" style="background:var(--turquesa)">Recursos</a>
+  <a href="#ruta" style="background:var(--morado)">🗓️ Plan de estudio</a>
+</nav>
+
+<!-- ================================================================== EMPEZAR -->
+<h2 class="seccion" id="empezar">🚀 Cómo empezar (léelo primero)</h2>
+<div class="caja">
+  <h3>📁 Qué hay en cada carpeta</h3>
+  <div class="tabla-wrap"><table>
+    <tr><th>Carpeta</th><th>Qué contiene</th><th>Nivel</th></tr>
+    <tr><td><code>RETOS\</code></td><td>Python básico: listas, <code>input</code>, bucles y el <b>generador de CSV de casas</b>. También los <b>flujos de Orange</b> (<code>.ows</code>) y los CSV que salen de él.</td><td>⭐</td></tr>
+    <tr><td><code>P1\</code></td><td>Piedra, papel o tijera en 5 versiones, de la más simple a la más completa.</td><td>⭐</td></tr>
+    <tr><td><code>P2\</code></td><td>Adivina el número: funciones, validación y bucles.</td><td>⭐</td></tr>
+    <tr><td><code>TEMA 1 EJERCICIOS\</code></td><td>Los ejemplos de ML del <b>01 al 23</b>: los 7 básicos, más algoritmos, trucos y un proyecto con CSV.</td><td>⭐⭐</td></tr>
+    <tr><td><code>TEMA 2\</code></td><td>Del 01 al 07 son <b>copias idénticas</b> de TEMA 1. Lo nuevo es la <b>regresión lineal explicada línea a línea</b> (simple y múltiple).</td><td>⭐⭐</td></tr>
+    <tr><td><code>TEMA 3 AMPLIACION\</code> <span class="nuevo">NUEVO</span></td><td>Los ejemplos del <b>24 al 33</b>: cómo aprende un modelo por dentro, una red neuronal hecha a mano, regularización, métricas, pipelines, boosting moderno, series temporales, texto y un <b>proyecto con tu CSV de casas</b>.</td><td>⭐⭐⭐</td></tr>
+  </table></div>
+
+  <h3>▶️ Cómo ejecutar los ejemplos</h3>
+  <p>Las librerías (numpy, pandas, matplotlib, scikit-learn) están instaladas en el entorno virtual <code>.venv</code> de la carpeta <code>IA-PROGRAM</code>.</p>
+<pre><span class="c"># Opción A: desde la terminal de VS Code (PowerShell), dentro de IA-PROGRAM</span>
+.venv\Scripts\activate
+python "TEMA 1 EJERCICIOS\01_regresion_lineal.py"
+
+<span class="c"># Opción B: botón ▶ de VS Code</span>
+<span class="c">#   Ctrl+Shift+P → "Python: Select Interpreter" → elige .venv  (solo la primera vez)</span>
+
+<span class="c"># ¿Falta una librería?</span>
+uv pip install --python .venv nombre_libreria</pre>
+  <ol style="margin:0">
+    <li>Al ejecutar verás el texto en la terminal y se abrirá una ventana con el gráfico. <b>Ciérrala para que el programa termine.</b></li>
+    <li>Juega a cambiar los valores marcados con <span class="estrella">★</span> en el código (<code>max_depth</code>, <code>n_clusters</code>, <code>learning_rate</code>…) y vuelve a ejecutar.</li>
+    <li>Ve marcando lo que termines en el <a href="#ruta">plan de estudio</a>. Las marcas se guardan en tu navegador.</li>
+  </ol>
+</div>
+
+<!-- ================================================================== FUNDAMENTOS -->
+<h2 class="seccion" id="fundamentos">🧭 Fundamentos: las 3 grandes familias</h2>
+<div class="familias">
+  <div class="familia" style="background:var(--azul-claro)">
+    <h3 style="color:var(--azul)">👨‍🏫 Supervisado</h3>
+    <p>Le das ejemplos <b>con la respuesta correcta</b> y aprende a dar esa respuesta él solo. Puede predecir un <b>número</b> (regresión) o una <b>categoría</b> (clasificación).<br><i>Como estudiar con las soluciones del examen.</i></p>
+  </div>
+  <div class="familia" style="background:var(--morado-claro)">
+    <h3 style="color:var(--morado)">🔍 No supervisado</h3>
+    <p>Le das datos <b>sin respuestas</b> y busca grupos, simplifica o encuentra cosas raras.<br><i>Como ordenar un cajón sin que nadie te diga cómo.</i></p>
+  </div>
+  <div class="familia" style="background:var(--naranja-claro)">
+    <h3 style="color:var(--naranja)">🐶 Por refuerzo</h3>
+    <p>No hay datos. Un agente <b>prueba cosas</b> y recibe premios o castigos.<br><i>Como enseñar a un perro con galletas.</i></p>
+  </div>
+  <div class="familia" style="background:var(--turquesa-claro)">
+    <h3 style="color:var(--turquesa)">🧠 Redes neuronales</h3>
+    <p>Una <b>herramienta</b> que se usa en las tres familias. Brilla con imágenes, sonido y texto, y es la base de ChatGPT o Claude.</p>
+  </div>
+</div>
+
+<h2 class="seccion">🍳 La receta: los 8 pasos de todos los ejemplos</h2>
+<div class="caja">
+  <p>Todos los archivos siguen <b>el mismo orden</b>, así ves fácilmente qué es igual y qué cambia. Lo propio de cada modelo lleva la marca <span class="estrella">★ ESPECÍFICO</span>.</p>
+  <ol class="pasos">
+    <li><div><b>Importar librerías</b>: siempre numpy y matplotlib, y además el algoritmo concreto <span class="estrella">★</span></div></li>
+    <li><div><b>Conseguir los datos</b>: <code>X</code> = lo que sabemos (entradas, <i>features</i>) · <code>y</code> = lo que queremos predecir (<i>target</i>)</div></li>
+    <li class="cambia"><div><b>Preparar</b>: separar en entrenamiento y prueba, rellenar huecos, pasar el texto a números y, a veces, escalar. <span class="estrella">Cambia según el modelo</span></div></li>
+    <li class="cambia"><div><b>Crear el modelo</b>: elegir el algoritmo y sus ajustes (hiperparámetros). <span class="estrella">Aquí está la gran diferencia</span></div></li>
+    <li><div><b>Entrenar</b>: <code>modelo.fit(X, y)</code>, o <code>modelo.fit(X)</code> si no hay respuestas</div></li>
+    <li><div><b>Predecir</b>: <code>modelo.predict(datos_nuevos)</code></div></li>
+    <li class="cambia"><div><b>Evaluar</b>: comprobar si lo hace bien <b>con datos que no ha visto</b>. <span class="estrella">Cada familia se mide distinto</span></div></li>
+    <li><div><b>Visualizar</b>: un gráfico para verlo con tus ojos</div></li>
+  </ol>
+</div>
+
+<h2 class="seccion">⚙️ ¿Qué pasa de verdad dentro de <code>fit()</code>?</h2>
+<div class="caja">
+  <p>Casi todos los modelos aprenden igual. Es un bucle de 4 pasos que se repite miles de veces:</p>
+<pre>1. PREDECIR    con los parámetros actuales            prediccion = w·x + b
+2. MEDIR       cuánto se equivoca (función de pérdida) error = media((prediccion − y)²)
+3. CALCULAR    hacia dónde baja el error (gradiente)   ∂error/∂w , ∂error/∂b
+4. CORREGIR    un pasito en esa dirección              w = w − learning_rate × gradiente</pre>
+  <div class="tontitos" style="border-color:var(--gris);background:var(--fondo)"><b class="t" style="color:var(--gris)">Para tontitos</b>
+  Bajas una montaña con niebla. No ves el valle, pero notas con los pies hacia dónde baja el suelo y vas dando pasos. El <b>learning_rate</b> es lo largo del paso: si es muy corto tardas una eternidad, y si es muy largo te pasas el valle y acabas más arriba.</div>
+  <ul style="margin:6px 0 0">
+    <li><b>Parámetros</b>: lo que el modelo aprende solo (los pesos <code>w</code>, las preguntas del árbol…).</li>
+    <li><b>Hiperparámetros</b>: lo que eliges <b>tú</b> antes de entrenar (<code>max_depth</code>, <code>n_neighbors</code>, <code>learning_rate</code>…). Se buscan con GridSearch (ejemplo 20).</li>
+    <li><b>Época</b>: una vuelta completa a todos los datos de entrenamiento.</li>
+    <li>Los árboles no usan gradiente: buscan la mejor pregunta en cada paso. La idea es la misma: <b>reducir el error</b>.</li>
+  </ul>
+  <p style="margin-top:8px">👉 Lo ves programado a mano, sin scikit-learn, en <b>24_descenso_gradiente.py</b>, y para una red neuronal en <b>25_red_neuronal_desde_cero.py</b>.</p>
+</div>
+
+<h2 class="seccion">📖 Vocabulario imprescindible</h2>
+<div class="glosario">
+  <div><b>Dataset</b>La tabla de datos. Cada fila es un ejemplo y cada columna una característica.</div>
+  <div><b>Feature (X)</b>Las columnas que usa el modelo para decidir: metros, temperatura, hora…</div>
+  <div><b>Target (y)</b>Lo que quieres predecir: el precio, o regar sí o no.</div>
+  <div><b>Train / Test</b>Los apuntes (para aprender) y el examen (para comprobar). <b>Nunca</b> se mezclan.</div>
+  <div><b>Validación cruzada</b>Examinar al modelo 5 veces con trozos distintos para que la nota no dependa de la suerte.</div>
+  <div><b>Sobreajuste (overfitting)</b>Se aprende los datos de memoria: un 10 en los apuntes y un suspenso en el examen.</div>
+  <div><b>Subajuste (underfitting)</b>Modelo demasiado simple: suspende tanto en los apuntes como en el examen.</div>
+  <div><b>Escalar</b>Poner todas las columnas en la misma escala para que una columna grande no aplaste a una pequeña. Se hace con <code>StandardScaler</code>.</div>
+  <div><b>Fuga de datos (leakage)</b>Darle al modelo información que en la vida real no tendrías: el modelo hace trampa y sus notas son falsas.</div>
+  <div><b>Pipeline</b>Una cadena preparar → modelo en un solo objeto. Evita la fuga de datos y se guarda entera.</div>
+  <div><b>Baseline</b>Una predicción tonta (la media, o “igual que ayer”). Tu modelo tiene que ganarle.</div>
+  <div><b>Inferencia</b>Usar un modelo ya entrenado para predecir con datos nuevos.</div>
+</div>
+
+<h2 class="seccion">📏 Cómo se mide cada tipo de modelo</h2>
+<div class="tabla-wrap"><table>
+  <tr><th>Tipo</th><th>Métrica</th><th>Qué significa</th><th>Mejor si…</th></tr>
+  <tr><td rowspan="3" style="color:var(--azul)">Regresión</td><td>MAE</td><td>Error medio en las mismas unidades (euros, °C)</td><td>bajo</td></tr>
+  <tr><td>RMSE</td><td>Como MAE, pero castiga más los errores grandes</td><td>bajo</td></tr>
+  <tr><td>R²</td><td>Qué parte de la variación explica (1 = perfecto, 0 = como la media)</td><td>cerca de 1</td></tr>
+  <tr><td rowspan="5" style="color:var(--verde)">Clasificación</td><td>Accuracy</td><td>% de aciertos. <b>Engaña si las clases están desequilibradas</b></td><td>alto</td></tr>
+  <tr><td>Precision</td><td>De las veces que dijo “SÍ”, ¿cuántas acertó? (pocas falsas alarmas)</td><td>alto</td></tr>
+  <tr><td>Recall</td><td>De los “SÍ” reales, ¿cuántos encontró? (que no se escape ninguno)</td><td>alto</td></tr>
+  <tr><td>F1</td><td>Equilibrio entre precision y recall</td><td>alto</td></tr>
+  <tr><td>ROC-AUC</td><td>Capacidad de separar las clases (0,5 = moneda al aire, 1 = perfecto)</td><td>cerca de 1</td></tr>
+  <tr><td rowspan="2" style="color:var(--morado)">Clustering</td><td>Inercia (codo)</td><td>Lo apretados que están los grupos. Se usa para elegir K</td><td>buscar el “codo”</td></tr>
+  <tr><td>Silhouette</td><td>Lo bien separados que están los grupos (de −1 a 1)</td><td>cerca de 1</td></tr>
+  <tr><td style="color:var(--naranja)">Refuerzo</td><td>Premio por partida</td><td>Lo que consigue el agente en cada intento</td><td>que suba</td></tr>
+</table></div>
+
+<!-- ================================================================== PARTE 0 -->
+<div class="parte" id="python"><h2>Parte 0 · Python antes de la IA</h2><p>Los programas de IA son Python normal. Estos ejercicios te dan la base: variables, listas, <code>if</code>, bucles, funciones y archivos.</p>
+<span class="carpeta">RETOS\ · P1\ · P2\</span></div>
+
+<div class="minis" style="margin-top:20px">
+  <div class="mini" style="border-top-color:var(--oro)">
+    <h4>🌡️ Listas de temperaturas</h4><div class="archivo">RETOS\temperaturas.py · RETOS\lista_temperaturas.py</div>
+    <p>Tu primera <b>lista</b>. Prueba a añadir: <code>max()</code>, <code>min()</code> y <code>sum(t)/len(t)</code> para sacar la media.</p>
+    <div class="ojo"><b>Ojo:</b> <code>temperaturas.py</code> tiene un <code>1</code> suelto al final de la última línea que da error de sintaxis. Encuéntralo y quítalo.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--oro)">
+    <h4>👋 Saludos</h4><div class="archivo">RETOS\saludo_basico.py → saludo_avanzado_con_menu.py</div>
+    <p><code>input()</code>, <code>f-strings</code> y <code>time.sleep()</code>. La versión avanzada añade fechas (<code>datetime</code>), validación y un menú con <code>while</code>.</p>
+    <div class="usar">✅ Compara las dos versiones: así se mejora un programa paso a paso.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--oro)">
+    <h4>➕ Sumas en bucle</h4><div class="archivo">RETOS\sumas_aleatorias_en_bucle.py</div>
+    <p><code>random</code>, <code>while True</code> y <code>try/except KeyboardInterrupt</code> para salir con Ctrl+C. Es como leer un sensor cada 0,1 s.</p>
+  </div>
+  <div class="mini" style="border-top-color:var(--oro)">
+    <h4>✊✋✌️ Piedra, papel o tijera</h4><div class="archivo">P1\ v3_simple → v2_intermedio → PPT4 → PPT5 → v1_completo</div>
+    <p>El mismo juego cada vez mejor: sin bucle → con bucle y marcador → con <b>funciones</b> y constantes → menú y validación.</p>
+    <div class="ojo"><b>Reto:</b> <code>PPT4.PY</code> usa <code>ROCK</code>, <code>PAPER</code> y <code>SCISSORS</code>, que no existen. <code>PPT5.PY</code> es la versión corregida. Compáralos para ver el fallo.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--oro)">
+    <h4>🔢 Adivina el número</h4><div class="archivo">P2\adivina_el_numero.py</div>
+    <p>Funciones con <code>return</code>, validar con <code>isdigit()</code> y jugar varias partidas. Así se ordena un programa en piezas pequeñas.</p>
+  </div>
+  <div class="mini" style="border-top-color:var(--oro)">
+    <h4>🏠 Generador de CSV de casas</h4><div class="archivo">RETOS\generador_csv_casas.py</div>
+    <p>Hace 10 preguntas y crea <code>CASAS DE PRUEBAS.csv</code> (300 casas) y un resumen por ciudad y barrio. Usa <code>csv</code>, <code>random</code> y <code>statistics</code>.</p>
+    <div class="usar">✅ ¡Es la materia prima del proyecto <b>32</b> y de los flujos de Orange!</div>
+  </div>
+</div>
+
+<!-- ================================================================== PARTE 1 -->
+<div class="parte" id="parte1"><h2>Parte 1 · Los 7 básicos</h2><p>Un ejemplo de cada familia. Empieza por aquí. Cada tarjeta explica qué hace, cómo entrena por dentro, qué ajustes puedes tocar y los errores típicos.</p>
+<span class="carpeta">TEMA 1 EJERCICIOS\01 … 07 (iguales en TEMA 2\)</span></div>
+
+<!-- 1 -->
+<section class="modelo" id="m1" style="margin-top:20px">
+  <div class="cabecera" style="background:var(--azul)">
+    <div class="num">Ejemplo 1 · Supervisado → Regresión</div>
+    <h3>📈 Regresión lineal</h3>
+    <span class="archivo-tag">01_regresion_lineal.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Predice un <b>número</b>. En el ejemplo: el <b>precio de una casa</b> según sus metros.</p>
+    <div class="tontitos" style="border-color:var(--azul);background:var(--azul-claro)"><b class="t" style="color:var(--azul)">Para tontitos</b>
+      Dibuja la <b>mejor línea recta</b> que pasa por una nube de puntos. Para una casa nueva, mira en qué punto de la línea cae.</div>
+    <div class="dos">
+      <div>
+        <h4>⚙️ Cómo entrena por dentro</h4>
+        <p>Busca la recta <code>y = w·x + b</code> que hace <b>más pequeña la suma de los errores al cuadrado</b> (mínimos cuadrados). Scikit-learn la calcula con una fórmula directa. El descenso de gradiente (ejemplo 24) llega al mismo resultado paso a paso.</p>
+      </div>
+      <div>
+        <h4>🎛️ Ajustes</h4>
+        <p>Casi ninguno. Si tienes <b>muchas columnas</b> o columnas muy parecidas entre sí, usa <b>Ridge</b> o <b>Lasso</b> (ejemplo 26). Si la relación es curva, usa la <b>polinómica</b> (ejemplo 14).</p>
+      </div>
+    </div>
+<pre><span class="k">from</span> sklearn.linear_model <span class="k">import</span> LinearRegression
+modelo = LinearRegression()
+modelo.fit(X_train, y_train)
+modelo.coef_, modelo.intercept_      <span class="c"># ¡puedes ver la recta aprendida!</span></pre>
+    <div class="chips"><span class="chip"><b>MAE</b>: euros de error medio</span><span class="chip"><b>R²</b>: 0 a 1 (mejor cerca de 1)</span></div>
+    <p class="resultado">Resultado del ejemplo: R² = 0,97 · precio ≈ 2.009 × metros + 30.270</p>
+    <div class="ojo"><b>Error típico:</b> usarla cuando la relación no es recta. Dibuja siempre los datos antes de elegir modelo.</div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section class="modelo" id="m2">
+  <div class="cabecera" style="background:var(--verde)">
+    <div class="num">Ejemplo 2 · Supervisado → Clasificación</div>
+    <h3>🌳 Árbol de decisión</h3>
+    <span class="archivo-tag">02_clasificacion_arbol.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Predice una <b>categoría</b>. En el ejemplo: <b>¿enciendo la calefacción?</b> según la temperatura y la hora.</p>
+    <div class="tontitos" style="border-color:var(--verde);background:var(--verde-claro)"><b class="t" style="color:var(--verde)">Para tontitos</b>
+      Un juego de preguntas de SÍ/NO: <i>“¿Hace menos de 18°?” → SÍ → “¿Es de día?” → SÍ → ENCENDER</i>. El algoritmo descubre él solo cuáles son las mejores preguntas.</div>
+    <div class="dos">
+      <div>
+        <h4>⚙️ Cómo entrena por dentro</h4>
+        <p>Prueba todas las preguntas posibles (“¿temperatura &lt; 17,5?”, “¿hora &lt; 8?”…) y se queda con la que deja los grupos <b>más puros</b>, es decir, con menos mezcla (índice <b>Gini</b> o <b>entropía</b>). Después repite lo mismo dentro de cada grupo.</p>
+      </div>
+      <div>
+        <h4>🎛️ Ajustes clave</h4>
+        <p><code>max_depth</code>: cuántas preguntas seguidas puede hacer (de 3 a 10 suele ir bien).<br>
+        <code>min_samples_leaf</code>: mínimo de ejemplos en cada hoja (prueba de 5 a 20 para evitar memorizar).<br>
+        <code>criterion</code>: <code>"gini"</code> o <code>"entropy"</code>.</p>
+      </div>
+    </div>
+<pre><span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier, export_text
+modelo = DecisionTreeClassifier(max_depth=3)
+modelo.fit(X_train, y_train)
+print(export_text(modelo))                     <span class="c"># ¡se lee como texto!</span></pre>
+    <div class="chips"><span class="chip"><b>Accuracy</b>: % de aciertos</span><span class="chip"><b>Matriz de confusión</b>: en qué se equivoca</span></div>
+    <p class="resultado">Resultado del ejemplo: acierta el 97 %</p>
+    <div class="ojo"><b>Error típico:</b> dejarlo sin <code>max_depth</code>. Crece hasta memorizar cada dato (ejemplo 21). La solución es limitarlo o usar Random Forest (ejemplo 10).</div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section class="modelo" id="m3">
+  <div class="cabecera" style="background:var(--morado)">
+    <div class="num">Ejemplo 3 · No supervisado → Agrupar</div>
+    <h3>🎯 K-Means (clustering)</h3>
+    <span class="archivo-tag">03_clustering_kmeans.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Forma <b>grupos</b> con los datos que se parecen. En el ejemplo descubre <b>3 tipos de casas</b> según su consumo de día y de noche.</p>
+    <div class="tontitos" style="border-color:var(--morado);background:var(--morado-claro)"><b class="t" style="color:var(--morado)">Para tontitos</b>
+      Pones K banderas al azar. Cada casa se va con la bandera más cercana. Cada bandera se mueve al centro de su grupo. Repites hasta que las banderas dejan de moverse.</div>
+    <div class="dos">
+      <div>
+        <h4>⚙️ Cómo entrena por dentro</h4>
+        <p>Minimiza la <b>inercia</b>: la suma de las distancias de cada punto al centro de su grupo. Como el resultado depende de dónde caigan las banderas al principio, lo repite varias veces (<code>n_init</code>) y se queda con el mejor intento.</p>
+      </div>
+      <div>
+        <h4>🎛️ Ajustes clave</h4>
+        <p><code>n_clusters</code>: cuántos grupos (lo eliges con el <b>método del codo</b> o con <b>silhouette</b>).<br>
+        <code>n_init</code>: cuántos intentos hace con banderas distintas.<br>
+        <code>random_state</code>: para que salga siempre igual.</p>
+      </div>
+    </div>
+<pre><span class="k">from</span> sklearn.cluster <span class="k">import</span> KMeans
+modelo = KMeans(n_clusters=3, n_init=10)
+modelo.fit(X)                    <span class="c"># ¡SIN y!</span>
+modelo.labels_                   <span class="c"># el grupo de cada dato</span></pre>
+    <div class="chips"><span class="chip">❌ No hay <code>y</code></span><span class="chip">❌ No hay train/test</span><span class="chip">✅ Método del codo</span></div>
+    <p>No hay “% de aciertos”: miras si los grupos <b>tienen sentido</b>. El nombre de cada grupo se lo pones tú.</p>
+    <div class="ojo"><b>Error típico:</b> no escalar los datos, o usarlo con grupos que no son redondos (lunas, anillos). Para esos casos está DBSCAN (ejemplo 16).</div>
+  </div>
+</section>
+
+<!-- 4 -->
+<section class="modelo" id="m4">
+  <div class="cabecera" style="background:var(--rosa)">
+    <div class="num">Ejemplo 4 · No supervisado → Simplificar</div>
+    <h3>🔦 PCA (reducción de dimensiones)</h3>
+    <span class="archivo-tag">04_reduccion_pca.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Convierte muchas columnas en <b>pocas</b>. En el ejemplo: flores con <b>4 medidas → 2</b>, para poder dibujarlas.</p>
+    <div class="tontitos" style="border-color:var(--rosa);background:var(--rosa-claro)"><b class="t" style="color:var(--rosa)">Para tontitos</b>
+      Es como la <b>sombra</b> de un objeto en la pared: pasa de 3D a 2D, pero con la linterna bien colocada sigues reconociendo lo que es.</div>
+    <div class="dos">
+      <div>
+        <h4>⚙️ Cómo entrena por dentro</h4>
+        <p>Busca la dirección en la que los datos están <b>más estirados</b> (la de máxima varianza): esa es la componente 1. Después busca la siguiente, perpendicular a la primera, y así sucesivamente. Usa álgebra lineal (descomposición SVD), no un bucle de prueba y error.</p>
+      </div>
+      <div>
+        <h4>🎛️ Ajustes clave</h4>
+        <p><code>n_components</code>: un número (2) o un porcentaje (<code>0.95</code> = “quédate con las columnas que necesites para conservar el 95 % de la información”).</p>
+      </div>
+    </div>
+<pre><span class="k">from</span> sklearn.decomposition <span class="k">import</span> PCA
+X = StandardScaler().fit_transform(X)    <span class="c"># OBLIGATORIO escalar antes</span>
+modelo = PCA(n_components=2)
+X_reducido = modelo.fit_transform(X)     <span class="c"># no predice: TRANSFORMA</span>
+modelo.explained_variance_ratio_         <span class="c"># % de información de cada componente</span></pre>
+    <p class="resultado">Resultado del ejemplo: con 2 columnas conserva el 96 % de la información</p>
+  </div>
+</section>
+
+<!-- 5 -->
+<section class="modelo" id="m5">
+  <div class="cabecera" style="background:var(--rojo)">
+    <div class="num">Ejemplo 5 · No supervisado → Cosas raras</div>
+    <h3>🚨 Isolation Forest (anomalías)</h3>
+    <span class="archivo-tag">05_anomalias_isolation_forest.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Encuentra los datos que <b>no se parecen al resto</b>. En el ejemplo: lecturas raras de un <b>sensor de temperatura</b>, como el de tu ESP01.</p>
+    <div class="tontitos" style="border-color:var(--rojo);background:var(--rojo-claro)"><b class="t" style="color:var(--rojo)">Para tontitos</b>
+      Es como jugar a <i>“¿Quién es quién?”</i>: si con una o dos preguntas ya encuentras a alguien, es porque es <b>muy raro</b>.</div>
+    <div class="dos">
+      <div>
+        <h4>⚙️ Cómo entrena por dentro</h4>
+        <p>Construye muchos árboles que hacen <b>cortes al azar</b>. Un dato normal está rodeado de otros, así que hacen falta muchos cortes para aislarlo. Un dato raro queda solo con muy pocos cortes. La media de cortes entre todos los árboles da la puntuación de anomalía.</p>
+      </div>
+      <div>
+        <h4>🎛️ Ajustes clave</h4>
+        <p><code>contamination</code>: qué % de datos esperas que sean raros (o <code>"auto"</code>).<br><code>n_estimators</code>: número de árboles (100 por defecto).</p>
+      </div>
+    </div>
+<pre><span class="k">from</span> sklearn.ensemble <span class="k">import</span> IsolationForest
+modelo = IsolationForest(contamination=0.025)
+modelo.fit(X)
+modelo.predict(X)              <span class="c">#  1 = normal   -1 = ANOMALÍA</span>
+modelo.decision_function(X)    <span class="c"># cuanto más negativo, más raro</span></pre>
+    <p class="resultado">Resultado del ejemplo: encuentra las 6 anomalías sin ninguna falsa alarma</p>
+    <div class="ojo"><b>Ten en cuenta:</b> subir <code>contamination</code> da más falsas alarmas y bajarla deja escapar anomalías. Revisa siempre a mano lo que ha marcado.</div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section class="modelo" id="m6">
+  <div class="cabecera" style="background:var(--naranja)">
+    <div class="num">Ejemplo 6 · Aprendizaje por refuerzo</div>
+    <h3>🕹️ Q-Learning</h3>
+    <span class="archivo-tag">06_refuerzo_q_learning.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Un robot <b>aprende a actuar</b> probando. En el ejemplo tiene que llegar a la batería sin caer al agujero.</p>
+<pre>[ 0 ]   [ 1 ]   [ 2 ]   [ 3 ]   [ 4 ]   [ 5 ]
+AGUJERO        ROBOT                  BATERÍA
+ -10                                    +10</pre>
+    <div class="tontitos" style="border-color:var(--naranja);background:var(--naranja-claro)"><b class="t" style="color:var(--naranja)">Para tontitos</b>
+      Como enseñar a un perro: <b>galleta</b> si lo hace bien y <b>“¡NO!”</b> si lo hace mal. El robot apunta en una tabla qué funcionó en cada sitio.</div>
+    <div class="dos">
+      <div>
+        <h4>⚙️ Cómo entrena por dentro</h4>
+        <p>La <b>tabla Q</b> guarda cuánto vale cada acción en cada casilla. Después de cada movimiento la corrige con la <b>ecuación de Bellman</b>: el valor nuevo es el premio de ahora más lo mejor que espera conseguir después.</p>
+      </div>
+      <div>
+        <h4>🎛️ Ajustes clave</h4>
+        <p><code>alpha</code>: velocidad de aprendizaje (0,1).<br><code>gamma</code>: paciencia, cuánto le importa el futuro (0,9).<br><code>epsilon</code>: curiosidad, el % de veces que prueba al azar. Lo normal es que empiece alto y vaya bajando.</p>
+      </div>
+    </div>
+<pre><span class="c"># NO usa scikit-learn. NO hay X, y, fit ni predict.</span>
+tabla_Q[c, a] += alpha * (premio + gamma * max(tabla_Q[siguiente]) - tabla_Q[c, a])</pre>
+    <p>Sabes que funciona cuando el <b>premio por partida sube</b> y al final el robot va directo: <code>2 → 3 → 4 → 5</code> 🔋</p>
+    <p style="color:var(--suave);font-size:.92rem">Cuando hay demasiadas casillas para una tabla, la tabla se cambia por una red neuronal. Eso es el <b>Deep Q-Learning</b>, la técnica con la que se entrenó a una IA para jugar a Atari. Para practicar se usa la librería <code>gymnasium</code>.</p>
+  </div>
+</section>
+
+<!-- 7 -->
+<section class="modelo" id="m7">
+  <div class="cabecera" style="background:var(--turquesa)">
+    <div class="num">Ejemplo 7 · Redes neuronales</div>
+    <h3>🧠 Red neuronal (MLP)</h3>
+    <span class="archivo-tag">07_red_neuronal.py</span>
+  </div>
+  <div class="cuerpo">
+    <h4>¿Qué hace?</h4>
+    <p>Reconoce <b>números escritos a mano</b> (del 0 al 9) en imágenes de 8×8 píxeles.</p>
+<pre>ENTRADA          CAPA OCULTA         SALIDA
+64 píxeles  →    64 neuronas    →    10 neuronas (0, 1, 2 … 9)</pre>
+    <div class="tontitos" style="border-color:var(--turquesa);background:var(--turquesa-claro)"><b class="t" style="color:var(--turquesa)">Para tontitos</b>
+      Un equipo en cadena: los primeros ven píxeles, los del medio ven trazos (“una raya”, “un círculo”) y los últimos dicen <i>“¡esto es un 8!”</i>.</div>
+    <div class="dos">
+      <div>
+        <h4>⚙️ Cómo entrena por dentro</h4>
+        <p>Cada neurona multiplica sus entradas por unos <b>pesos</b>, las suma y pasa el resultado por una <b>función de activación</b> (ReLU), que es lo que le permite aprender curvas. Para entrenar:</p>
+        <ol style="margin:0 0 8px;padding-left:20px">
+          <li><b>Forward</b>: los datos pasan de capa en capa hasta la salida.</li>
+          <li><b>Pérdida</b>: mide cuánto se equivoca.</li>
+          <li><b>Backpropagation</b>: reparte la culpa del error entre todos los pesos, de la salida hacia atrás.</li>
+          <li><b>Optimizador</b> (Adam): mueve cada peso un poquito.</li>
+        </ol>
+        <p>👉 Lo ves programado a mano en el ejemplo <b>25</b>.</p>
+      </div>
+      <div>
+        <h4>🎛️ Ajustes clave</h4>
+        <p><code>hidden_layer_sizes</code>: capas y neuronas. <code>(64,)</code> es una capa de 64 y <code>(128, 64)</code> son dos capas.<br>
+        <code>activation</code>: <code>"relu"</code> (por defecto) o <code>"tanh"</code>.<br>
+        <code>learning_rate_init</code>: tamaño del paso (0,001).<br>
+        <code>alpha</code>: regularización contra el sobreajuste.<br>
+        <code>early_stopping=True</code>: para cuando deja de mejorar.<br>
+        <code>max_iter</code>: épocas máximas.</p>
+      </div>
+    </div>
+<pre><span class="k">from</span> sklearn.neural_network <span class="k">import</span> MLPClassifier
+X_train = escalador.fit_transform(X_train)   <span class="c"># OBLIGATORIO escalar</span>
+X_test  = escalador.transform(X_test)        <span class="c"># ¡solo transform aquí!</span>
+modelo = MLPClassifier(hidden_layer_sizes=(64,), max_iter=300)
+modelo.predict_proba(X_test)                 <span class="c"># % de seguridad</span>
+modelo.loss_curve_                           <span class="c"># cómo baja el error en cada época</span></pre>
+    <p class="resultado">Resultado del ejemplo: acierta el 98,3 % ajustando 4.810 pesos en 165 épocas</p>
+    <div class="ojo"><b>Error típico:</b> no escalar, o hacer <code>fit_transform</code> también sobre el conjunto de prueba (eso es fuga de datos). Para imágenes grandes se usan <b>redes convolucionales</b> con PyTorch o Keras, no MLP.</div>
+  </div>
+</section>
+
+<!-- ================================================================== TEMA 2 -->
+<div class="parte" id="tema2"><h2>Regresión lineal a fondo</h2><p>Los archivos de TEMA 2 explican la regresión <b>línea a línea</b>: qué hace cada instrucción, por qué está ahí y qué alternativas hay.</p>
+<span class="carpeta">TEMA 2\</span></div>
+
+<div class="minis" style="margin-top:20px">
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>📈 Regresión lineal simple, comentada</h4><div class="archivo">TEMA 2\Regresión lineal en Python 1.PY</div>
+    <p>Una sola variable: <code>y = 4 + 3·x + ruido</code>. Comprueba si el modelo descubre el 4 y el 3. Además <b>guarda y carga</b> el modelo con <code>joblib</code> y mide <b>MSE y R²</b>.</p>
+    <p>Explica también los <b>backends de matplotlib</b> (<code>TkAgg</code>, <code>Agg</code>, <code>QtAgg</code>…): si no se te abre la ventana del gráfico, mira aquí.</p>
+    <div class="usar">✅ Léelo junto al ejemplo 01: el mismo modelo, contado de dos formas.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>🏘️ Regresión múltiple de viviendas</h4><div class="archivo">TEMA 2\Regresion_multiple_viviendas_explicada.py</div>
+    <p><b>Cuatro variables</b> a la vez: metros, habitaciones, antigüedad y km al centro. Introduce:</p>
+    <ul style="margin:0 0 8px;padding-left:18px;font-size:.93rem">
+      <li>datos en un <b>DataFrame</b> de pandas, como si vinieran de un CSV</li>
+      <li><b>Pipeline</b> con escalado y regresión</li>
+      <li>coeficientes: qué variable pesa más</li>
+      <li>MAE, RMSE y R², <b>validación cruzada</b> y <b>gráfico de residuos</b></li>
+    </ul>
+    <div class="usar">✅ Es el puente perfecto hacia los ejemplos 26, 28 y 32.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>📄 Versión sin comentarios</h4><div class="archivo">TEMA 2\Regresión lineal en Python 2</div>
+    <p>Es el <b>mismo código</b> que la regresión múltiple, pero sin las explicaciones. Sirve para repasar: intenta explicar tú cada línea.</p>
+    <div class="ojo"><b>Ojo:</b> el archivo no tiene extensión <code>.py</code>. Renómbralo a <code>Regresión lineal en Python 2.py</code> para que VS Code lo ejecute.</div>
+  </div>
+</div>
+
+<div class="caja" style="margin-top:20px">
+  <h3>🔎 Cómo leer los residuos (lo que más se olvida)</h3>
+  <p>Un <b>residuo</b> es el error de cada predicción: <code>real − predicho</code>. Si los dibujas:</p>
+  <ul style="margin:0">
+    <li>Si forman una <b>nube sin forma alrededor del 0</b>, el modelo está bien.</li>
+    <li>Si forman una <b>curva</b> (U o ∩), la relación no es recta: prueba la polinómica (ejemplo 14) o un Random Forest.</li>
+    <li>Si forman un <b>embudo</b> que se abre, el error crece con el valor. Suele pasar con precios: prueba a predecir <code>log(precio)</code>.</li>
+  </ul>
+</div>
+
+<!-- ================================================================== PARTE 2 -->
+<div class="parte" id="parte2"><h2>Parte 2 · Más algoritmos</h2><p>Cada familia tiene varios algoritmos. Todos siguen la receta de 8 pasos y casi solo cambia el paso 4.</p>
+<span class="carpeta">TEMA 1 EJERCICIOS\08 … 18</span></div>
+
+<div class="caja aviso" style="margin-top:20px">
+  <b>💡 El gran secreto de scikit-learn:</b> todos los modelos se usan <b>igual</b>. Para probar otro algoritmo casi siempre basta con cambiar <b>2 líneas</b>:
+<pre><span class="k">from</span> sklearn.tree <span class="k">import</span> DecisionTreeClassifier   <span class="c"># ← cambia el import</span>
+modelo = DecisionTreeClassifier(max_depth=3)      <span class="c"># ← cambia el modelo</span>
+modelo.fit(X_train, y_train)                      <span class="c"># todo lo demás, IGUAL</span>
+modelo.predict(X_test)</pre>
+</div>
+
+<h3 class="grupo">🏷️ Más clasificación <span class="pastilla" style="background:var(--verde)">Supervisado</span></h3>
+<p style="margin-top:-6px;color:var(--suave)">Los ejemplos 08 a 12 usan los <b>mismos datos</b> (¿hay que regar la planta?) para que puedas compararlos.</p>
+<div class="minis">
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>📉 Regresión logística</h4><div class="archivo">08_regresion_logistica.py</div>
+    <p class="resultado">✔ 88 % (solo sabe hacer fronteras rectas)</p>
+    <p>La recta del ejemplo 1, pero <b>doblada en forma de S</b> (función sigmoide) para dar una probabilidad entre 0 y 1. Si sale más de 0,5, responde SÍ.</p>
+    <p><b>Por dentro:</b> descenso de gradiente sobre la pérdida <i>log-loss</i>. <b>Ajuste clave:</b> <code>C</code>; cuanto más pequeño, más regularización.</p>
+<pre>LogisticRegression(C=1.0)
+modelo.predict_proba(X)   <span class="c"># % de seguridad</span></pre>
+    <div class="usar">✅ El primero que hay que probar. Rápido y fácil de entender.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>👥 K vecinos (KNN)</h4><div class="archivo">09_knn.py</div>
+    <p class="resultado">✔ 92 % con K = 15</p>
+    <p><i>"Dime con quién andas y te diré quién eres."</i> Mira los K datos más parecidos y copia lo que diga la mayoría.</p>
+    <p><b>Por dentro:</b> ¡no entrena! Solo guarda los datos y mide distancias al predecir. <b>Ajustes:</b> <code>n_neighbors</code>, <code>weights="distance"</code>.</p>
+<pre>KNeighborsClassifier(n_neighbors=15)</pre>
+    <div class="usar">✅ Pocos datos. ⚠️ Necesita escalar. Lento con millones de datos.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>🌲🌲🌲 Random Forest</h4><div class="archivo">10_random_forest.py</div>
+    <p class="resultado">✔ 95 % (un solo árbol: 89 %)</p>
+    <p><b>Muchos árboles votan</b> y gana la mayoría. Cada árbol ve una muestra distinta de filas (<i>bootstrap</i>) y de columnas, así que se equivocan en cosas distintas y sus errores se compensan.</p>
+    <p><b>Ajustes:</b> <code>n_estimators</code> (100–500), <code>max_depth</code>, <code>min_samples_leaf</code>, <code>max_features</code>.</p>
+<pre>RandomForestClassifier(n_estimators=100)
+modelo.feature_importances_  <span class="c"># qué dato importa más</span></pre>
+    <div class="usar">✅ La mejor opción “por defecto” con datos en tabla.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>🚀 Gradient Boosting</h4><div class="archivo">11_gradient_boosting.py</div>
+    <p class="resultado">✔ 89 %</p>
+    <p>Árboles <b>en fila</b>: cada árbol nuevo intenta corregir los errores de los anteriores.</p>
+    <p><b>Ajustes:</b> <code>learning_rate</code> × <code>n_estimators</code> van juntos (si bajas uno, sube el otro), y <code>max_depth</code> de 2 a 5. La versión moderna y rápida es <b>HistGradientBoosting</b> (ejemplo 29).</p>
+<pre>GradientBoostingClassifier(n_estimators=100, learning_rate=0.1)</pre>
+    <div class="usar">✅ De los más precisos con datos en tabla (XGBoost y LightGBM son de esta familia).</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>🛣️ SVM</h4><div class="archivo">12_svm.py</div>
+    <p class="resultado">✔ 96 % con curva (87 % con recta)</p>
+    <p>Busca la <b>carretera más ancha</b> que separa los dos grupos. Con el <b>truco del kernel</b> la carretera puede ser curva.</p>
+    <p><b>Ajustes:</b> <code>C</code> (cuántos errores tolera), <code>kernel</code> (<code>"rbf"</code>, <code>"linear"</code>) y <code>gamma</code> (lo curva que puede ser).</p>
+<pre>SVC(kernel="rbf", C=1.0, gamma="scale")</pre>
+    <div class="usar">✅ Datos medianos y fronteras raras. ⚠️ Necesita escalar.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>📧 Naive Bayes</h4><div class="archivo">13_naive_bayes_spam.py</div>
+    <p class="resultado">✔ acierta todos los mensajes de prueba</p>
+    <p>Cuenta palabras y calcula probabilidades con el <b>teorema de Bayes</b>: <i>“si sale GRATIS y PREMIO, seguramente es spam”</i>. Es “ingenuo” porque supone que cada palabra es independiente de las demás.</p>
+<pre>CountVectorizer()   <span class="c"># texto → números</span>
+MultinomialNB()</pre>
+    <div class="usar">✅ Textos (spam, opiniones). Rapidísimo. Continúa en el ejemplo 31.</div>
+  </div>
+</div>
+
+<h3 class="grupo">🔢 Más regresión <span class="pastilla" style="background:var(--azul)">Supervisado</span></h3>
+<div class="minis">
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>〰️ Regresión polinómica</h4><div class="archivo">14_regresion_polinomica.py</div>
+    <p class="resultado">✔ grado 2 → R² 0,93 · grado 15 → R² −0,19</p>
+    <p>Una <b>curva</b> en vez de una recta: el consumo sube cuando hace mucho frío <b>y</b> cuando hace mucho calor (forma de U). Por dentro añade columnas <code>x²</code>, <code>x³</code>… y luego aplica una regresión lineal normal.</p>
+<pre>make_pipeline(PolynomialFeatures(degree=2), LinearRegression())</pre>
+    <div class="usar">⚠️ Grado alto = curva loca que memoriza los datos.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>🌲 Random Forest para números</h4><div class="archivo">15_random_forest_regresion.py</div>
+    <p class="resultado">✔ R² 0,93 (la recta solo 0,48)</p>
+    <p>Como el ejemplo 10, pero cada árbol da un <b>número</b> y se hace la <b>media</b>.</p>
+<pre>RandomForestRegressor(n_estimators=100)</pre>
+    <div class="usar">✅ Relaciones no rectas. ⚠️ No sabe <b>extrapolar</b>: nunca predice fuera del rango que vio al entrenar.</div>
+  </div>
+</div>
+
+<h3 class="grupo">🔍 Más no supervisado <span class="pastilla" style="background:var(--morado)">Sin respuestas</span></h3>
+<div class="minis">
+  <div class="mini" style="border-top-color:var(--morado)">
+    <h4>🫧 DBSCAN</h4><div class="archivo">16_dbscan.py</div>
+    <p class="resultado">✔ encuentra las 2 lunas + 8 puntos de ruido</p>
+    <p>Grupos de <b>cualquier forma</b>, sin decirle cuántos. Une los puntos que tienen al menos <code>min_samples</code> vecinos a menos de <code>eps</code> de distancia. Los puntos sueltos los marca como ruido.</p>
+<pre>DBSCAN(eps=0.2, min_samples=5)   <span class="c"># -1 = ruido</span></pre>
+    <div class="usar">✅ Cuando K-Means falla porque los grupos no son redondos.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--morado)">
+    <h4>🌳 Clustering jerárquico</h4><div class="archivo">17_clustering_jerarquico.py</div>
+    <p class="resultado">✔ estar / húmedas / dormitorios / frías</p>
+    <p>Une los dos datos más parecidos, luego los dos grupos más parecidos… hasta formar un <b>árbol genealógico</b> (dendrograma). Lo cortas a la altura que quieras.</p>
+<pre>AgglomerativeClustering(n_clusters=3, linkage="ward")</pre>
+    <div class="usar">✅ Para ver cómo se parecen los datos entre sí.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--morado)">
+    <h4>🗺️ t-SNE</h4><div class="archivo">18_tsne.py</div>
+    <p class="resultado">✔ cada número forma su propia isla</p>
+    <p>Como PCA, pero <b>mejor para dibujar</b> datos complicados: intenta que los vecinos sigan siendo vecinos en 2D. <code>perplexity</code> (5–50) es más o menos cuántos vecinos mira.</p>
+<pre>TSNE(n_components=2, perplexity=30)</pre>
+    <div class="usar">⚠️ Solo sirve para dibujar. Las distancias entre islas no significan nada. Una alternativa moderna es UMAP.</div>
+  </div>
+</div>
+
+<!-- ================================================================== PARTE 3 -->
+<div class="parte" id="parte3"><h2>Parte 3 · Trucos prácticos</h2><p>Saber usar los modelos es tan importante como conocerlos. Esto es lo que se hace en la vida real.</p>
+<span class="carpeta">TEMA 1 EJERCICIOS\19 … 23</span></div>
+
+<div class="minis" style="margin-top:20px">
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>🏆 Comparar modelos</h4><div class="archivo">19_comparar_modelos.py</div>
+    <p class="resultado">✔ gana Random Forest con un 93 %</p>
+    <p>Varios algoritmos <b>compiten</b> con los mismos datos. La <b>validación cruzada</b> examina 5 veces con trozos distintos para que la nota no dependa de la suerte.</p>
+<pre>cross_val_score(modelo, X, y, cv=5)</pre>
+  </div>
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>🎛️ Buscar los mejores ajustes</h4><div class="archivo">20_gridsearch.py</div>
+    <p class="resultado">✔ max_depth = 6 y 50 árboles → 92 %</p>
+    <p><b>GridSearch</b> prueba <b>todas las combinaciones</b> de ajustes que le pases. Si son muchas, <code>RandomizedSearchCV</code> prueba solo unas cuantas al azar y es mucho más rápido.</p>
+<pre>GridSearchCV(modelo, {"max_depth": [2, 4, 8], "n_estimators": [50, 100]})</pre>
+  </div>
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>🎓 Sobreajuste</h4><div class="archivo">21_sobreajuste.py</div>
+    <p class="resultado">✔ profundidad 20 → 100 % en apuntes, 74 % en examen</p>
+    <p>Un modelo demasiado complejo <b>memoriza</b>: saca un 10 en los apuntes y suspende el examen. Se diagnostica con las curvas del ejemplo 33.</p>
+  </div>
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>💾 Guardar y cargar un modelo</h4><div class="archivo">22_guardar_cargar_modelo.py</div>
+    <p class="resultado">✔ el modelo ocupa solo 5,5 KB</p>
+    <p>Entrenas <b>una vez</b>, lo guardas y lo usas cuando quieras. Un <b>Pipeline</b> guarda el escalador y el modelo juntos.</p>
+<pre>joblib.dump(modelo, "modelo.joblib")
+modelo = joblib.load("modelo.joblib")</pre>
+    <div class="usar">⚠️ Carga solo archivos <code>.joblib</code> o <code>.pkl</code> que hayas creado tú: abrir uno puede ejecutar código.</div>
+  </div>
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>📄 Proyecto con CSV (tipo ESP01)</h4><div class="archivo">23_proyecto_csv_sensor.py</div>
+    <p class="resultado">✔ un 32 % mejor que la predicción tonta</p>
+    <p>Crea un <b>CSV como el de tu ESP01</b>, lo lee con pandas, lo limpia, crea columnas nuevas y predice la temperatura de la hora siguiente.</p>
+<pre>df = pd.read_csv("datos_sensor.csv")
+df["hora"] = df["fecha"].dt.hour</pre>
+  </div>
+</div>
+
+<!-- ================================================================== PARTE 4 -->
+<div class="parte" id="parte4"><h2>Parte 4 · Ampliación <span class="nuevo">NUEVO</span></h2><p>10 ejemplos nuevos para pasar de “sé usar modelos” a “sé hacer un proyecto de verdad”. Siguen el mismo formato de 8 pasos con marcas ★.</p>
+<span class="carpeta">TEMA 3 AMPLIACION\24 … 33</span></div>
+
+<h3 class="grupo">🔬 Por dentro <span class="pastilla" style="background:var(--gris)">Fundamentos</span></h3>
+<div class="minis">
+  <div class="mini" style="border-top-color:var(--gris)">
+    <h4>⛰️ Descenso de gradiente <span class="nuevo">NUEVO</span></h4><div class="archivo">24_descenso_gradiente.py</div>
+    <p class="resultado">✔ llega a 1.942 €/m², igual que scikit-learn (1.943)</p>
+    <p>Entrena una regresión lineal <b>solo con numpy</b>, paso a paso, y dibuja cómo se va colocando la recta y cómo baja el error. Prueba varios <code>learning_rate</code>: con 0,001 no le da tiempo a llegar y con 1,1 el error <b>explota</b> hacia el infinito.</p>
+<pre>w -= learning_rate * gradiente_w   <span class="c"># bajar la montaña</span></pre>
+    <div class="usar">✅ Después de este, <code>fit()</code> deja de ser magia.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--turquesa)">
+    <h4>🧠 Red neuronal desde cero <span class="nuevo">NUEVO</span></h4><div class="archivo">25_red_neuronal_desde_cero.py</div>
+    <p class="resultado">✔ resuelve XOR 4/4 (una recta solo 2/4)</p>
+    <p>Una red de 2 → 4 → 1 neuronas programada a mano con <b>forward</b> y <b>backpropagation</b>, con solo 17 pesos. Aprende el problema XOR, que es imposible de separar con una recta.</p>
+<pre>d_oculta = (d_salida @ W2.T) * derivada(oculta)  <span class="c"># repartir la culpa</span></pre>
+    <div class="usar">✅ Es exactamente lo que hace <code>MLPClassifier</code> por dentro.</div>
+  </div>
+</div>
+
+<h3 class="grupo">🔢 Regresión avanzada <span class="pastilla" style="background:var(--azul)">Supervisado</span></h3>
+<div class="minis">
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>🧲 Ridge y Lasso (regularización) <span class="nuevo">NUEVO</span></h4><div class="archivo">26_ridge_lasso.py</div>
+    <p class="resultado">✔ examen: lineal −1,20 · Ridge 0,71 · Lasso 0,82</p>
+    <p>30 columnas, de las que solo 4 sirven, y muy pocos datos. La regresión normal saca 0,99 en los apuntes y <b>se hunde</b> en el examen. Ridge <b>encoge</b> los coeficientes. Lasso pone a <b>0</b> los que no sirven (20 de 30) y así <b>elige columnas</b> él solo.</p>
+<pre>Ridge(alpha=5)   Lasso(alpha=0.3)   LassoCV(cv=5)</pre>
+    <div class="usar">✅ Muchas columnas, pocos datos o columnas que se parecen mucho entre sí.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>⚡ HistGradientBoosting <span class="nuevo">NUEVO</span></h4><div class="archivo">29_hist_gradient_boosting.py</div>
+    <p class="resultado">✔ consumo eléctrico: R² 0,94 en 0,27 s (Random Forest 0,93 en 1,6 s)</p>
+    <p>El boosting <b>moderno</b> de scikit-learn, de la misma familia que XGBoost y LightGBM. Acepta <b>huecos (NaN)</b> sin rellenarlos. Con <b>early stopping</b> se paró en 49 árboles de los 500 permitidos. Incluye la <b>importancia por permutación</b>, que sirve para cualquier modelo.</p>
+<pre>HistGradientBoostingRegressor(early_stopping=True)
+permutation_importance(modelo, X_test, y_test)</pre>
+    <div class="usar">✅ Datos en tabla grandes: el que suele ganar.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--azul)">
+    <h4>⏱️ Series temporales <span class="nuevo">NUEVO</span></h4><div class="archivo">30_series_temporales.py</div>
+    <p class="resultado">✔ Ridge se equivoca 0,31 °C; la predicción tonta, 0,71 °C (un 56 % mejor)</p>
+    <p>Predice la temperatura de la hora siguiente a partir de <b>retrasos</b> (<code>shift</code>), medias móviles (<code>rolling</code>) y la hora en forma de seno y coseno. Se separa <b>por fecha</b>, nunca al azar, y se valida con <code>TimeSeriesSplit</code>. Aquí gana el lineal porque los árboles <b>no saben extrapolar</b>.</p>
+<pre>df["temp_hace_1h"] = df["temp"].shift(1)
+TimeSeriesSplit(n_splits=5)</pre>
+    <div class="usar">✅ Es el siguiente paso natural del ejemplo 23 con tu ESP01.</div>
+  </div>
+</div>
+
+<h3 class="grupo">🏷️ Clasificación en serio <span class="pastilla" style="background:var(--verde)">Supervisado</span></h3>
+<div class="minis">
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>🎯 Métricas y datos desequilibrados <span class="nuevo">NUEVO</span></h4><div class="archivo">27_metricas_clasificacion.py</div>
+    <p class="resultado">✔ un modelo “tonto” saca un 95 % de accuracy… y encuentra 0 averías</p>
+    <p>Detector de averías con solo un 5 % de casos positivos. Compara <b>precision, recall, F1 y ROC-AUC</b>. Con <code>class_weight="balanced"</code> el recall sube de 0,60 a 0,83. Muestra también cómo <b>mover el umbral</b>: más averías detectadas a cambio de más falsas alarmas.</p>
+<pre>LogisticRegression(class_weight="balanced")
+classification_report(y_test, pred)</pre>
+    <div class="usar">✅ Fraude, averías, enfermedades: siempre que lo importante sea raro.</div>
+  </div>
+  <div class="mini" style="border-top-color:var(--verde)">
+    <h4>💬 Opiniones con TF-IDF <span class="nuevo">NUEVO</span></h4><div class="archivo">31_texto_opiniones_tfidf.py</div>
+    <p class="resultado">✔ 99 % en opiniones de restaurante, incluso “no estaba mal”</p>
+    <p><b>TF-IDF</b> da más peso a las palabras raras y que dicen mucho. Con <code>ngram_range=(1, 2)</code> también mira <b>parejas</b> de palabras, así que distingue “bueno” de “no bueno”. Al final dibuja las palabras más positivas y más negativas.</p>
+<pre>TfidfVectorizer(ngram_range=(1, 2)) + LogisticRegression()</pre>
+    <div class="usar">✅ Clasificar textos: opiniones, correos, tickets de soporte…</div>
+  </div>
+</div>
+
+<h3 class="grupo">🛠️ Proyecto real <span class="pastilla" style="background:#e0a800">Práctica</span></h3>
+<div class="minis">
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>🧩 Pipeline con datos “sucios” <span class="nuevo">NUEVO</span></h4><div class="archivo">28_pipeline_datos_reales.py</div>
+    <p class="resultado">✔ predice bajas de clientes con huecos y texto: accuracy 0,82</p>
+    <p><code>SimpleImputer</code> rellena huecos, <code>OneHotEncoder</code> pasa el texto a columnas de 0/1 y <code>ColumnTransformer</code> aplica cada cosa a sus columnas. Todo va dentro de un <code>Pipeline</code> que acepta los datos <b>tal cual</b>.</p>
+<pre>ColumnTransformer([("num", ..., numericas), ("txt", ..., texto)])</pre>
+    <div class="usar">✅ La plantilla para cualquier CSV real.</div>
+  </div>
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>🏠 Proyecto: precio de casas con TU CSV <span class="nuevo">NUEVO</span></h4><div class="archivo">32_proyecto_casas_csv.py</div>
+    <p class="resultado">✔ error medio del 10 % del precio, R² 0,90 (la media se equivoca 346.000 €)</p>
+    <p>Usa <code>RETOS\CASAS DE PRUEBAS.csv</code> y recorre todo el proceso: explorar → quitar columnas que <b>hacen trampa</b> (<code>precio_m2</code>, <code>variacion_precio_pct</code>) → pipeline → comparar 4 modelos → GridSearch → examen final → guardar y predecir una casa nueva.</p>
+    <div class="usar">✅ Vuelve a generar el CSV con otras respuestas y ejecútalo de nuevo.</div>
+  </div>
+  <div class="mini" style="border-top-color:#e0a800">
+    <h4>📉 Curvas de aprendizaje <span class="nuevo">NUEVO</span></h4><div class="archivo">33_curvas_aprendizaje.py</div>
+    <p class="resultado">✔ la mejor profundidad del árbol sale en 10 (79 %)</p>
+    <p>Responde a <b>“¿me sirven más datos?”</b> con <code>learning_curve</code> y a <b>“¿mi modelo es demasiado simple o demasiado complejo?”</b> con <code>validation_curve</code>.</p>
+    <div class="usar">✅ Para diagnosticar <b>por qué</b> va mal un modelo.</div>
+  </div>
+</div>
+
+<h3 class="grupo">🟠 Orange: lo mismo sin código</h3>
+<div class="caja">
+  <p>En <code>RETOS\</code> tienes dos flujos de <b>Orange Data Mining</b> sobre el CSV de casas: <code>casas_analisis.ows</code> (explorar) y <code>casas_regresion.ows</code> (predecir el precio). Ábrelos con <code>python -m Orange.canvas</code> y compara los resultados con el ejemplo 32: deberían parecerse.</p>
+  <p style="margin:0;color:var(--suave);font-size:.92rem"><code>.casas_regresion.ows.swp.p</code> es un archivo temporal que dejó Orange. Puedes borrarlo con Orange cerrado. Orange necesita su propio entorno: <code>pip install orange3</code>.</p>
+</div>
+
+<!-- ================================================================== AJUSTES -->
+<h2 class="seccion" id="ajustes">🎛️ Chuleta de hiperparámetros: qué tocar primero</h2>
+<div class="tabla-wrap"><table>
+  <tr><th>Modelo</th><th>Ajustes clave</th><th>Valores para empezar</th><th>Si sobreajusta…</th></tr>
+  <tr><td>Regresión lineal / logística</td><td><code>C</code> (logística) · <code>alpha</code> (Ridge/Lasso)</td><td>C = 1 · alpha = 1</td><td>baja C / sube alpha</td></tr>
+  <tr><td>Árbol de decisión</td><td><code>max_depth</code>, <code>min_samples_leaf</code></td><td>3 – 10 · 5 – 20</td><td>baja max_depth, sube min_samples_leaf</td></tr>
+  <tr><td>KNN</td><td><code>n_neighbors</code>, <code>weights</code></td><td>5 – 25 · "distance"</td><td>sube n_neighbors</td></tr>
+  <tr><td>Random Forest</td><td><code>n_estimators</code>, <code>max_depth</code>, <code>min_samples_leaf</code></td><td>300 · None · 1 – 5</td><td>limita max_depth, sube min_samples_leaf</td></tr>
+  <tr><td>Gradient / HistGradient Boosting</td><td><code>learning_rate</code>, <code>max_iter</code>/<code>n_estimators</code>, <code>max_leaf_nodes</code>/<code>max_depth</code></td><td>0,05 – 0,1 · 100 – 500 · 31 / 3</td><td>baja learning_rate, early_stopping</td></tr>
+  <tr><td>SVM</td><td><code>C</code>, <code>gamma</code>, <code>kernel</code></td><td>1 · "scale" · "rbf"</td><td>baja C o gamma</td></tr>
+  <tr><td>Red neuronal (MLP)</td><td><code>hidden_layer_sizes</code>, <code>alpha</code>, <code>learning_rate_init</code></td><td>(64,) – (128, 64) · 1e-4 · 1e-3</td><td>sube alpha, early_stopping=True</td></tr>
+  <tr><td>K-Means</td><td><code>n_clusters</code>, <code>n_init</code></td><td>codo / silhouette · 10</td><td>—</td></tr>
+  <tr><td>DBSCAN</td><td><code>eps</code>, <code>min_samples</code></td><td>gráfico de k-distancias · 2 × nº columnas</td><td>—</td></tr>
+  <tr><td>Isolation Forest</td><td><code>contamination</code></td><td>"auto" o el % que esperas</td><td>—</td></tr>
+  <tr><td>Q-Learning</td><td><code>alpha</code>, <code>gamma</code>, <code>epsilon</code></td><td>0,1 · 0,9 · 1 → 0,05</td><td>—</td></tr>
+</table></div>
+<p style="color:var(--suave);font-size:.92rem">Regla de oro: cambia <b>un ajuste cada vez</b>, mide siempre con validación cruzada y, cuando haya muchos ajustes, deja que <code>GridSearchCV</code> o <code>RandomizedSearchCV</code> los pruebe por ti.</p>
+
+<!-- ================================================================== ERRORES -->
+<h2 class="seccion" id="errores">🚫 Los 10 errores típicos del principiante</h2>
+<div class="caja">
+  <ol style="margin:0;display:grid;gap:6px">
+    <li><b>Evaluar con los datos de entrenamiento.</b> La nota siempre sale altísima y es mentira. Usa train/test o validación cruzada.</li>
+    <li><b>Escalar antes de separar.</b> Haz <code>fit_transform</code> solo con train y <code>transform</code> con test. Mejor aún, usa un Pipeline.</li>
+    <li><b>Fuga de datos.</b> Columnas que se calculan a partir de la respuesta (<code>precio_m2</code> para predecir el precio) o datos del futuro (ejemplos 30 y 32).</li>
+    <li><b>Fiarse de la accuracy con clases desequilibradas.</b> Mira recall, F1 y la matriz de confusión (ejemplo 27).</li>
+    <li><b>No compararse con una predicción tonta.</b> Si tu modelo no gana a “la media” o a “lo mismo que ayer”, no sirve (ejemplos 23, 30 y 32).</li>
+    <li><b>Mezclar al azar una serie temporal.</b> Se entrena con el pasado y se prueba con el futuro.</li>
+    <li><b>No escalar con KNN, SVM, redes neuronales, K-Means o PCA.</b> Los árboles no lo necesitan.</li>
+    <li><b>Ajustar los hiperparámetros mirando el test.</b> El test es el examen final y solo se usa una vez. Para ajustar, usa la validación cruzada.</li>
+    <li><b>Olvidar <code>random_state</code>.</b> Sin él, cada ejecución da un resultado distinto y no puedes comparar.</li>
+    <li><b>Ir directamente al modelo más complicado.</b> Empieza por el simple (lineal o logística), y luego prueba Random Forest o boosting.</li>
+  </ol>
+</div>
+
+<!-- ================================================================== TABLA -->
+<h2 class="seccion" id="tabla">📊 Comparativa completa</h2>
+<div class="tabla-wrap"><table>
+  <tr><th>Modelo</th><th>Ej.</th><th>Tipo</th><th>¿Usa y?</th><th>¿Escalar?</th><th>Velocidad</th><th>¿Se entiende?</th></tr>
+  <tr><td style="color:var(--azul)">Regresión lineal</td><td>01, 24</td><td>Regresión</td><td class="si">Sí</td><td>No hace falta</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--azul)">Ridge / Lasso</td><td>26</td><td>Regresión</td><td class="si">Sí</td><td class="si">Obligatorio</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--azul)">Polinómica</td><td>14</td><td>Regresión</td><td class="si">Sí</td><td>Recomendable</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--verde)">Árbol de decisión</td><td>02</td><td>Las dos</td><td class="si">Sí</td><td>No hace falta</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--verde)">Regresión logística</td><td>08, 27</td><td>Clasificación</td><td class="si">Sí</td><td>Recomendable</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--verde)">KNN</td><td>09</td><td>Las dos</td><td class="si">Sí</td><td class="si">Obligatorio</td><td>⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--verde)">Random Forest</td><td>10, 15</td><td>Las dos</td><td class="si">Sí</td><td>No hace falta</td><td>⚡⚡</td><td>A medias</td></tr>
+  <tr><td style="color:var(--verde)">Gradient Boosting</td><td>11</td><td>Las dos</td><td class="si">Sí</td><td>No hace falta</td><td>⚡</td><td>A medias</td></tr>
+  <tr><td style="color:var(--verde)">HistGradientBoosting</td><td>29</td><td>Las dos</td><td class="si">Sí</td><td>No hace falta</td><td>⚡⚡⚡</td><td>A medias</td></tr>
+  <tr><td style="color:var(--verde)">SVM</td><td>12</td><td>Las dos</td><td class="si">Sí</td><td class="si">Obligatorio</td><td>⚡</td><td class="no">Poco</td></tr>
+  <tr><td style="color:var(--verde)">Naive Bayes</td><td>13</td><td>Clasificación (texto)</td><td class="si">Sí</td><td>No</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--verde)">TF-IDF + logística</td><td>31</td><td>Clasificación (texto)</td><td class="si">Sí</td><td>No</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--turquesa)">Red neuronal (MLP)</td><td>07, 25</td><td>Las dos</td><td class="si">Sí</td><td class="si">Obligatorio</td><td>⚡</td><td class="no">Poco</td></tr>
+  <tr><td style="color:var(--morado)">K-Means</td><td>03</td><td>Agrupar</td><td class="no">No</td><td>Recomendable</td><td>⚡⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--morado)">DBSCAN</td><td>16</td><td>Agrupar</td><td class="no">No</td><td class="si">Obligatorio</td><td>⚡⚡</td><td class="si">Sí</td></tr>
+  <tr><td style="color:var(--morado)">Jerárquico</td><td>17</td><td>Agrupar</td><td class="no">No</td><td>Recomendable</td><td>⚡</td><td class="si">Sí (dendrograma)</td></tr>
+  <tr><td style="color:var(--rosa)">PCA</td><td>04</td><td>Simplificar</td><td class="no">No</td><td class="si">Obligatorio</td><td>⚡⚡⚡</td><td>A medias</td></tr>
+  <tr><td style="color:var(--rosa)">t-SNE</td><td>18</td><td>Dibujar</td><td class="no">No</td><td>Recomendable</td><td>⚡</td><td class="no">Poco</td></tr>
+  <tr><td style="color:var(--rojo)">Isolation Forest</td><td>05</td><td>Anomalías</td><td class="no">No</td><td>No hace falta</td><td>⚡⚡⚡</td><td>A medias</td></tr>
+  <tr><td style="color:var(--naranja)">Q-Learning</td><td>06</td><td>Refuerzo</td><td class="no">No</td><td>—</td><td>⚡⚡</td><td class="si">Sí (tabla)</td></tr>
+</table></div>
+
+<!-- ================================================================== ELEGIR -->
+<h2 class="seccion" id="elegir">🤔 ¿Qué modelo elijo?</h2>
+<div class="caja elegir">
+  <div class="pregunta"><span class="q">¿Quiero predecir un número? (precio, consumo, temperatura)</span><span class="flecha" style="background:var(--azul)">→ Lineal (01) → Random Forest (15) → HistGB (29)</span></div>
+  <div class="pregunta"><span class="q">¿Tengo muchas columnas y pocos datos?</span><span class="flecha" style="background:var(--azul)">→ Ridge / Lasso (26)</span></div>
+  <div class="pregunta"><span class="q">¿Quiero predecir un SÍ/NO o un tipo?</span><span class="flecha" style="background:var(--verde)">→ Logística (08) → Random Forest (10) → HistGB (29)</span></div>
+  <div class="pregunta"><span class="q">¿Lo importante es muy raro? (averías, fraude)</span><span class="flecha" style="background:var(--verde)">→ class_weight + recall/F1 (27)</span></div>
+  <div class="pregunta"><span class="q">¿Necesito poder explicar la decisión?</span><span class="flecha" style="background:var(--verde)">→ Árbol (02) o logística (08)</span></div>
+  <div class="pregunta"><span class="q">¿Trabajo con textos cortos?</span><span class="flecha" style="background:var(--verde)">→ Naive Bayes (13) o TF-IDF (31)</span></div>
+  <div class="pregunta"><span class="q">¿Quiero predecir el futuro de un sensor?</span><span class="flecha" style="background:var(--azul)">→ Series temporales (23, 30)</span></div>
+  <div class="pregunta"><span class="q">¿No tengo respuestas y quiero ver qué grupos hay?</span><span class="flecha" style="background:var(--morado)">→ K-Means (03), DBSCAN (16), jerárquico (17)</span></div>
+  <div class="pregunta"><span class="q">¿Tengo demasiadas columnas o las quiero dibujar?</span><span class="flecha" style="background:var(--rosa)">→ PCA (04) o t-SNE (18)</span></div>
+  <div class="pregunta"><span class="q">¿Quiero detectar fallos o valores raros?</span><span class="flecha" style="background:var(--rojo)">→ Isolation Forest (05)</span></div>
+  <div class="pregunta"><span class="q">¿Quiero que algo aprenda a actuar probando?</span><span class="flecha" style="background:var(--naranja)">→ Q-Learning (06)</span></div>
+  <div class="pregunta"><span class="q">¿Trabajo con imágenes o sonido?</span><span class="flecha" style="background:var(--turquesa)">→ Red neuronal (07) → PyTorch / Keras</span></div>
+  <div class="pregunta"><span class="q">¿No sé cuál elegir?</span><span class="flecha" style="background:#e0a800">→ Compáralos todos (19) y ajusta (20)</span></div>
+</div>
+
+<!-- ================================================================== RECURSOS -->
+<h2 class="seccion" id="recursos">🌐 Para practicar y seguir aprendiendo</h2>
+<h3 class="grupo">Sin código o muy visuales</h3>
+<div class="herramientas">
+  <div class="herramienta"><h4>🧠 TensorFlow Playground <span class="nivel">Sin código</span></h4><div class="web">playground.tensorflow.org</div>
+    <p>Una red neuronal en el navegador. Añades capas y neuronas y ves <b>cómo aprende en directo</b>. Prueba el problema XOR del ejemplo 25.</p></div>
+  <div class="herramienta"><h4>🟠 Orange Data Mining <span class="nivel">Sin código</span></h4><div class="web">orangedatamining.com</div>
+    <p>Modelos <b>arrastrando cajitas</b>. Ya tienes dos flujos hechos en <code>RETOS\</code>.</p></div>
+  <div class="herramienta"><h4>📷 Teachable Machine <span class="nivel">Sin código</span></h4><div class="web">teachablemachine.withgoogle.com</div>
+    <p>Entrena un modelo con <b>tu cámara o tu micro</b> en 2 minutos.</p></div>
+  <div class="herramienta"><h4>📚 MLU-Explain</h4><div class="web">mlu-explain.github.io</div>
+    <p>Explicaciones <b>interactivas</b> de árboles, Random Forest, regresión, ROC y sobreajuste.</p></div>
+  <div class="herramienta"><h4>🗺️ Mapa “¿qué estimador elijo?”</h4><div class="web">scikit-learn.org/stable/machine_learning_map.html</div>
+    <p>El diagrama oficial de scikit-learn para elegir algoritmo según tus datos.</p></div>
+  <div class="herramienta"><h4>🎥 StatQuest (YouTube)</h4><div class="web">youtube.com/@statquest</div>
+    <p>Vídeos cortos que explican cada algoritmo con dibujos. Los de gradient boosting y backpropagation son de lo mejor. Están en inglés, con subtítulos.</p></div>
+</div>
+<h3 class="grupo">Cursos y documentación</h3>
+<div class="herramientas">
+  <div class="herramienta"><h4>📘 Guía de usuario de scikit-learn</h4><div class="web">scikit-learn.org/stable/user_guide.html</div>
+    <p>La explicación oficial de cada modelo, con la galería de <b>ejemplos</b> (código y gráficos).</p></div>
+  <div class="herramienta"><h4>🎓 Machine Learning Crash Course</h4><div class="web">developers.google.com/machine-learning/crash-course</div>
+    <p>El curso gratuito de Google: regresión, clasificación, redes y datos, con ejercicios interactivos.</p></div>
+  <div class="herramienta"><h4>🏅 Kaggle Learn</h4><div class="web">kaggle.com/learn</div>
+    <p>Cursos cortos (Pandas, Intro to ML, Intermediate ML, Feature Engineering) y la competición <b>Titanic</b> para practicar.</p></div>
+  <div class="herramienta"><h4>🔥 Siguiente nivel: deep learning</h4><div class="web">course.fast.ai · pytorch.org/tutorials</div>
+    <p>Cuando domines esta guía: redes para imágenes y texto con <b>PyTorch</b>. Para modelos de lenguaje ya entrenados, el curso de <b>Hugging Face</b> (huggingface.co/learn).</p></div>
+  <div class="herramienta"><h4>📗 Libro recomendado</h4><div class="web">“Hands-On Machine Learning” (A. Géron)</div>
+    <p>El libro más usado para aprender ML práctico con scikit-learn y deep learning. Tiene traducción al español.</p></div>
+  <div class="herramienta"><h4>⚡ Boosting de competición</h4><div class="web">xgboost.readthedocs.io · lightgbm.readthedocs.io</div>
+    <p>Las versiones “pro” del ejemplo 29. Se usan igual que scikit-learn (<code>fit</code> / <code>predict</code>).</p></div>
+</div>
+
+<!-- ================================================================== PLAN -->
+<h2 class="seccion" id="ruta">🗓️ Plan de estudio semana a semana</h2>
+<div class="caja">
+  <p style="margin-top:0">Todos los ejercicios de <code>IA-PROGRAM</code>, ordenados de menos a más. <b>Marca cada uno cuando lo hayas ejecutado, leído y tocado algún ★.</b> Las marcas se guardan en este navegador.
+  Calcula entre 3 y 5 horas por semana. Si una semana te cuesta, repítela: no hay prisa.</p>
+  <div class="progreso">
+    <div class="barra"><div id="barra"></div></div>
+    <b id="texto-progreso">0 / 0</b>
+    <button type="button" id="reiniciar">Borrar marcas</button>
+  </div>
+</div>
+
+<div class="semanas" id="semanas">
+  <div class="semana"><h3>Semana 1 · Python básico <span class="cuenta"></span></h3>
+    <p class="meta">Variables, listas, <code>input</code>, <code>if</code> y tus primeros programas.</p>
+    <label><input type="checkbox" data-id="r-temp"><span><code>RETOS\temperaturas.py</code> y <code>lista_temperaturas.py</code>: arregla el <code>1</code> suelto y saca la media, la máxima y la mínima</span></label>
+    <label><input type="checkbox" data-id="r-saludo"><span><code>RETOS\saludo_basico.py</code></span></label>
+    <label><input type="checkbox" data-id="p1-v3"><span><code>P1\piedra_papel_tijera_v3_simple.py</code>: una ronda, solo <code>if/elif</code></span></label>
+    <label><input type="checkbox" data-id="p1-v2"><span><code>P1\piedra_papel_tijera_v2_intermedio.py</code>: bucle <code>while</code> y marcador</span></label>
+    <label><input type="checkbox" data-id="r-sumas"><span><code>RETOS\sumas_aleatorias_en_bucle.py</code>: <code>random</code>, tiempo y Ctrl+C</span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 2 · Funciones y archivos <span class="cuenta"></span></h3>
+    <p class="meta">Ordenar el código en funciones, validar lo que escribe el usuario y crear un CSV.</p>
+    <label><input type="checkbox" data-id="p1-ppt4"><span><code>P1\PPT4.PY</code> → <code>PPT5.PY</code>: encuentra por qué PPT4 falla</span></label>
+    <label><input type="checkbox" data-id="p1-v1"><span><code>P1\piedra_papel_tijera_v1_completo.py</code>: funciones, diccionario y menú</span></label>
+    <label><input type="checkbox" data-id="p2"><span><code>P2\adivina_el_numero.py</code></span></label>
+    <label><input type="checkbox" data-id="r-saludo2"><span><code>RETOS\saludo_avanzado_con_menu.py</code>: <code>datetime</code> y menú</span></label>
+    <label><input type="checkbox" data-id="r-gen"><span><code>RETOS\generador_csv_casas.py</code>: genera tu <code>CASAS DE PRUEBAS.csv</code> y ábrelo con Excel</span></label>
+    <label><input type="checkbox" data-id="g-fund"><span>Guía: lee <a href="#fundamentos">Fundamentos</a> (familias, receta de 8 pasos, vocabulario)</span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 3 · Regresión: predecir números <span class="cuenta"></span></h3>
+    <p class="meta">Entiende <code>X</code>, <code>y</code>, <code>fit</code>, <code>predict</code>, MAE y R², y lo que pasa dentro de <code>fit</code>.</p>
+    <label><input type="checkbox" data-id="t1-01"><span><code>TEMA 1 EJERCICIOS\01_regresion_lineal.py</code></span></label>
+    <label><input type="checkbox" data-id="t2-rl1"><span><code>TEMA 2\Regresión lineal en Python 1.PY</code>: el mismo modelo, comentado línea a línea</span></label>
+    <label><input type="checkbox" data-id="t2-mult"><span><code>TEMA 2\Regresion_multiple_viviendas_explicada.py</code>: varias variables, Pipeline y residuos</span></label>
+    <label><input type="checkbox" data-id="t2-rl2"><span><code>TEMA 2\Regresión lineal en Python 2</code>: renómbralo a <code>.py</code> y explica tú cada línea</span></label>
+    <label><input type="checkbox" data-id="t3-24"><span><code>TEMA 3 AMPLIACION\24_descenso_gradiente.py</code>: prueba <code>learning_rate</code> = 1.1</span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 4 · Clasificación y cómo medirla <span class="cuenta"></span></h3>
+    <p class="meta">Predecir categorías y no dejarse engañar por la accuracy.</p>
+    <label><input type="checkbox" data-id="t1-02"><span><code>TEMA 1 EJERCICIOS\02_clasificacion_arbol.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-08"><span><code>TEMA 1 EJERCICIOS\08_regresion_logistica.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-09"><span><code>TEMA 1 EJERCICIOS\09_knn.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-27"><span><code>TEMA 3 AMPLIACION\27_metricas_clasificacion.py</code>: precision, recall, F1 y umbral</span></label>
+    <div class="reto">🎯 Reto: en el 02, cambia <code>max_depth</code> a 1, 3 y 10 y apunta el acierto de cada uno.</div>
+  </div>
+
+  <div class="semana"><h3>Semana 5 · Los clasificadores potentes <span class="cuenta"></span></h3>
+    <p class="meta">Fíjate en que solo cambia el paso 4. Compara resultados con los mismos datos.</p>
+    <label><input type="checkbox" data-id="t1-10"><span><code>TEMA 1 EJERCICIOS\10_random_forest.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-11"><span><code>TEMA 1 EJERCICIOS\11_gradient_boosting.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-12"><span><code>TEMA 1 EJERCICIOS\12_svm.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-13"><span><code>TEMA 1 EJERCICIOS\13_naive_bayes_spam.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-31"><span><code>TEMA 3 AMPLIACION\31_texto_opiniones_tfidf.py</code>: escribe tus propias opiniones</span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 6 · Regresión avanzada <span class="cuenta"></span></h3>
+    <p class="meta">Curvas, bosques, regularización y el boosting moderno.</p>
+    <label><input type="checkbox" data-id="t1-14"><span><code>TEMA 1 EJERCICIOS\14_regresion_polinomica.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-15"><span><code>TEMA 1 EJERCICIOS\15_random_forest_regresion.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-26"><span><code>TEMA 3 AMPLIACION\26_ridge_lasso.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-29"><span><code>TEMA 3 AMPLIACION\29_hist_gradient_boosting.py</code></span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 7 · El mundo sin respuestas (I) <span class="cuenta"></span></h3>
+    <p class="meta">Agrupar, simplificar y detectar cosas raras.</p>
+    <label><input type="checkbox" data-id="t1-03"><span><code>TEMA 1 EJERCICIOS\03_clustering_kmeans.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-04"><span><code>TEMA 1 EJERCICIOS\04_reduccion_pca.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-05"><span><code>TEMA 1 EJERCICIOS\05_anomalias_isolation_forest.py</code></span></label>
+    <div class="reto">🎯 Reto: en el 03, cambia <code>n_clusters</code> a 2 y a 5. ¿Siguen teniendo sentido los grupos?</div>
+  </div>
+
+  <div class="semana"><h3>Semana 8 · El mundo sin respuestas (II) + Orange <span class="cuenta"></span></h3>
+    <p class="meta">Grupos con formas raras, dendrogramas y mapas de datos.</p>
+    <label><input type="checkbox" data-id="t1-16"><span><code>TEMA 1 EJERCICIOS\16_dbscan.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-17"><span><code>TEMA 1 EJERCICIOS\17_clustering_jerarquico.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-18"><span><code>TEMA 1 EJERCICIOS\18_tsne.py</code></span></label>
+    <label><input type="checkbox" data-id="r-orange1"><span><code>RETOS\casas_analisis.ows</code>: explora tu CSV de casas en Orange</span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 9 · Evaluar como un profesional <span class="cuenta"></span></h3>
+    <p class="meta">Comparar, ajustar y no engañarte con el sobreajuste.</p>
+    <label><input type="checkbox" data-id="t1-19"><span><code>TEMA 1 EJERCICIOS\19_comparar_modelos.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-20"><span><code>TEMA 1 EJERCICIOS\20_gridsearch.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-21"><span><code>TEMA 1 EJERCICIOS\21_sobreajuste.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-33"><span><code>TEMA 3 AMPLIACION\33_curvas_aprendizaje.py</code></span></label>
+    <label><input type="checkbox" data-id="g-errores"><span>Guía: lee <a href="#errores">los 10 errores típicos</a> y la <a href="#ajustes">chuleta de hiperparámetros</a></span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 10 · Refuerzo y redes neuronales <span class="cuenta"></span></h3>
+    <p class="meta">Un agente que aprende jugando y redes neuronales por fuera y por dentro.</p>
+    <label><input type="checkbox" data-id="t1-06"><span><code>TEMA 1 EJERCICIOS\06_refuerzo_q_learning.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-07"><span><code>TEMA 1 EJERCICIOS\07_red_neuronal.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-25"><span><code>TEMA 3 AMPLIACION\25_red_neuronal_desde_cero.py</code></span></label>
+    <label><input type="checkbox" data-id="w-tfp"><span>TensorFlow Playground: resuelve XOR y la espiral</span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 11 · Datos de verdad <span class="cuenta"></span></h3>
+    <p class="meta">Huecos, texto, pipelines, guardar modelos y datos en el tiempo.</p>
+    <label><input type="checkbox" data-id="t1-22"><span><code>TEMA 1 EJERCICIOS\22_guardar_cargar_modelo.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-28"><span><code>TEMA 3 AMPLIACION\28_pipeline_datos_reales.py</code></span></label>
+    <label><input type="checkbox" data-id="t1-23"><span><code>TEMA 1 EJERCICIOS\23_proyecto_csv_sensor.py</code></span></label>
+    <label><input type="checkbox" data-id="t3-30"><span><code>TEMA 3 AMPLIACION\30_series_temporales.py</code></span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 12 · Proyecto: casas <span class="cuenta"></span></h3>
+    <p class="meta">Todo junto con tus propios datos, con código y sin código.</p>
+    <label><input type="checkbox" data-id="t3-32"><span><code>TEMA 3 AMPLIACION\32_proyecto_casas_csv.py</code></span></label>
+    <label><input type="checkbox" data-id="r-orange2"><span><code>RETOS\casas_regresion.ows</code>: haz lo mismo en Orange y compara</span></label>
+    <label><input type="checkbox" data-id="p-regen"><span>Genera un CSV nuevo con <code>generador_csv_casas.py</code> (otras ciudades, 1.000 casas) y repite el 32</span></label>
+  </div>
+
+  <div class="semana"><h3>Semana 13 · Tu proyecto: ESP01 <span class="cuenta"></span></h3>
+    <p class="meta">De la guía a la vida real.</p>
+    <label><input type="checkbox" data-id="p-esp1"><span>Guarda las lecturas reales de tu ESP01 en un CSV (fecha, temperatura, humedad…)</span></label>
+    <label><input type="checkbox" data-id="p-esp2"><span>Adapta el 23 y el 30 para predecir la hora siguiente con tus datos</span></label>
+    <label><input type="checkbox" data-id="p-esp3"><span>Adapta el 05 para que avise cuando una lectura sea rara</span></label>
+    <label><input type="checkbox" data-id="p-kaggle"><span>Extra: haz la competición Titanic de Kaggle con lo aprendido</span></label>
+  </div>
+</div>
+
+<footer>Librerías: numpy · pandas · matplotlib · scikit-learn · Entorno: <code>IA-PROGRAM\.venv</code> (Python 3.15)<br>
+Esta guía sustituye a <code>TEMA 1guia_machine_learning.html</code> y <code>TEMA 2 guia_machine_learning.html</code>.</footer>
+
+</div>
+
+<script>
+(function () {
+  var CLAVE = "ia-program-plan-v1";
+  var marcas = {};
+  try { marcas = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch (e) {}
+  var cajas = document.querySelectorAll("#semanas input[type=checkbox]");
+
+  function guardar() { try { localStorage.setItem(CLAVE, JSON.stringify(marcas)); } catch (e) {} }
+  function pintar() {
+    var total = cajas.length, hechas = 0;
+    cajas.forEach(function (c) {
+      c.closest("label").classList.toggle("ok", c.checked);
+      if (c.checked) hechas++;
+    });
+    document.querySelectorAll(".semana").forEach(function (s) {
+      var cs = s.querySelectorAll("input"), h = 0;
+      cs.forEach(function (c) { if (c.checked) h++; });
+      s.querySelector(".cuenta").textContent = h + " / " + cs.length;
+      s.classList.toggle("hecha", h === cs.length);
+    });
+    document.getElementById("barra").style.width = (total ? hechas / total * 100 : 0) + "%";
+    document.getElementById("texto-progreso").textContent = hechas + " / " + total + " hechos";
+  }
+  cajas.forEach(function (c) {
+    c.checked = !!marcas[c.dataset.id];
+    c.addEventListener("change", function () { marcas[c.dataset.id] = c.checked; guardar(); pintar(); });
+  });
+  document.getElementById("reiniciar").addEventListener("click", function () {
+    if (!confirm("¿Borrar todas las marcas del plan?")) return;
+    marcas = {}; guardar(); cajas.forEach(function (c) { c.checked = false; }); pintar();
+  });
+  pintar();
+})();
+</script>
+</body>
+</html>
