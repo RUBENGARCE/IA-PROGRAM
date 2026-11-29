@@ -7,6 +7,10 @@
 # -----------------------------------------------------------------------------
 # 1. IMPORTACIONES
 # -----------------------------------------------------------------------------
+import os
+# QUÉ HACE: importa el módulo "os" (sistema operativo) de la librería estándar de Python.
+# POR QUÉ: lo usamos al final para crear el .txt con la explicación del gráfico y abrirlo.
+
 import numpy as np
 # QUÉ HACE: importa NumPy (cálculo con arrays y números aleatorios). "np" es el alias estándar.
 
@@ -273,6 +277,60 @@ plt.savefig("regresion_viviendas.png", dpi=120)  # guarda la imagen además de m
 # QUÉ HACE: guarda la figura en un fichero PNG en la carpeta actual.
 # PARÁMETROS: dpi=120 (resolución; 150-300 para informes); también acepta .pdf o .svg.
 # IMPORTANTE: va ANTES de plt.show(), porque tras cerrar la ventana la figura se descarta.
+
+# -----------------------------------------------------------------------------
+# 9. EXPLICACIÓN DEL GRÁFICO EN UN .TXT (se crea y se abre al ejecutar)
+# -----------------------------------------------------------------------------
+explicacion = f"""EXPLICACIÓN DEL GRÁFICO · REGRESIÓN LINEAL MÚLTIPLE (VIVIENDAS)
+==============================================================
+
+La ventana tiene DOS gráficos.
+
+GRÁFICO IZQUIERDO: REAL VS PREDICHO
+- Eje horizontal: el precio REAL de cada vivienda de prueba (€).
+- Eje vertical: el precio que PREDIJO el modelo (€).
+- Cada PUNTO es una vivienda.
+- LÍNEA ROJA discontinua (diagonal): la predicción perfecta (predicho = real).
+    Punto ENCIMA de la diagonal -> el modelo la ha valorado de MÁS.
+    Punto DEBAJO de la diagonal -> el modelo la ha valorado de MENOS.
+- Si los puntos forman una nube estrecha pegada a la diagonal, el modelo acierta mucho.
+
+GRÁFICO DERECHO: RESIDUOS
+- Eje horizontal: el precio predicho (€).
+- Eje vertical: el RESIDUO = real - predicho, es decir, el error de cada vivienda.
+- LÍNEA ROJA horizontal en 0: error nulo.
+- Lo que hay que buscar: puntos repartidos AL AZAR por encima y por debajo del 0, sin
+  ninguna forma. Eso significa que la relación es lineal y el modelo es adecuado.
+- Si vieras una CURVA o un ABANICO (los errores crecen hacia un lado), el modelo lineal
+  se estaría quedando corto.
+
+RESULTADOS DE ESTA EJECUCIÓN
+- Error medio (MAE): {mean_absolute_error(y_test, y_pred):,.0f} €
+- R² en prueba: {r2_score(y_test, y_pred):.3f}
+- R² en validación cruzada: {r2_cv.mean():.3f} ± {r2_cv.std():.3f}
+- Variable que más pesa: {coef.index[0]}
+"""
+# QUÉ HACE: guarda en la variable "explicacion" el texto que irá en el .txt.
+# f""" ... """ = texto de varias líneas en el que lo que va entre {llaves} se sustituye
+#   por su valor (así el .txt incluye los resultados reales de esta ejecución).
+
+ruta_txt = os.path.splitext(os.path.abspath(__file__))[0] + "_explicacion.txt"
+# QUÉ HACE: construye la ruta del .txt: misma carpeta y mismo nombre que este .py,
+#   cambiando ".py" por "_explicacion.txt".
+# __file__ = ruta de este programa; abspath la hace completa; splitext separa la extensión.
+
+with open(ruta_txt, "w", encoding="utf-8") as archivo:
+    archivo.write(explicacion)
+# QUÉ HACE: abre (o crea) el .txt en modo escritura ("w" = sobrescribe si ya existía) y
+#   escribe el texto. encoding="utf-8" para que las tildes y la "ñ" se guarden bien.
+#   "with" cierra el archivo automáticamente al terminar el bloque.
+
+print(f"\nExplicación del gráfico guardada en: {ruta_txt}")
+# QUÉ HACE: avisa por pantalla de dónde se ha guardado el .txt.
+
+os.startfile(ruta_txt)
+# QUÉ HACE: abre el .txt con el programa predeterminado de Windows (normalmente el Bloc
+#   de notas). Solo existe en Windows; en Mac/Linux habría que usar otro método.
 
 plt.show()
 # QUÉ HACE: abre la ventana y pausa el script hasta que la cierres.

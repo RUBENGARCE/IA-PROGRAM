@@ -6,41 +6,43 @@
 #   - Validación cruzada y gráfico de residuos
 #
 # Instalación (PowerShell): pip install numpy pandas matplotlib scikit-learn
+# (Este archivo no tiene extensión .py; se ejecuta igual: python "Regresión lineal en Python 2")
 
-import numpy as np
-import pandas as pd
-import matplotlib.pyplot as plt
-from sklearn.linear_model import LinearRegression
-from sklearn.model_selection import train_test_split, cross_val_score
-from sklearn.pipeline import Pipeline
-from sklearn.preprocessing import StandardScaler
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
+import os                                             # para crear y abrir el .txt con la explicación del gráfico
+import numpy as np                                    # cálculos con números
+import pandas as pd                                   # tablas de datos (DataFrame)
+import matplotlib.pyplot as plt                       # gráficos
+from sklearn.linear_model import LinearRegression     # regresión lineal
+from sklearn.model_selection import train_test_split, cross_val_score  # separar datos y validación cruzada
+from sklearn.pipeline import Pipeline                 # cadena de pasos (escalar + modelo)
+from sklearn.preprocessing import StandardScaler      # escalador
+from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score  # métricas de regresión
 
 # ---------------------------------------------------------------------------
 # 1. Datos simulados (sustituye esto por pd.read_csv("tus_datos.csv") con datos reales)
 # ---------------------------------------------------------------------------
-rng = np.random.default_rng(7)  # generador moderno de NumPy, reproducible
-n = 300
+rng = np.random.default_rng(7)  # generador moderno de NumPy, reproducible (semilla 7)
+n = 300                                               # número de viviendas
 
-datos = pd.DataFrame({
+datos = pd.DataFrame({                                # tabla con una columna por variable
     "metros":        rng.uniform(40, 200, n),        # superficie en m²
     "habitaciones":  rng.integers(1, 6, n),          # 1 a 5
     "antiguedad":    rng.integers(0, 60, n),         # años
     "km_al_centro":  rng.uniform(0.5, 20, n),        # distancia al centro
-})
+})                                                    # fin de la tabla
 
 # Relación "real" que el modelo tendrá que descubrir (más ruido)
-datos["precio"] = (
-    30_000
-    + 2_200 * datos["metros"]
-    + 8_000 * datos["habitaciones"]
-    - 900   * datos["antiguedad"]
-    - 4_500 * datos["km_al_centro"]
+datos["precio"] = (                                   # nueva columna con el precio
+    30_000                                            # precio base (el "_" solo separa los miles para leerlo mejor)
+    + 2_200 * datos["metros"]                         # +2.200 € por cada m²
+    + 8_000 * datos["habitaciones"]                   # +8.000 € por cada habitación
+    - 900   * datos["antiguedad"]                     # -900 € por cada año de antigüedad
+    - 4_500 * datos["km_al_centro"]                   # -4.500 € por cada km al centro
     + rng.normal(0, 15_000, n)                        # ruido: lo que no explican las variables
-)
+)                                                     # fin de la fórmula
 
-print("Primeras filas:")
-print(datos.head(), "\n")
+print("Primeras filas:")                              # título
+print(datos.head(), "\n")                             # 5 primeras filas y una línea en blanco
 
 
 # ---------------------------------------------------------------------------
@@ -49,9 +51,9 @@ print(datos.head(), "\n")
 X = datos[["metros", "habitaciones", "antiguedad", "km_al_centro"]]  # DataFrame 2D
 y = datos["precio"]                                                   # Serie 1D
 
-X_train, X_test, y_train, y_test = train_test_split(
-    X, y, test_size=0.2, random_state=42
-)
+X_train, X_test, y_train, y_test = train_test_split(  # separa al azar
+    X, y, test_size=0.2, random_state=42              # 80 % entrenamiento, 20 % prueba
+)                                                     # fin de la llamada
 
 # ---------------------------------------------------------------------------
 # 3. Pipeline: escalar y luego regresión lineal
@@ -59,64 +61,104 @@ X_train, X_test, y_train, y_test = train_test_split(
 # StandardScaler deja cada variable con media 0 y desviación 1.
 # En regresión lineal simple no cambia las predicciones, pero hace que los coeficientes
 # sean comparables entre sí (sirve para ver qué variable pesa más).
-modelo = Pipeline([
-    ("escalado", StandardScaler()),
-    ("regresion", LinearRegression()),
-])
-modelo.fit(X_train, y_train)
+modelo = Pipeline([                                   # cadena de dos pasos
+    ("escalado", StandardScaler()),                   # paso 1: escalar
+    ("regresion", LinearRegression()),                # paso 2: regresión lineal
+])                                                    # fin del pipeline
+modelo.fit(X_train, y_train)                          # escala y entrena
 
 # ---------------------------------------------------------------------------
 # 4. Qué ha aprendido el modelo
 # ---------------------------------------------------------------------------
-reg = modelo.named_steps["regresion"]
-coef = pd.Series(reg.coef_, index=X.columns).sort_values(key=abs, ascending=False)
-print("Intercepto (precio medio):", round(reg.intercept_, 2))
-print("Coeficientes (por cada desviación estándar de cada variable):")
-print(coef.round(2), "\n")
+reg = modelo.named_steps["regresion"]                 # sacamos el paso "regresion" del pipeline
+coef = pd.Series(reg.coef_, index=X.columns).sort_values(key=abs, ascending=False)  # coeficientes con su nombre, ordenados por tamaño (sin signo)
+print("Intercepto (precio medio):", round(reg.intercept_, 2))  # con datos escalados, el intercepto es el precio medio
+print("Coeficientes (por cada desviación estándar de cada variable):")  # título
+print(coef.round(2), "\n")                            # coeficientes con 2 decimales
 
 # ---------------------------------------------------------------------------
 # 5. Evaluación en datos de prueba
 # ---------------------------------------------------------------------------
-y_pred = modelo.predict(X_test)
-mse = mean_squared_error(y_test, y_pred)
-print(f"MAE  (error medio absoluto): {mean_absolute_error(y_test, y_pred):,.0f} €")
-print(f"RMSE (raíz del error cuadrático): {np.sqrt(mse):,.0f} €")
-print(f"R²: {r2_score(y_test, y_pred):.3f}")
+y_pred = modelo.predict(X_test)                       # predicciones para las viviendas de prueba
+mse = mean_squared_error(y_test, y_pred)              # error cuadrático medio
+print(f"MAE  (error medio absoluto): {mean_absolute_error(y_test, y_pred):,.0f} €")  # de media se equivoca X €
+print(f"RMSE (raíz del error cuadrático): {np.sqrt(mse):,.0f} €")  # como el MAE pero castiga más los errores grandes
+print(f"R²: {r2_score(y_test, y_pred):.3f}")          # nota de 0 a 1
 
 # Validación cruzada: repite el entrenamiento con 5 particiones distintas.
 # Da una idea más fiable que un único reparto train/test.
-r2_cv = cross_val_score(modelo, X, y, cv=5, scoring="r2")
-print(f"R² en validación cruzada (5 particiones): {r2_cv.mean():.3f} ± {r2_cv.std():.3f}\n")
+r2_cv = cross_val_score(modelo, X, y, cv=5, scoring="r2")  # 5 notas R²
+print(f"R² en validación cruzada (5 particiones): {r2_cv.mean():.3f} ± {r2_cv.std():.3f}\n")  # media ± desviación
 
 # ---------------------------------------------------------------------------
 # 6. Predecir una vivienda nueva
 # ---------------------------------------------------------------------------
-nueva = pd.DataFrame([{"metros": 90, "habitaciones": 3, "antiguedad": 10, "km_al_centro": 5}])
-print(f"Precio estimado de la vivienda nueva: {modelo.predict(nueva)[0]:,.0f} €")
+nueva = pd.DataFrame([{"metros": 90, "habitaciones": 3, "antiguedad": 10, "km_al_centro": 5}])  # tabla de 1 fila
+print(f"Precio estimado de la vivienda nueva: {modelo.predict(nueva)[0]:,.0f} €")  # predicción
 
 # ---------------------------------------------------------------------------
 # 7. Gráficos: real vs predicho y residuos
 # ---------------------------------------------------------------------------
-fig, ejes = plt.subplots(1, 2, figsize=(12, 5))
+fig, ejes = plt.subplots(1, 2, figsize=(12, 5))       # dos gráficos lado a lado
 
 # Real vs predicho: si el modelo fuera perfecto, todos los puntos estarían sobre la diagonal
-ejes[0].scatter(y_test, y_pred, alpha=0.7)
-lim = [min(y_test.min(), y_pred.min()), max(y_test.max(), y_pred.max())]
-ejes[0].plot(lim, lim, color="red", linestyle="--", label="Predicción perfecta")
-ejes[0].set_xlabel("Precio real (€)")
-ejes[0].set_ylabel("Precio predicho (€)")
-ejes[0].set_title("Real vs predicho")
-ejes[0].legend()
+ejes[0].scatter(y_test, y_pred, alpha=0.7)            # cada punto: precio real (X) frente a predicho (Y)
+lim = [min(y_test.min(), y_pred.min()), max(y_test.max(), y_pred.max())]  # valor mínimo y máximo de todo
+ejes[0].plot(lim, lim, color="red", linestyle="--", label="Predicción perfecta")  # diagonal roja
+ejes[0].set_xlabel("Precio real (€)")                 # eje horizontal
+ejes[0].set_ylabel("Precio predicho (€)")             # eje vertical
+ejes[0].set_title("Real vs predicho")                 # título
+ejes[0].legend()                                      # leyenda
 
 # Residuos: error de cada predicción. Deben quedar repartidos al azar alrededor de 0;
 # si ves una curva o un abanico, la relación no es del todo lineal.
-residuos = y_test - y_pred
-ejes[1].scatter(y_pred, residuos, alpha=0.7)
-ejes[1].axhline(0, color="red", linestyle="--")
-ejes[1].set_xlabel("Precio predicho (€)")
-ejes[1].set_ylabel("Residuo (real - predicho)")
-ejes[1].set_title("Residuos")
+residuos = y_test - y_pred                            # error de cada vivienda (real - predicho)
+ejes[1].scatter(y_pred, residuos, alpha=0.7)          # cada punto: precio predicho (X) frente a su error (Y)
+ejes[1].axhline(0, color="red", linestyle="--")       # línea horizontal en 0 (error nulo)
+ejes[1].set_xlabel("Precio predicho (€)")             # eje horizontal
+ejes[1].set_ylabel("Residuo (real - predicho)")       # eje vertical
+ejes[1].set_title("Residuos")                         # título
 
-plt.tight_layout()
-plt.savefig("regresion_viviendas.png", dpi=120)  # guarda la imagen además de mostrarla
-plt.show()
+plt.tight_layout()                                    # ajusta márgenes
+plt.savefig("regresion_viviendas.png", dpi=120)  # guarda la imagen además de mostrarla (en la carpeta desde la que ejecutes)
+
+
+# ---------------------------------------------------------------------------
+# 8. Explicación del gráfico en un .txt (se crea y se abre al ejecutar)
+# ---------------------------------------------------------------------------
+explicacion = f"""EXPLICACIÓN DEL GRÁFICO · REGRESIÓN LINEAL MÚLTIPLE (VIVIENDAS)
+==============================================================
+
+La ventana tiene DOS gráficos.
+
+GRÁFICO IZQUIERDO: REAL VS PREDICHO
+- Eje horizontal: el precio REAL de cada vivienda de prueba (€).
+- Eje vertical: el precio que PREDIJO el modelo (€).
+- Cada PUNTO es una vivienda.
+- LÍNEA ROJA discontinua (diagonal): la predicción perfecta (predicho = real).
+    Punto ENCIMA de la diagonal -> el modelo la ha valorado de MÁS.
+    Punto DEBAJO de la diagonal -> el modelo la ha valorado de MENOS.
+- Si los puntos forman una nube estrecha pegada a la diagonal, el modelo acierta mucho.
+
+GRÁFICO DERECHO: RESIDUOS
+- Eje horizontal: el precio predicho (€).
+- Eje vertical: el RESIDUO = real - predicho, es decir, el error de cada vivienda.
+- LÍNEA ROJA horizontal en 0: error nulo.
+- Lo que hay que buscar: puntos repartidos AL AZAR por encima y por debajo del 0, sin
+  ninguna forma. Eso significa que la relación es lineal y el modelo es adecuado.
+- Si vieras una CURVA (los errores suben y bajan siguiendo un patrón) o un ABANICO (los
+  errores crecen hacia un lado), el modelo lineal se estaría quedando corto.
+
+RESULTADOS DE ESTA EJECUCIÓN
+- Error medio (MAE): {mean_absolute_error(y_test, y_pred):,.0f} €
+- R² en prueba: {r2_score(y_test, y_pred):.3f}
+- R² en validación cruzada: {r2_cv.mean():.3f} ± {r2_cv.std():.3f}
+- Variable que más pesa: {coef.index[0]}
+"""                                                   # texto con la explicación
+ruta_txt = os.path.splitext(os.path.abspath(__file__))[0] + "_explicacion.txt"  # misma carpeta y nombre que este archivo + _explicacion.txt
+with open(ruta_txt, "w", encoding="utf-8") as archivo:  # crea el .txt
+    archivo.write(explicacion)                        # escribe la explicación
+print(f"\nExplicación del gráfico guardada en: {ruta_txt}")  # avisamos de dónde está
+os.startfile(ruta_txt)                                # abre el .txt en el Bloc de notas (Windows)
+
+plt.show()                                            # muestra el gráfico

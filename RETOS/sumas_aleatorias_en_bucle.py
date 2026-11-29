@@ -9,30 +9,30 @@
 Para detenerlo, pulsa Ctrl+C.
 """
 
-import random
-import time
-from datetime import datetime
+import random                                         # para generar números al azar
+import time                                           # para hacer pausas entre sumas
+from datetime import datetime                         # para saber la fecha y hora actuales
 
-SUMAS_POR_SEGUNDO = 10
-INTERVALO_SEGUNDOS = 1 / SUMAS_POR_SEGUNDO  # 0.1 s entre cada suma
-MINIMO = 1
-MAXIMO = 100
-
-
-def main():
-    print(f"Sumando dos números aleatorios {SUMAS_POR_SEGUNDO} veces por segundo (Ctrl+C para salir)\n")
-    contador = 0
-    try:
-        while True:
-            contador += 1
-            a = random.randint(MINIMO, MAXIMO)
-            b = random.randint(MINIMO, MAXIMO)
-            hora = datetime.now().strftime("%H:%M:%S.%f")[:-3]
-            print(f"[{hora}] #{contador}: {a} + {b} = {a + b}")
-            time.sleep(INTERVALO_SEGUNDOS)
-    except KeyboardInterrupt:
-        print(f"\nPrograma detenido tras {contador} sumas.")
+SUMAS_POR_SEGUNDO = 10                                # cuántas sumas queremos hacer cada segundo
+INTERVALO_SEGUNDOS = 1 / SUMAS_POR_SEGUNDO            # 0.1 s entre cada suma
+MINIMO = 1                                            # número aleatorio más pequeño
+MAXIMO = 100                                          # número aleatorio más grande
 
 
-if __name__ == "__main__":
-    main()
+def main():                                           # función principal
+    print(f"Sumando dos números aleatorios {SUMAS_POR_SEGUNDO} veces por segundo (Ctrl+C para salir)\n")  # explicación inicial
+    contador = 0                                      # cuenta cuántas sumas llevamos
+    try:                                              # intentamos ejecutar el bucle; Ctrl+C saltará al except
+        while True:                                   # bucle infinito
+            contador += 1                             # una suma más
+            a = random.randint(MINIMO, MAXIMO)        # primer número al azar entre 1 y 100
+            b = random.randint(MINIMO, MAXIMO)        # segundo número al azar entre 1 y 100
+            hora = datetime.now().strftime("%H:%M:%S.%f")[:-3]  # hora actual como texto (horas:min:seg.microseg) y quitamos los 3 últimos dígitos -> milisegundos
+            print(f"[{hora}] #{contador}: {a} + {b} = {a + b}")  # mostramos la hora, el número de suma y el resultado
+            time.sleep(INTERVALO_SEGUNDOS)            # esperamos 0.1 segundos antes de la siguiente
+    except KeyboardInterrupt:                         # cuando el usuario pulsa Ctrl+C...
+        print(f"\nPrograma detenido tras {contador} sumas.")  # ...mostramos cuántas sumas se hicieron
+
+
+if __name__ == "__main__":                            # solo se cumple si ejecutas este archivo directamente
+    main()                                            # arranca el programa

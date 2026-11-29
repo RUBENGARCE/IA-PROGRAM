@@ -4,9 +4,9 @@
 # Su versión ampliada es saludo_avanzado_con_menu.py.
 # ======================================================================
 
-import time
+import time                                           # librería para trabajar con el tiempo (aquí, para esperar)
 
-nombre = input("¿Cómo te llamas? ")
-print(f"Hola {nombre}, es tarde y tienes que ir a dormir.")
-print("Adiós")
-time.sleep(5)
+nombre = input("¿Cómo te llamas? ")                   # pregunta el nombre y lo guarda en la variable "nombre"
+print(f"Hola {nombre}, es tarde y tienes que ir a dormir.")  # f-string: mete el valor de {nombre} dentro del texto
+print("Adiós")                                        # despedida
+time.sleep(5)                                         # el programa se queda quieto 5 segundos antes de terminar
