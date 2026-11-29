@@ -101,7 +101,7 @@ print(f"   Nota en el examen final:          {acierto * 100:.1f}%")  # en %
 # Tabla con todas las combinaciones
 tabla = pd.DataFrame(buscador.cv_results_)        # todos los resultados como tabla
 tabla = tabla[["param_max_depth", "param_n_estimators", "mean_test_score"]]  # nos quedamos con 3 columnas
-tabla["param_max_depth"] = tabla["param_max_depth"].astype(str)  # pasamos la profundidad a texto (para que None se vea como "None")
+tabla["param_max_depth"] = tabla["param_max_depth"].map(str)  # pasamos la profundidad a texto: str(None) = "None" (con pandas 3, astype(str) dejaba None como hueco y el programa fallaba)
 tabla["mean_test_score"] = (tabla["mean_test_score"] * 100).round(1)  # nota en % con 1 decimal
 print("\nTop 5 combinaciones:")                   # título
 print(tabla.sort_values("mean_test_score", ascending=False).head().to_string(index=False))  # ordenadas de mejor a peor, las 5 primeras

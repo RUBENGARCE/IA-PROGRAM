@@ -27,6 +27,10 @@ matplotlib.use('TkAgg')  # Debe ir antes de importar pyplot
 # -----------------------------------------------------------------------------
 # 2. IMPORTACIONES
 # -----------------------------------------------------------------------------
+import os
+# QUÉ HACE: importa el módulo "os" (sistema operativo) de la librería estándar de Python.
+# POR QUÉ: lo usamos para crear el .txt con la explicación de los gráficos y abrirlo.
+
 import numpy as np
 # QUÉ HACE: importa NumPy (cálculo con arrays). "np" es el alias estándar.
 
@@ -181,6 +185,52 @@ plt.title("Regresión Lineal")
 plt.legend()
 # QUÉ HACE: muestra la leyenda con los "label" definidos antes.
 # CONFIGURABLE: loc="upper left" / "best" (por defecto), fontsize, ncol.
+
+# -----------------------------------------------------------------------------
+# 8b. EXPLICACIÓN DE LOS GRÁFICOS EN UN .TXT (se crea y se abre al ejecutar)
+#     Va antes del primer plt.show() porque show() pausa el programa.
+# -----------------------------------------------------------------------------
+explicacion = f"""EXPLICACIÓN DE LOS GRÁFICOS · REGRESIÓN LINEAL SIMPLE
+=====================================================
+
+Este programa abre DOS ventanas de gráfico, una detrás de otra
+(la segunda aparece cuando cierras la primera).
+
+PRIMER GRÁFICO: "Regresión Lineal"
+- Eje horizontal (X): la variable independiente (lo que conocemos), de 0 a 2.
+- Eje vertical (y): la variable dependiente (lo que queremos predecir).
+- Puntos AZULES: los 100 datos (entrenamiento + prueba).
+- Línea ROJA: la recta que ha aprendido el modelo.
+- Los puntos se reparten por encima y por debajo de la recta por el "ruido" que se añadió
+  a los datos. La recta pasa por el centro de la nube: es la que menos se equivoca de media.
+- La regla real con la que se inventaron los datos es y = 4 + 3·X.
+  El modelo ha aprendido: y = {model.intercept_[0]:.2f} + {model.coef_[0][0]:.2f}·X (muy parecida).
+
+SEGUNDO GRÁFICO: "Comparativa: Real vs Predicción"
+- Mismos ejes que el primero, pero solo con los 20 datos de PRUEBA (que el modelo no vio).
+- Puntos AZULES: el valor REAL de cada dato de prueba.
+- Puntos ROJOS: el valor que PREDICE el modelo para ese mismo X. Todos caen sobre la recta.
+- Línea VERDE: la recta del modelo.
+- La distancia VERTICAL entre un punto azul y el rojo que tiene justo encima o debajo es el
+  ERROR (residuo) de esa predicción. Cuanto más cortas sean esas distancias, mejor.
+- En la consola verás el MSE (error cuadrático medio, cuanto más bajo mejor) y el R²
+  (de 0 a 1, cuanto más cerca de 1 mejor).
+"""
+# QUÉ HACE: guarda en "explicacion" el texto del .txt. Con f""" ... """ lo que va entre
+#   {llaves} se sustituye por su valor (aquí, el intercepto y la pendiente aprendidos).
+
+ruta_txt = os.path.splitext(os.path.abspath(__file__))[0] + "_explicacion.txt"
+# QUÉ HACE: ruta del .txt: misma carpeta y nombre que este programa + "_explicacion.txt".
+
+with open(ruta_txt, "w", encoding="utf-8") as archivo:
+    archivo.write(explicacion)
+# QUÉ HACE: crea (o sobrescribe) el .txt y escribe el texto, con tildes bien guardadas.
+
+print(f"\nExplicación de los gráficos guardada en: {ruta_txt}")
+# QUÉ HACE: avisa por pantalla de dónde está el .txt.
+
+os.startfile(ruta_txt)
+# QUÉ HACE: abre el .txt con el programa predeterminado de Windows (Bloc de notas).
 
 plt.show()
 # QUÉ HACE: abre la ventana con el gráfico y PAUSA el script hasta que la cierres.
