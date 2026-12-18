@@ -59,3 +59,28 @@ for i in range(1, len(temperaturas)):
     else:
         tendencia = "➖ igual"
     print(f"Día {i} → Día {i+1}: {tendencia} ({round(diferencia, 2)} ºC)")
+    
+    
+    temperaturas = [18.5, 21.2, 19.8, 23.1, 25.4]
+resultado = []
+for t in temperaturas:
+    if t < 20:
+        etiqueta = "frío"
+    elif t <= 25:
+        etiqueta = "templado"
+    else:
+        etiqueta = "calor"
+    resultado.append((t, etiqueta))
+print(resultado)
+
+def saludar(nombre):
+    return "Hola, " + nombre
+
+mensaje = saludar("Ana")
+print(mensaje)
+
+with open("datos.csv", "r", encoding="utf-8") as f:
+    lineas = f.readlines()
+
+for linea in lineas:
+    print(linea.strip())
